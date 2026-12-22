@@ -424,6 +424,9 @@ function setupDrawer() {
                 if (logoutBtn) logoutBtn.click();
                 return;
             }
+            if (id === 'mobnav-install') {
+                return;
+            }
 
             // Enforce profile completion for Google users before accessing other sections
             if (window.isRegistrationIncomplete && window.isRegistrationIncomplete()) {

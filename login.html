@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Spice CGPA Pro</title>
     <meta name="description" content="Sign in to Spice CGPA Pro and track your academic performance.">
+    <meta name="theme-color" content="#090d16">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SpiceCGPA">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="src/icons/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="src/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="src/icons/apple-touch-icon.png">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1292,6 +1301,20 @@
                     <a href="signup.html" class="signup-green-link">Create one — it's free!</a>
                 </div>
 
+                <!-- Direct PWA App Download -->
+                <button type="button" class="spice-pwa-auth-download" id="login-install-btn" data-pwa-install data-pwa-hide-installed="true">
+                    <span class="spice-pwa-auth-download-left">
+                        <span class="spice-pwa-auth-download-icon">
+                            <i data-lucide="smartphone" style="width: 18px; height: 18px;"></i>
+                        </span>
+                        <span>
+                            <span class="spice-pwa-auth-download-title" style="display: block;" data-pwa-label>Download SpiceCGPA App</span>
+                            <span class="spice-pwa-auth-download-sub" style="display: block;">Install directly to your phone or PC</span>
+                        </span>
+                    </span>
+                    <span class="spice-pwa-auth-download-cta">Install</span>
+                </button>
+
                 <!-- Admin portal link -->
                 <div class="admin-portal-link">
                     Looking for the admin portal? 
@@ -1651,5 +1674,6 @@
         style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
         document.head.appendChild(style);
     </script>
+    <script src="src/js/pwa.js"></script>
 </body>
 </html>

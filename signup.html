@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Account | Spice CGPA Pro</title>
     <meta name="description" content="Join Spice CGPA Pro — the smart Nigerian CGPA calculator for ambitious students.">
+    <meta name="theme-color" content="#090d16">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SpiceCGPA">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="src/icons/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="src/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="src/icons/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/css/style.css">
@@ -1157,6 +1166,20 @@
                 <div class="login-link">
                     Already have an account? <a href="login.html">Sign in here</a>
                 </div>
+
+                <!-- Direct PWA App Download -->
+                <button type="button" class="spice-pwa-auth-download" id="signup-install-btn" data-pwa-install data-pwa-hide-installed="true">
+                    <span class="spice-pwa-auth-download-left">
+                        <span class="spice-pwa-auth-download-icon">
+                            <i data-lucide="smartphone" style="width: 18px; height: 18px;"></i>
+                        </span>
+                        <span>
+                            <span class="spice-pwa-auth-download-title" style="display: block;" data-pwa-label>Download SpiceCGPA App</span>
+                            <span class="spice-pwa-auth-download-sub" style="display: block;">Install directly from your browser</span>
+                        </span>
+                    </span>
+                    <span class="spice-pwa-auth-download-cta">Install</span>
+                </button>
             </div>
         </div>
 
@@ -1408,5 +1431,6 @@
 
         setInterval(rotateTestimonials, 6000);
     </script>
+    <script src="src/js/pwa.js"></script>
 </body>
 </html>

@@ -1,0 +1,74 @@
+{
+  "id": "/",
+  "name": "SpiceCGPA Pro — Nigerian Academic Calculator",
+  "short_name": "SpiceCGPA",
+  "description": "Calculate your GPA and CGPA accurately on Nigerian 5.0 and 4.0 scales, plan academics, and export transcripts.",
+  "start_url": "/index.html?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/src/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/src/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/src/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/src/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/src/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "Open your SpiceCGPA academic dashboard",
+      "url": "/index.html",
+      "icons": [
+        {
+          "src": "/src/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Help & Guide",
+      "short_name": "Help",
+      "description": "Open the SpiceCGPA user guide",
+      "url": "/help.html",
+      "icons": [
+        {
+          "src": "/src/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

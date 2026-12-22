@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spice CGPA Pro | Nigerian Academic Calculator</title>
     <meta name="description" content="Calculate your CGPA accurately with the Nigerian 5-point grading system. Modern, fast, and secure.">
+    <meta name="theme-color" content="#090d16">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SpiceCGPA">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="src/icons/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="src/icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="src/icons/apple-touch-icon.png">
     
     <!-- CSS -->
     <link rel="stylesheet" href="src/css/style.css">
@@ -66,6 +75,7 @@
             <a href="#" id="mobnav-admin" class="drawer-link" style="display: none; color: var(--warning) !important;"><i data-lucide="activity"></i> Site Analytics</a>
             <a href="#" id="mobnav-profile" class="drawer-link"><i data-lucide="user"></i> Profile</a>
             <a href="#" id="mobnav-settings" class="drawer-link"><i data-lucide="settings"></i> Advanced Settings</a>
+            <a href="#" id="mobnav-install" class="drawer-link" data-pwa-install data-pwa-hide-installed="true"><i data-lucide="smartphone"></i> <span data-pwa-label>Download App</span></a>
             <a href="help.html" target="_blank" class="drawer-link"><i data-lucide="life-buoy"></i> Help & Guide</a>
             <a href="#" id="mobnav-logout" class="drawer-link text-danger"><i data-lucide="log-out"></i> Logout</a>
         </nav>
@@ -301,6 +311,10 @@
                 </script>
                 
                 <div style="display: flex; gap: 0.75rem; align-items: center; margin-left: auto;">
+                    <button id="pwa-install-btn-desktop" type="button" class="spice-pwa-btn-pill" data-pwa-install data-pwa-hide-installed="true" data-pwa-ready-text="Install App">
+                        <i data-lucide="smartphone" style="width: 16px;"></i>
+                        <span data-pwa-label>Download App</span>
+                    </button>
                     <button id="theme-toggle" class="btn btn-outline" style="border-radius: 0.75rem;">
                         <i data-lucide="sun" id="theme-icon" style="width: 16px;"></i>
                         <span>Theme</span>
@@ -1082,6 +1096,20 @@
                                     <i data-lucide="lock" style="width: 16px;"></i> Reset Password
                                 </button>
                             </div>
+
+                            <!-- Download / Install App Card -->
+                            <div class="settings-card" id="settings-install-card">
+                                <div>
+                                    <div class="settings-icon-wrapper" style="background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.25);">
+                                        <i data-lucide="smartphone" style="width: 26px; height: 26px;"></i>
+                                    </div>
+                                    <h3 class="settings-card-title">Install App (PWA)</h3>
+                                    <p class="settings-card-desc">Download SpiceCGPA directly to your desktop or mobile home screen for app-like offline access.</p>
+                                </div>
+                                <button id="settings-install-btn" type="button" class="btn btn-primary settings-action-btn" data-pwa-install data-pwa-ready-text="Install App">
+                                    <i data-lucide="download" style="width: 16px;"></i> <span data-pwa-label>Download App</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div> <!-- End of desktop-tablet-settings -->
@@ -1150,6 +1178,15 @@
                         <div class="mobile-settings-details">
                             <h3>Reset Password</h3>
                             <p>Reset or change your login password</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
+                    </div>
+
+                    <div class="mobile-settings-card glass" id="mob-set-install" data-pwa-install data-pwa-ready-text="Install SpiceCGPA App">
+                        <div class="mobile-settings-icon green"><i data-lucide="smartphone"></i></div>
+                        <div class="mobile-settings-details">
+                            <h3 data-pwa-label>Download App (PWA)</h3>
+                            <p>Install directly to your phone home screen</p>
                         </div>
                         <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
                     </div>
@@ -1445,6 +1482,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="src/js/app.js"></script>
     <script src="src/js/mobile.js"></script>
+    <script src="src/js/pwa.js"></script>
     <script>
         // Logout logic
         document.getElementById('logout-btn').addEventListener('click', (e) => {

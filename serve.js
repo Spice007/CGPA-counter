@@ -17,10 +17,13 @@ const mimeTypes = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
+  '.webmanifest': 'application/manifest+json',
+  '.webp': 'image/webp',
 };
 
 const server = http.createServer((req, res) => {
-  let filePath = path.join(ROOT, req.url === '/' ? 'index.html' : req.url);
+  const cleanUrl = (req.url || '/').split('?')[0];
+  let filePath = path.join(ROOT, cleanUrl === '/' ? 'index.html' : cleanUrl);
 
   fs.stat(filePath, (err, stat) => {
     if (err || !stat.isFile()) {
@@ -37,7 +40,11 @@ const server = http.createServer((req, res) => {
         res.end('Not Found');
         return;
       }
-      res.writeHead(200, { 'Content-Type': contentType });
+      const headers = { 'Content-Type': contentType };
+      if (cleanUrl === '/sw.js' || cleanUrl === '/manifest.json') {
+        headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+      }
+      res.writeHead(200, headers);
       res.end(data);
     });
   });

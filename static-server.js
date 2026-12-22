@@ -16,6 +16,8 @@ const mimeTypes = {
     '.ico': 'image/x-icon',
     '.woff2': 'font/woff2',
     '.woff': 'font/woff',
+    '.webmanifest': 'application/manifest+json',
+    '.webp': 'image/webp',
 };
 
 const server = http.createServer((req, res) => {
@@ -30,7 +32,11 @@ const server = http.createServer((req, res) => {
             res.writeHead(404, { 'Content-Type': 'text/html' });
             res.end('<h2>404 - File Not Found</h2>');
         } else {
-            res.writeHead(200, { 'Content-Type': contentType });
+            const headers = { 'Content-Type': contentType };
+            if (urlPath === '/sw.js' || urlPath === '/manifest.json') {
+                headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+            }
+            res.writeHead(200, headers);
             res.end(data);
         }
     });
