@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const SHELL_CACHE = `spicecgpa-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `spicecgpa-runtime-${CACHE_VERSION}`;
 
