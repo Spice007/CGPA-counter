@@ -99,13 +99,8 @@
         .logo-icon {
             width: 42px;
             height: 42px;
-            border-radius: 10px;
-            background: #10b981;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+            display: block;
+            flex-shrink: 0;
         }
         .logo-text {
             font-family: 'Outfit', sans-serif;
@@ -826,9 +821,7 @@
     <div class="page-left">
         <!-- Logo -->
         <div class="brand-logo">
-            <div class="logo-icon">
-                <i data-lucide="graduation-cap" style="width:22px;height:22px;"></i>
-            </div>
+            <img src="src/icons/icon.svg" alt="" class="logo-icon" width="42" height="42">
             <span class="logo-text">Spice<span style="color:#10b981">CGPA</span><span style="color:#10b981">.</span></span>
         </div>
 

@@ -110,19 +110,8 @@
         .brand-logo-icon {
             width: 50px;
             height: 50px;
-            border-radius: 14px;
-            background: rgba(16, 185, 129, 0.08);
-            border: 1px solid rgba(16, 185, 129, 0.25);
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            color: #10b981;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.1);
-        }
-
-        .brand-logo-icon svg {
-            width: 25px;
-            height: 25px;
+            display: block;
+            flex-shrink: 0;
         }
 
         .brand-logo h1 {
@@ -1097,9 +1086,7 @@
 
         <!-- Brand Header -->
         <div class="brand-logo">
-            <div class="brand-logo-icon">
-                <i data-lucide="graduation-cap"></i>
-            </div>
+            <img src="src/icons/icon.svg" alt="" class="brand-logo-icon" width="50" height="50">
             <h1>Spice<span>CGPA</span></h1>
         </div>
 

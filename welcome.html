@@ -166,7 +166,7 @@
         .crest-svg {
             width: 52px;
             height: 52px;
-            filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+            display: block;
         }
 
         .nav-right {
@@ -344,6 +344,9 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
         .drawer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
             font-family: var(--serif);
             font-size: 1.25rem;
             font-weight: 600;
@@ -886,7 +889,7 @@
     <aside class="menu-drawer" id="menu-drawer" aria-label="Site navigation">
         <div>
             <div class="drawer-top">
-                <span class="drawer-brand">SpiceCGPA Pro</span>
+                <span class="drawer-brand"><img src="src/icons/icon.svg" alt="" width="32" height="32" style="display: block;">SpiceCGPA Pro</span>
                 <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
                     <i data-lucide="x" style="width: 18px;"></i>
                 </button>
@@ -927,15 +930,7 @@
             </div>
 
             <a href="welcome.html" class="crest-link" aria-label="SpiceCGPA Pro Home">
-                <!-- Institutional Academic Crest SVG -->
-                <svg class="crest-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M32 6L52 14V30C52 43.2 43.3 53.6 32 58C20.7 53.6 12 43.2 12 30V14L32 6Z" stroke="#FFFFFF" stroke-width="2.2" fill="rgba(10,14,22,0.45)"/>
-                    <path d="M32 11.5L47 17.5V29.8C47 40 40.3 48.2 32 52C23.7 48.2 17 40 17 29.8V17.5L32 11.5Z" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-                    <path d="M32 21L44 26.5L32 32L20 26.5L32 21Z" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round" fill="rgba(16,185,129,0.28)"/>
-                    <path d="M44 26.5V34.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
-                    <path d="M24.5 29.2V34.5C24.5 34.5 27.6 38 32 38C36.4 38 39.5 34.5 39.5 34.5V29.2" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M25 43.5H39" stroke="#34D399" stroke-width="1.8" stroke-linecap="round"/>
-                </svg>
+                <img src="src/icons/icon.svg" alt="" class="crest-svg" width="52" height="52">
             </a>
 
             <div class="nav-right">

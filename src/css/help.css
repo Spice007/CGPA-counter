@@ -164,6 +164,11 @@ input {
     text-decoration: none;
 }
 
+.brand-icon {
+    display: block;
+    flex-shrink: 0;
+}
+
 .brand-divider {
     width: 1px;
     height: 16px;
