@@ -349,7 +349,7 @@ input {
 
 .docs-shell {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 220px;
     gap: 3.5rem;
     max-width: 1160px;
     margin: 0 auto;
