@@ -440,7 +440,7 @@
         }
 
         .downloads-header .downloads-lead {
-            max-width: 680px;
+            max-width: 820px;
             font-size: 0.96rem;
             color: #64748b;
             line-height: 1.55;
@@ -505,6 +505,7 @@
             cursor: pointer;
             overflow: hidden;
             font-family: var(--sans);
+            line-height: 1.55;
             color: #ffffff;
             background: #141923;
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
@@ -595,6 +596,9 @@
         .dl-card-body {
             position: relative;
             z-index: 2;
+            display: flex;
+            flex-direction: column;
+            min-height: 205px;
         }
 
         .dl-card h3 {
@@ -619,10 +623,11 @@
             font-size: 0.86rem;
             color: rgba(241, 245, 249, 0.88);
             line-height: 1.5;
-            margin-bottom: 1rem;
+            margin-bottom: 1.15rem;
         }
 
         .dl-card-cta {
+            margin-top: auto;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
@@ -910,6 +915,7 @@
             .nav-right .hide-sm { display: none; }
             .download-grid { grid-template-columns: 1fr; }
             .dl-card { min-height: 290px; }
+            .dl-card-body { min-height: auto; }
             .container { padding: 0 1.25rem; }
             .section-downloads, .section-ivory, .section-ink, .closing-cta { padding: 4rem 0; }
             .btn-editorial { width: 100%; max-width: 300px; }
