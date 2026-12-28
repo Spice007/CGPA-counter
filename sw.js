@@ -1,9 +1,10 @@
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL_CACHE = `spicecgpa-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `spicecgpa-runtime-${CACHE_VERSION}`;
 
 const APP_SHELL_ASSETS = [
     '/',
+    '/welcome.html',
     '/index.html',
     '/login.html',
     '/signup.html',

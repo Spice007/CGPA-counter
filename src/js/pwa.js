@@ -442,9 +442,10 @@
         return backdrop;
     }
 
-    function openInstallGuideModal() {
+    function openInstallGuideModal(preferredPlatform) {
         const backdrop = ensureInstallModal();
-        const { isIOS, isAndroid, isEdge } = getPlatformInfo();
+        const detected = getPlatformInfo();
+        const targetPlatform = preferredPlatform || (detected.isIOS ? 'ios' : detected.isAndroid ? 'android' : 'desktop');
 
         const statusRow = document.getElementById('spice-pwa-status-row');
         const swReady = Boolean(swRegistration || (navigator.serviceWorker && navigator.serviceWorker.controller));
@@ -457,7 +458,7 @@
         const stepsEl = document.getElementById('spice-pwa-steps');
         const directBtn = document.getElementById('spice-pwa-modal-install');
 
-        if (deferredPrompt) {
+        if (deferredPrompt && (!preferredPlatform || preferredPlatform === (detected.isAndroid ? 'android' : 'desktop'))) {
             directBtn.style.display = 'block';
             stepsEl.innerHTML = `
                 <h4>Ready for One-Click Download</h4>
@@ -467,29 +468,29 @@
                     <li>Launch <strong>SpiceCGPA</strong> directly from your home screen, Start menu, or app launcher.</li>
                 </ol>
             `;
-        } else if (isIOS) {
+        } else if (targetPlatform === 'ios') {
             directBtn.style.display = 'none';
             stepsEl.innerHTML = `
                 <h4>Install on iPhone / iPad (Safari)</h4>
                 <ol>
-                    <li>Tap the <strong>Share</strong> button (square with upward arrow) in Safari's toolbar.</li>
+                    <li>Open this site in <strong>Safari</strong> and tap the <strong>Share</strong> button (square with upward arrow).</li>
                     <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-                    <li>Tap <strong>Add</strong> in the top-right corner to download SpiceCGPA to your home screen.</li>
+                    <li>Tap <strong>Add</strong> in the top-right corner to install SpiceCGPA onto your home screen.</li>
                 </ol>
             `;
-        } else if (isAndroid) {
+        } else if (targetPlatform === 'android') {
             directBtn.style.display = 'none';
             stepsEl.innerHTML = `
                 <h4>Install on Android</h4>
                 <ol>
-                    <li>Tap your browser's menu button (<strong>⋮</strong> in Chrome or <strong>≡</strong> in Samsung Internet).</li>
+                    <li>Open this site in <strong>Chrome</strong> or <strong>Samsung Internet</strong> and tap the menu button (<strong>⋮</strong> or <strong>≡</strong>).</li>
                     <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
                     <li>Confirm <strong>Install</strong> to add SpiceCGPA to your app drawer.</li>
                 </ol>
             `;
         } else {
             directBtn.style.display = 'none';
-            const browserHint = isEdge ? 'Microsoft Edge' : 'Chrome / Desktop Browser';
+            const browserHint = detected.isEdge ? 'Microsoft Edge' : 'Chrome / Desktop Browser';
             stepsEl.innerHTML = `
                 <h4>Install on Desktop (${browserHint})</h4>
                 <ol>
@@ -536,7 +537,7 @@
     }
 
     function updateBannerVisibility() {
-        if (isStandaloneMode() || wasBannerDismissedRecently()) {
+        if ((document.body && document.body.dataset.pwaNoBanner === 'true') || isStandaloneMode() || wasBannerDismissedRecently()) {
             const existing = document.getElementById('spice-pwa-banner');
             if (existing) existing.classList.remove('visible');
             return;
@@ -602,15 +603,19 @@
         return false;
     }
 
-    window.triggerPwaInstall = async function triggerPwaInstall() {
-        if (isStandaloneMode()) {
+    window.openPwaGuide = openInstallGuideModal;
+
+    window.triggerPwaInstall = async function triggerPwaInstall(preferredPlatform) {
+        if (isStandaloneMode() && !preferredPlatform) {
             notifyUser('You are already using the installed SpiceCGPA App!', 'App Installed', 'success');
             return;
         }
-        if (deferredPrompt) {
+        const detected = getPlatformInfo();
+        const currentPlatform = detected.isIOS ? 'ios' : detected.isAndroid ? 'android' : 'desktop';
+        if (deferredPrompt && (!preferredPlatform || preferredPlatform === currentPlatform)) {
             await promptNativeInstall();
         } else {
-            openInstallGuideModal();
+            openInstallGuideModal(preferredPlatform);
         }
     };
 
@@ -635,7 +640,8 @@
         const trigger = e.target.closest('[data-pwa-install]');
         if (!trigger) return;
         e.preventDefault();
-        window.triggerPwaInstall();
+        const platform = trigger.getAttribute('data-pwa-platform') || undefined;
+        window.triggerPwaInstall(platform);
     });
 
     async function registerServiceWorker() {

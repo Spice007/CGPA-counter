@@ -71,13 +71,14 @@ const showError = (message) => {
 // Auth Check (Used to verify session on page loads)
 function checkAuth() {
     const path = window.location.pathname.toLowerCase();
-    const publicPages = ['login.html', 'signup.html', 'auth-callback.html', 'reset-password.html', 'help.html', 'admin-login.html', 'admin-analytics.html'];
+    const publicPages = ['welcome.html', 'login.html', 'signup.html', 'auth-callback.html', 'reset-password.html', 'help.html', 'offline.html', 'admin-login.html', 'admin-analytics.html'];
     const isPublicPage = publicPages.some(page => path.includes(page));
     if (isPublicPage) return;
 
     const rawUser = localStorage.getItem('user');
     if (!rawUser) {
-        window.location.href = 'login.html';
+        const urlParams = new URLSearchParams(window.location.search);
+        window.location.href = urlParams.get('source') === 'pwa' ? 'login.html' : 'welcome.html';
         return;
     }
 
