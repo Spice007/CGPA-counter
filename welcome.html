@@ -405,8 +405,14 @@
         }
 
         /* =========================================================
-           2. WARM IVORY SECTION: DOWNLOAD & WEB ACCESS MATRIX
+           2. DOWNLOADS SECTION (CLEAN WHITE & ROUNDED CARD CONTAINERS)
            ========================================================= */
+        .section-downloads {
+            background: #ffffff;
+            color: var(--ink);
+            padding: 5.5rem 0;
+        }
+
         .section-ivory {
             background: var(--ivory);
             color: var(--ink);
@@ -417,6 +423,27 @@
             background: var(--ink);
             color: #f8fafc;
             padding: 6rem 0;
+        }
+
+        .downloads-header {
+            margin-bottom: 1.85rem;
+        }
+
+        .downloads-header .editorial-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #111827;
+            margin-bottom: 0.55rem;
+        }
+
+        .downloads-header .downloads-lead {
+            max-width: 640px;
+            font-size: 0.96rem;
+            color: #64748b;
+            line-height: 1.6;
         }
 
         .editorial-header {
@@ -454,74 +481,79 @@
             line-height: 1.65;
         }
 
-        /* Minimal Underlined Platform Tabs */
+        /* Clean Minimal Pill Tabs */
         .platform-tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.75rem;
-            margin-bottom: 2.25rem;
-            border-bottom: 1px solid var(--stone-border);
+            gap: 0.55rem;
+            margin-bottom: 1.85rem;
         }
 
         .platform-tab {
-            background: transparent;
-            border: none;
-            border-bottom: 2px solid transparent;
-            padding: 0.75rem 0.15rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            padding: 0.5rem 1rem;
             font-family: var(--sans);
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            letter-spacing: 0.04em;
-            color: #64748b;
+            color: #475569;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            margin-bottom: -1px;
-            transition: color 0.2s, border-color 0.2s;
+            transition: all 0.2s ease;
         }
-        .platform-tab:hover { color: var(--ink); }
+        .platform-tab:hover {
+            color: #0f172a;
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+        }
         .platform-tab.active {
-            color: var(--ink);
-            border-bottom-color: var(--emerald);
+            background: #111827;
+            border-color: #111827;
+            color: #ffffff;
         }
 
         .download-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.25rem;
+            gap: 1.35rem;
         }
 
         .dl-card {
-            background: var(--white);
-            border: 1px solid var(--stone-border);
-            border-radius: 4px;
-            padding: 1.75rem 1.5rem;
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.09);
+            border-radius: 16px;
+            padding: 1.85rem 1.6rem;
+            min-height: 360px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.03);
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
         }
         .dl-card:hover {
-            transform: translateY(-3px);
-            border-color: #cbd5e1;
-            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.07);
+            transform: translateY(-4px);
+            border-color: rgba(15, 23, 42, 0.16);
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.09);
         }
         .dl-card.featured {
-            border-top: 3px solid var(--emerald);
+            background: linear-gradient(180deg, #f8fffb 0%, #ffffff 42%);
+            border-color: rgba(5, 150, 105, 0.26);
         }
 
         .dl-card-meta {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.35rem;
         }
 
         .dl-card-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 3px;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
             background: #f1f5f9;
             color: var(--ink);
             display: flex;
@@ -529,22 +561,30 @@
             justify-content: center;
         }
         .dl-card.featured .dl-card-icon {
-            background: rgba(5, 150, 105, 0.1);
+            background: rgba(5, 150, 105, 0.12);
             color: var(--emerald);
         }
 
         .dl-badge {
             font-size: 0.68rem;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             color: #64748b;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 0.28rem 0.65rem;
+            border-radius: 999px;
         }
-        .dl-card.featured .dl-badge { color: var(--emerald); }
+        .dl-card.featured .dl-badge {
+            color: var(--emerald);
+            background: rgba(5, 150, 105, 0.08);
+            border-color: rgba(5, 150, 105, 0.22);
+        }
 
         .dl-card h3 {
             font-family: var(--serif);
-            font-size: 1.32rem;
+            font-size: 1.35rem;
             font-weight: 600;
             color: var(--ink);
             margin-bottom: 0.5rem;
@@ -586,22 +626,21 @@
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            padding: 0.82rem 1rem;
+            padding: 0.84rem 1rem;
             font-family: var(--sans);
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
+            letter-spacing: 0.04em;
             text-decoration: none;
-            border-radius: 3px;
+            border-radius: 10px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .btn-card-primary {
-            background: var(--ink);
+            background: #111827;
             color: #ffffff;
-            border: 1px solid var(--ink);
+            border: 1px solid #111827;
         }
         .btn-card-primary:hover {
             background: var(--emerald);
@@ -609,13 +648,29 @@
         }
 
         .btn-card-outline {
-            background: transparent;
+            background: #ffffff;
             color: var(--ink);
-            border: 1px solid #cbd5e1;
+            border: 1px solid #dbe2ea;
         }
         .btn-card-outline:hover {
-            border-color: var(--ink);
+            border-color: #111827;
             background: #f8fafc;
+        }
+
+        .downloads-footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.88rem;
+            color: #475569;
+        }
+        .downloads-footer-note a {
+            color: #111827;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .downloads-footer-note a:hover {
+            color: var(--emerald);
         }
 
         /* =========================================================
@@ -876,8 +931,9 @@
             .hero-nav { padding: 1.25rem 1.25rem; }
             .nav-right .hide-sm { display: none; }
             .download-grid { grid-template-columns: 1fr; }
+            .dl-card { min-height: auto; }
             .container { padding: 0 1.25rem; }
-            .section-ivory, .section-ink, .closing-cta { padding: 4rem 0; }
+            .section-downloads, .section-ivory, .section-ink, .closing-cta { padding: 4rem 0; }
             .btn-editorial { width: 100%; max-width: 300px; }
         }
     </style>
@@ -963,17 +1019,14 @@
     </section>
 
     <!-- =========================================================
-         DOWNLOADS & WEB ACCESS MATRIX (WARM EDITORIAL IVORY)
+         DOWNLOADS & WEB ACCESS MATRIX (CLEAN WHITE & ROUNDED BORDERS)
          ========================================================= -->
-    <section class="section-ivory" id="downloads">
+    <section class="section-downloads" id="downloads">
         <div class="container">
-            <div class="editorial-header">
-                <div>
-                    <span class="eyebrow">01 · Platform Distribution</span>
-                    <h2 class="editorial-title">Download the App, or Continue on the Web</h2>
-                </div>
-                <p class="editorial-lead">
-                    Choose how you prefer to study. Install SpiceCGPA directly from your browser as a lightweight standalone application, or sign in immediately on the web.
+            <div class="downloads-header">
+                <h2 class="editorial-title">Download the App, or Continue on the Web</h2>
+                <p class="downloads-lead">
+                    Choose how you prefer to study — install SpiceCGPA directly from your browser as a lightweight app, or sign in immediately on the web.
                 </p>
             </div>
 
@@ -1070,6 +1123,10 @@
                     </a>
                 </article>
             </div>
+
+            <p class="downloads-footer-note">
+                New to SpiceCGPA? <a href="signup.html">Create your free student account</a>
+            </p>
         </div>
     </section>
 
