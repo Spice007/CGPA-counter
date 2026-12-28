@@ -145,9 +145,7 @@ input {
 }
 
 .header-inner {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 0.85rem 2rem;
+    padding: 0.85rem 1.5rem 0.85rem 2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -241,9 +239,7 @@ input {
 }
 
 .hero-inner {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 3.5rem 2rem 2.75rem;
+    padding: 3.5rem 1.5rem 2.75rem 2rem;
 }
 
 .hero-label {
@@ -349,11 +345,9 @@ input {
 
 .docs-shell {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 220px;
+    grid-template-columns: minmax(0, 1fr) 250px;
     gap: 3.5rem;
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 3rem 2rem 5rem;
+    padding: 3rem 1.5rem 5rem 2rem;
     align-items: start;
 }
 
@@ -361,11 +355,13 @@ input {
     position: sticky;
     top: 2rem;
     align-self: start;
+    justify-self: end;
+    width: 100%;
 }
 
 .toc-heading {
-    margin: 0 0 0.85rem;
-    font-size: 0.72rem;
+    margin: 0 0 1rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -380,13 +376,20 @@ input {
 
 .toc a {
     display: block;
-    padding: 0.42rem 0.75rem;
+    padding: 0.55rem 0.9rem;
     margin-left: -1px;
     border-left: 2px solid transparent;
     color: var(--text-muted);
-    font-size: 0.86rem;
+    font-size: 1rem;
     text-decoration: none;
     transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+/* Emphasise the core sections in the middle of the contents list */
+.toc li:nth-child(n+3):nth-child(-n+8) a {
+    font-size: 1.12rem;
+    padding: 0.7rem 0.9rem;
+    font-weight: 500;
 }
 
 .toc a:hover {
@@ -398,7 +401,7 @@ input {
     border-left-color: var(--accent);
     background: var(--surface);
     color: var(--text);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .toc li.is-filtered {
