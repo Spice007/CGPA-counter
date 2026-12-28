@@ -405,7 +405,7 @@
         }
 
         /* =========================================================
-           2. DOWNLOADS SECTION (CLEAN WHITE & ROUNDED CARD CONTAINERS)
+           2. DOWNLOADS SECTION (BORDERLESS ROUNDED EDITORIAL CARDS)
            ========================================================= */
         .section-downloads {
             background: #ffffff;
@@ -426,24 +426,24 @@
         }
 
         .downloads-header {
-            margin-bottom: 1.85rem;
+            margin-bottom: 2.25rem;
         }
 
         .downloads-header .editorial-title {
             font-family: var(--serif);
-            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-size: clamp(2.1rem, 3.6vw, 2.85rem);
             font-weight: 500;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
             color: #111827;
-            margin-bottom: 0.55rem;
+            margin-bottom: 0.45rem;
         }
 
         .downloads-header .downloads-lead {
-            max-width: 640px;
+            max-width: 680px;
             font-size: 0.96rem;
             color: #64748b;
-            line-height: 1.6;
+            line-height: 1.55;
         }
 
         .editorial-header {
@@ -481,186 +481,164 @@
             line-height: 1.65;
         }
 
-        /* Clean Minimal Pill Tabs */
-        .platform-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.55rem;
-            margin-bottom: 1.85rem;
-        }
-
-        .platform-tab {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 999px;
-            padding: 0.5rem 1rem;
-            font-family: var(--sans);
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #475569;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            transition: all 0.2s ease;
-        }
-        .platform-tab:hover {
-            color: #0f172a;
-            border-color: #cbd5e1;
-            background: #f1f5f9;
-        }
-        .platform-tab.active {
-            background: #111827;
-            border-color: #111827;
-            color: #ffffff;
-        }
-
         .download-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.35rem;
+            gap: 1.25rem;
         }
 
         .dl-card {
-            background: #ffffff;
-            border: 1px solid rgba(15, 23, 42, 0.09);
-            border-radius: 16px;
-            padding: 1.85rem 1.6rem;
-            min-height: 360px;
+            position: relative;
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            border: none;
+            border-radius: 12px;
+            padding: 1.65rem;
+            min-height: 390px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.03);
-            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
-        }
-        .dl-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(15, 23, 42, 0.16);
-            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.09);
-        }
-        .dl-card.featured {
-            background: linear-gradient(180deg, #f8fffb 0%, #ffffff 42%);
-            border-color: rgba(5, 150, 105, 0.26);
+            align-items: stretch;
+            justify-content: flex-end;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            overflow: hidden;
+            font-family: var(--sans);
+            color: #ffffff;
+            background: #141923;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
         }
 
-        .dl-card-meta {
+        /* Distinct subtle atmospheric tonal backdrops per platform (no photos) */
+        .dl-card--desktop {
+            background:
+                radial-gradient(circle at 80% 18%, rgba(16, 185, 129, 0.34), transparent 55%),
+                linear-gradient(180deg, #1b312d 0%, #142224 48%, #0c1118 100%);
+        }
+        .dl-card--android {
+            background:
+                radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.28), transparent 55%),
+                linear-gradient(180deg, #1d283a 0%, #141c2b 48%, #0b0f17 100%);
+        }
+        .dl-card--ios {
+            background:
+                radial-gradient(circle at 80% 18%, rgba(167, 139, 250, 0.26), transparent 55%),
+                linear-gradient(180deg, #242138 0%, #171728 48%, #0b0f17 100%);
+        }
+        .dl-card--web {
+            background:
+                radial-gradient(circle at 80% 18%, rgba(200, 162, 75, 0.26), transparent 55%),
+                linear-gradient(180deg, #27231e 0%, #181a22 48%, #0b0f17 100%);
+        }
+
+        .dl-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 62%);
+            -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 62%);
+            pointer-events: none;
+        }
+
+        .dl-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 42px rgba(15, 23, 42, 0.16);
+        }
+
+        .dl-card-visual {
+            position: absolute;
+            top: 1.6rem;
+            left: 1.65rem;
+            right: 1.65rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1.35rem;
+            z-index: 2;
         }
 
-        .dl-card-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: #f1f5f9;
-            color: var(--ink);
+        .dl-card-glyph {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: rgba(255, 255, 255, 0.9);
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .dl-card.featured .dl-card-icon {
-            background: rgba(5, 150, 105, 0.12);
-            color: var(--emerald);
+
+        .dl-card-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.78);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+        }
+        .dl-card:hover .dl-card-arrow {
+            transform: translate(2px, -2px);
+            background: #10b981;
+            color: #ffffff;
         }
 
-        .dl-badge {
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #64748b;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 0.28rem 0.65rem;
-            border-radius: 999px;
-        }
-        .dl-card.featured .dl-badge {
-            color: var(--emerald);
-            background: rgba(5, 150, 105, 0.08);
-            border-color: rgba(5, 150, 105, 0.22);
+        .dl-card-body {
+            position: relative;
+            z-index: 2;
         }
 
         .dl-card h3 {
-            font-family: var(--serif);
-            font-size: 1.35rem;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 0.5rem;
+            font-family: var(--sans);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+            margin-bottom: 0.15rem;
+            letter-spacing: -0.01em;
+        }
+
+        .dl-card-role {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(226, 232, 240, 0.76);
+            margin-bottom: 0.9rem;
+            display: block;
         }
 
         .dl-card p {
-            font-size: 0.87rem;
-            color: var(--ink-muted);
-            line-height: 1.55;
-            margin-bottom: 1.25rem;
+            font-size: 0.86rem;
+            color: rgba(241, 245, 249, 0.88);
+            line-height: 1.5;
+            margin-bottom: 1rem;
         }
 
-        .dl-specs {
-            list-style: none;
-            border-top: 1px solid #f1f5f9;
-            padding-top: 0.95rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-            font-size: 0.8rem;
-            color: #334155;
-        }
-        .dl-specs li {
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-        }
-        .dl-specs i {
-            width: 14px;
-            height: 14px;
-            color: var(--emerald);
-            flex-shrink: 0;
-        }
-
-        .btn-card {
-            width: 100%;
+        .dl-card-cta {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.84rem 1rem;
-            font-family: var(--sans);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-decoration: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            gap: 0.45rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #34d399;
+            letter-spacing: 0.01em;
         }
-
-        .btn-card-primary {
-            background: #111827;
-            color: #ffffff;
-            border: 1px solid #111827;
-        }
-        .btn-card-primary:hover {
-            background: var(--emerald);
-            border-color: var(--emerald);
-        }
-
-        .btn-card-outline {
-            background: #ffffff;
-            color: var(--ink);
-            border: 1px solid #dbe2ea;
-        }
-        .btn-card-outline:hover {
-            border-color: #111827;
-            background: #f8fafc;
+        .dl-card--web .dl-card-cta {
+            color: #f8fafc;
         }
 
         .downloads-footer-note {
             text-align: center;
-            margin-top: 2rem;
-            font-size: 0.88rem;
+            margin-top: 2.25rem;
+            font-size: 0.9rem;
             color: #475569;
         }
         .downloads-footer-note a {
@@ -931,7 +909,7 @@
             .hero-nav { padding: 1.25rem 1.25rem; }
             .nav-right .hide-sm { display: none; }
             .download-grid { grid-template-columns: 1fr; }
-            .dl-card { min-height: auto; }
+            .dl-card { min-height: 290px; }
             .container { padding: 0 1.25rem; }
             .section-downloads, .section-ivory, .section-ink, .closing-cta { padding: 4rem 0; }
             .btn-editorial { width: 100%; max-width: 300px; }
@@ -1019,109 +997,85 @@
     </section>
 
     <!-- =========================================================
-         DOWNLOADS & WEB ACCESS MATRIX (CLEAN WHITE & ROUNDED BORDERS)
+         DOWNLOADS & WEB ACCESS MATRIX (BORDERLESS ROUNDED CONTAINERS)
          ========================================================= -->
     <section class="section-downloads" id="downloads">
         <div class="container">
             <div class="downloads-header">
                 <h2 class="editorial-title">Download the App, or Continue on the Web</h2>
                 <p class="downloads-lead">
-                    Choose how you prefer to study — install SpiceCGPA directly from your browser as a lightweight app, or sign in immediately on the web.
+                    Choose how you prefer to study — install SpiceCGPA directly from your browser, or sign in immediately on the web.
                 </p>
-            </div>
-
-            <div class="platform-tabs" role="tablist" aria-label="Filter download options">
-                <button type="button" class="platform-tab active" data-filter="all">All Platforms</button>
-                <button type="button" class="platform-tab" data-filter="desktop"><i data-lucide="monitor" style="width: 15px;"></i> Windows, Mac &amp; Linux</button>
-                <button type="button" class="platform-tab" data-filter="android"><i data-lucide="smartphone" style="width: 15px;"></i> Android</button>
-                <button type="button" class="platform-tab" data-filter="ios"><i data-lucide="tablet" style="width: 15px;"></i> iPhone &amp; iPad</button>
-                <button type="button" class="platform-tab" data-filter="web"><i data-lucide="globe" style="width: 15px;"></i> Web Edition</button>
             </div>
 
             <div class="download-grid" id="download-grid">
                 <!-- Desktop PWA -->
-                <article class="dl-card featured" data-platform="desktop">
-                    <div>
-                        <div class="dl-card-meta">
-                            <span class="dl-card-icon"><i data-lucide="laptop" style="width: 19px;"></i></span>
-                            <span class="dl-badge">Recommended · PC / Mac</span>
-                        </div>
-                        <h3>Desktop Application</h3>
-                        <p>Install SpiceCGPA in its own dedicated window with Start Menu or Dock access and cached offline startup.</p>
-                        <ul class="dl-specs">
-                            <li><i data-lucide="check"></i> Chrome &amp; Microsoft Edge</li>
-                            <li><i data-lucide="check"></i> Windows, macOS &amp; Linux</li>
-                            <li><i data-lucide="check"></i> Automatic silent updates</li>
-                        </ul>
+                <button type="button" class="dl-card dl-card--desktop" data-pwa-install data-pwa-platform="desktop" data-pwa-ready-text="Install Desktop App">
+                    <div class="dl-card-visual" aria-hidden="true">
+                        <span class="dl-card-glyph"><i data-lucide="laptop" style="width: 20px;"></i></span>
+                        <span class="dl-card-arrow"><i data-lucide="arrow-up-right" style="width: 16px;"></i></span>
                     </div>
-                    <button type="button" class="btn-card btn-card-primary" data-pwa-install data-pwa-platform="desktop" data-pwa-ready-text="Install Desktop App">
-                        <i data-lucide="download" style="width: 14px;"></i>
-                        <span data-pwa-label>Download Desktop App</span>
-                    </button>
-                </article>
+                    <div class="dl-card-body">
+                        <h3>Desktop App</h3>
+                        <span class="dl-card-role">Windows, Mac &amp; Linux</span>
+                        <p>Install SpiceCGPA in a dedicated standalone window with Start Menu or Dock access and offline startup.</p>
+                        <span class="dl-card-cta">
+                            <span data-pwa-label>Download Desktop App</span>
+                            <i data-lucide="download" style="width: 14px;"></i>
+                        </span>
+                    </div>
+                </button>
 
                 <!-- Android PWA -->
-                <article class="dl-card" data-platform="android">
-                    <div>
-                        <div class="dl-card-meta">
-                            <span class="dl-card-icon"><i data-lucide="smartphone" style="width: 19px;"></i></span>
-                            <span class="dl-badge">Mobile · Android</span>
-                        </div>
-                        <h3>Android App</h3>
-                        <p>Add SpiceCGPA straight to your home screen and app drawer with full-screen navigation and low data usage.</p>
-                        <ul class="dl-specs">
-                            <li><i data-lucide="check"></i> Chrome &amp; Samsung Internet</li>
-                            <li><i data-lucide="check"></i> Under 2 MB footprint</li>
-                            <li><i data-lucide="check"></i> Offline dashboard shell</li>
-                        </ul>
+                <button type="button" class="dl-card dl-card--android" data-pwa-install data-pwa-platform="android" data-pwa-ready-text="Install Android App">
+                    <div class="dl-card-visual" aria-hidden="true">
+                        <span class="dl-card-glyph"><i data-lucide="smartphone" style="width: 20px;"></i></span>
+                        <span class="dl-card-arrow"><i data-lucide="arrow-up-right" style="width: 16px;"></i></span>
                     </div>
-                    <button type="button" class="btn-card btn-card-outline" data-pwa-install data-pwa-platform="android" data-pwa-ready-text="Install Android App">
-                        <i data-lucide="download" style="width: 14px;"></i>
-                        <span data-pwa-label>Download for Android</span>
-                    </button>
-                </article>
+                    <div class="dl-card-body">
+                        <h3>Android App</h3>
+                        <span class="dl-card-role">Chrome &amp; Samsung Internet</span>
+                        <p>Add SpiceCGPA directly to your Android home screen and app drawer with full-screen mobile navigation.</p>
+                        <span class="dl-card-cta">
+                            <span data-pwa-label>Download for Android</span>
+                            <i data-lucide="download" style="width: 14px;"></i>
+                        </span>
+                    </div>
+                </button>
 
                 <!-- iOS PWA -->
-                <article class="dl-card" data-platform="ios">
-                    <div>
-                        <div class="dl-card-meta">
-                            <span class="dl-card-icon"><i data-lucide="tablet-smartphone" style="width: 19px;"></i></span>
-                            <span class="dl-badge">Mobile · iOS / iPadOS</span>
-                        </div>
-                        <h3>iPhone &amp; iPad</h3>
-                        <p>Install via Safari's Add to Home Screen for a dedicated app icon and distraction-free full-screen study view.</p>
-                        <ul class="dl-specs">
-                            <li><i data-lucide="check"></i> Safari iOS &amp; iPadOS</li>
-                            <li><i data-lucide="check"></i> No App Store required</li>
-                            <li><i data-lucide="check"></i> Cloud-synced courses</li>
-                        </ul>
+                <button type="button" class="dl-card dl-card--ios" data-pwa-install data-pwa-platform="ios">
+                    <div class="dl-card-visual" aria-hidden="true">
+                        <span class="dl-card-glyph"><i data-lucide="tablet-smartphone" style="width: 20px;"></i></span>
+                        <span class="dl-card-arrow"><i data-lucide="arrow-up-right" style="width: 16px;"></i></span>
                     </div>
-                    <button type="button" class="btn-card btn-card-outline" data-pwa-install data-pwa-platform="ios">
-                        <i data-lucide="share" style="width: 14px;"></i>
-                        <span>iOS Install Guide</span>
-                    </button>
-                </article>
+                    <div class="dl-card-body">
+                        <h3>iPhone &amp; iPad</h3>
+                        <span class="dl-card-role">iOS &amp; iPadOS via Safari</span>
+                        <p>Install via Safari's Add to Home Screen for a dedicated app icon and cloud-synced study view.</p>
+                        <span class="dl-card-cta">
+                            <span>iOS Install Guide</span>
+                            <i data-lucide="share" style="width: 14px;"></i>
+                        </span>
+                    </div>
+                </button>
 
                 <!-- Continue with Web -->
-                <article class="dl-card" data-platform="web">
-                    <div>
-                        <div class="dl-card-meta">
-                            <span class="dl-card-icon"><i data-lucide="globe" style="width: 19px;"></i></span>
-                            <span class="dl-badge">Instant Access</span>
-                        </div>
-                        <h3>Web Browser</h3>
-                        <p>Prefer zero installation? Sign straight into the full web dashboard from any desktop, campus PC, or mobile browser.</p>
-                        <ul class="dl-specs">
-                            <li><i data-lucide="check"></i> Google Sign-In &amp; email login</li>
-                            <li><i data-lucide="check"></i> Works in every modern browser</li>
-                            <li><i data-lucide="check"></i> Real-time cloud persistence</li>
-                        </ul>
+                <a href="login.html" class="dl-card dl-card--web" data-web-continue>
+                    <div class="dl-card-visual" aria-hidden="true">
+                        <span class="dl-card-glyph"><i data-lucide="globe" style="width: 20px;"></i></span>
+                        <span class="dl-card-arrow"><i data-lucide="arrow-right" style="width: 16px;"></i></span>
                     </div>
-                    <a href="login.html" class="btn-card btn-card-outline" data-web-continue>
-                        <span data-web-continue-label>Continue with Web</span>
-                        <i data-lucide="arrow-right" style="width: 14px;"></i>
-                    </a>
-                </article>
+                    <div class="dl-card-body">
+                        <h3>Web Browser</h3>
+                        <span class="dl-card-role">Instant Browser Access</span>
+                        <p>Prefer zero download? Sign straight into the full SpiceCGPA dashboard from any desktop or phone.</p>
+                        <span class="dl-card-cta">
+                            <span data-web-continue-label>Continue with Web</span>
+                            <i data-lucide="arrow-right" style="width: 14px;"></i>
+                        </span>
+                    </div>
+                </a>
             </div>
 
             <p class="downloads-footer-note">
@@ -1420,31 +1374,6 @@
                 }
             } catch (e) {}
         })();
-
-        // Platform filter tabs
-        const filterTabs = document.querySelectorAll('.platform-tab');
-        const downloadCards = document.querySelectorAll('#download-grid .dl-card');
-        const downloadGrid = document.getElementById('download-grid');
-
-        filterTabs.forEach((tab) => {
-            tab.addEventListener('click', () => {
-                filterTabs.forEach((t) => t.classList.remove('active'));
-                tab.classList.add('active');
-                const filter = tab.dataset.filter;
-                let visibleCount = 0;
-
-                downloadCards.forEach((card) => {
-                    const show = filter === 'all' || card.dataset.platform === filter;
-                    card.style.display = show ? 'flex' : 'none';
-                    if (show) visibleCount++;
-                });
-
-                if (downloadGrid) {
-                    downloadGrid.style.gridTemplateColumns = visibleCount === 1 ? 'minmax(0, 440px)' : '';
-                    downloadGrid.style.justifyContent = visibleCount === 1 ? 'center' : '';
-                }
-            });
-        });
     </script>
 </body>
 </html>
