@@ -145,6 +145,8 @@ input {
 }
 
 .header-inner {
+    max-width: 1160px;
+    margin: 0 auto;
     padding: 0.85rem 1.5rem 0.85rem 2rem;
     display: flex;
     align-items: center;
@@ -239,7 +241,10 @@ input {
 }
 
 .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
     padding: 3.5rem 1.5rem 2.75rem 2rem;
+    text-align: center;
 }
 
 .hero-label {
@@ -258,7 +263,7 @@ input {
 }
 
 .hero-subtitle {
-    margin: 0 0 1.75rem;
+    margin: 0 auto 1.75rem;
     max-width: 62ch;
     color: var(--text-muted);
     font-size: 0.98rem;
@@ -267,6 +272,7 @@ input {
 /* Search */
 .search-box {
     max-width: 520px;
+    margin: 0 auto;
 }
 
 .search-field {
@@ -339,24 +345,26 @@ input {
     margin: 0.55rem 0 0;
     font-size: 0.8rem;
     color: var(--text-muted);
+    text-align: center;
 }
 
-/* ── Docs shell ──────────────────────────────────────────────────────────── */
+/* ── Docs shell (centred guide, TOC pinned to the right edge) ────────────── */
 
 .docs-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 250px;
-    gap: 3.5rem;
-    padding: 3rem 1.5rem 5rem 2rem;
-    align-items: start;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
 }
 
 .toc {
-    position: sticky;
+    position: fixed;
     top: 2rem;
-    align-self: start;
-    justify-self: end;
-    width: 100%;
+    right: 1.5rem;
+    z-index: 20;
+    width: 220px;
+    padding: 0.5rem;
+    background: var(--bg);
+    border-left: 1px solid var(--border);
 }
 
 .toc-heading {
@@ -410,7 +418,8 @@ input {
 
 .docs-content {
     min-width: 0;
-    max-width: 74ch;
+    max-width: 760px;
+    margin: 0 auto;
 }
 
 .help-section {
@@ -780,15 +789,15 @@ input {
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
-@media (max-width: 900px) {
-    .docs-shell {
-        grid-template-columns: 1fr;
-        gap: 0;
-        padding-top: 2rem;
-    }
-
+@media (max-width: 1240px) {
     .toc {
         display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .docs-shell {
+        padding-top: 2rem;
     }
 }
 
