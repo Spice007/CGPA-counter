@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const SHELL_CACHE = `spicecgpa-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `spicecgpa-runtime-${CACHE_VERSION}`;
 
@@ -18,6 +18,7 @@ const APP_SHELL_ASSETS = [
     '/src/js/auth.js',
     '/src/js/mobile.js',
     '/src/js/pwa.js',
+    '/src/img/hero-campus.jpg',
     '/src/icons/icon.svg',
     '/src/icons/icon-192.png',
     '/src/icons/icon-512.png',

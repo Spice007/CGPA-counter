@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpiceCGPA Pro | Nigerian Academic Calculator & Student App</title>
-    <meta name="description" content="Welcome to SpiceCGPA Pro. Track semesters, calculate GPA & CGPA on the Nigerian 5.0 & 4.0 scales, plan deadlines, and export transcripts — on web or as an installable app.">
-    <meta name="theme-color" content="#090d16">
+    <title>SpiceCGPA Pro | Nigerian Academic Calculator & Student Platform</title>
+    <meta name="description" content="A clear path to academic excellence. Calculate GPA and CGPA on Nigerian 5.0 and 4.0 scales, organize semesters, and export transcripts — on web or as an installed app.">
+    <meta name="theme-color" content="#0a0e16">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,26 +15,26 @@
     <link rel="icon" type="image/png" sizes="192x192" href="src/icons/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="src/icons/apple-touch-icon.png">
 
-    <!-- Fonts & Icons -->
+    <!-- Editorial Typography: Playfair Display + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         :root {
-            --bg-main: #060a14;
-            --bg-elevated: rgba(13, 21, 38, 0.72);
-            --bg-card: rgba(15, 23, 42, 0.65);
-            --border: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(16, 185, 129, 0.35);
-            --primary: #10b981;
-            --primary-bright: #34d399;
-            --primary-dark: #059669;
-            --blue: #38bdf8;
-            --indigo: #818cf8;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --text-dim: #64748b;
+            --ink: #0a0e16;
+            --ink-soft: #111827;
+            --ink-muted: #475569;
+            --ivory: #f7f6f2;
+            --white: #ffffff;
+            --stone-border: #e2e0d8;
+            --emerald: #059669;
+            --emerald-hover: #047857;
+            --emerald-light: #10b981;
+            --gold: #c8a24b;
+            --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
 
         * {
@@ -48,1138 +48,1357 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-main);
-            color: var(--text);
+            font-family: var(--sans);
+            background: var(--ink);
+            color: #f8fafc;
             line-height: 1.6;
-            overflow-x: hidden;
-            min-height: 100vh;
             -webkit-font-smoothing: antialiased;
-        }
-
-        h1, h2, h3, h4, .font-heading {
-            font-family: 'Outfit', sans-serif;
-        }
-
-        /* Ambient Background */
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 55%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 55%, transparent 100%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .bg-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(130px);
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.22;
-        }
-        .orb-emerald {
-            width: 560px;
-            height: 560px;
-            background: radial-gradient(circle, #10b981, transparent 70%);
-            top: -180px;
-            left: 12%;
-        }
-        .orb-indigo {
-            width: 520px;
-            height: 520px;
-            background: radial-gradient(circle, #6366f1, transparent 70%);
-            top: 120px;
-            right: -120px;
+            overflow-x: hidden;
         }
 
         .container {
             width: 100%;
             max-width: 1180px;
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 2rem;
+        }
+
+        /* =========================================================
+           1. FULL-BLEED EDITORIAL HERO (INSPIRED BY UMS-WRIGHT)
+           ========================================================= */
+        .hero {
             position: relative;
-            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #0a0e16;
+            overflow: hidden;
         }
 
-        /* Top Sticky Glass Navbar */
-        .top-nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(6, 10, 20, 0.8);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid var(--border);
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('src/img/hero-campus.jpg');
+            background-size: cover;
+            background-position: center 28%;
+            transform: scale(1.01);
+            z-index: 0;
         }
 
-        .top-nav-inner {
-            max-width: 1180px;
+        .hero-scrim {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 85% 65% at 50% 44%, rgba(10, 14, 22, 0.32) 0%, rgba(10, 14, 22, 0.68) 100%),
+                linear-gradient(
+                    180deg,
+                    rgba(10, 14, 22, 0.72) 0%,
+                    rgba(10, 14, 22, 0.25) 26%,
+                    rgba(10, 14, 22, 0.45) 56%,
+                    rgba(10, 14, 22, 0.92) 86%,
+                    rgba(10, 14, 22, 0.98) 100%
+                );
+            z-index: 1;
+        }
+
+        /* Editorial Minimalist 3-Column Header */
+        .hero-nav {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 1320px;
             margin: 0 auto;
-            padding: 0.9rem 1.5rem;
+            padding: 1.75rem 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .nav-left {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
+            justify-content: flex-start;
         }
 
-        .brand-link {
+        .menu-trigger {
             display: inline-flex;
             align-items: center;
             gap: 0.7rem;
-            text-decoration: none;
-            color: var(--text);
-        }
-
-        .brand-badge {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #34d399, #059669);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: transparent;
+            border: none;
             color: #ffffff;
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+            font-family: var(--sans);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 0.4rem 0;
+            opacity: 0.92;
+            transition: opacity 0.2s;
+        }
+        .menu-trigger:hover { opacity: 1; color: #34d399; }
+
+        .menu-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 18px;
+        }
+        .menu-lines span {
+            display: block;
+            height: 1.5px;
+            background: currentColor;
+            width: 100%;
+        }
+        .menu-lines span:nth-child(2) { width: 72%; }
+
+        .crest-link {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            text-decoration: none;
+            color: #ffffff;
         }
 
-        .brand-wordmark {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
+        .crest-svg {
+            width: 52px;
+            height: 52px;
+            filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
         }
-        .brand-wordmark span { color: var(--primary); }
 
-        .nav-links {
+        .nav-right {
             display: flex;
             align-items: center;
+            justify-content: flex-end;
             gap: 1.75rem;
         }
 
-        .nav-links a {
-            color: var(--text-muted);
+        .nav-text-link {
+            color: #ffffff;
             text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            opacity: 0.92;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: var(--sans);
+            transition: color 0.2s, opacity 0.2s;
+            padding: 0.4rem 0;
         }
-        .nav-links a:hover { color: var(--text); }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
+        .nav-text-link:hover {
+            opacity: 1;
+            color: #34d399;
         }
 
-        .btn {
+        /* Hero Center Focal Stack */
+        .hero-center {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 820px;
+            margin: auto;
+            padding: 2.5rem 1.5rem 3.5rem;
+        }
+
+        .hero-kicker {
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-title {
+            font-family: var(--serif);
+            font-size: clamp(2.45rem, 5.4vw, 4.4rem);
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            margin-bottom: 1.15rem;
+            text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+            color: rgba(241, 245, 249, 0.88);
+            max-width: 580px;
+            margin: 0 auto 2.1rem;
+            font-weight: 400;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-actions {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            padding: 0.72rem 1.25rem;
-            border-radius: 0.85rem;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .btn-editorial {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.95rem 2.05rem;
+            font-family: var(--sans);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.17em;
+            text-transform: uppercase;
             text-decoration: none;
+            border-radius: 3px;
             cursor: pointer;
+            transition: all 0.22s ease;
             border: 1px solid transparent;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-            white-space: nowrap;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        .btn-editorial-primary {
+            background: var(--emerald);
+            border-color: var(--emerald);
             color: #ffffff;
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.32);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
         }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.45);
-        }
-
-        .btn-glass {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.12);
-            color: var(--text);
-        }
-        .btn-glass:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.24);
-            transform: translateY(-2px);
+        .btn-editorial-primary:hover {
+            background: var(--emerald-hover);
+            border-color: var(--emerald-hover);
+            transform: translateY(-1px);
         }
 
-        .btn-lg {
-            padding: 0.95rem 1.65rem;
-            font-size: 0.98rem;
-            border-radius: 0.95rem;
+        .btn-editorial-outline {
+            background: rgba(10, 14, 22, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-color: rgba(255, 255, 255, 0.65);
+            color: #ffffff;
+        }
+        .btn-editorial-outline:hover {
+            background: #ffffff;
+            color: var(--ink);
+            border-color: #ffffff;
+            transform: translateY(-1px);
         }
 
-        /* Hero Section */
-        .hero {
-            padding: 5.5rem 0 4rem;
+        .hero-secondary-link {
+            margin-top: 1.25rem;
+            font-size: 0.82rem;
+            color: rgba(226, 232, 240, 0.82);
+        }
+        .hero-secondary-link a {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            font-weight: 500;
+        }
+        .hero-secondary-link a:hover { color: #34d399; }
+
+        /* Hero Bottom 4-Pillar Strip */
+        .hero-pillars-wrap {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 2rem 2.35rem;
+        }
+
+        .hero-pillars {
+            border-top: 1px solid rgba(255, 255, 255, 0.35);
+            padding-top: 1.65rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.25rem;
             text-align: center;
         }
 
-        .hero-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            padding: 0.42rem 1rem;
-            border-radius: 999px;
-            background: rgba(16, 185, 129, 0.09);
-            border: 1px solid rgba(16, 185, 129, 0.25);
-            color: var(--primary-bright);
+        .pillar-item h3 {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 0.55rem;
+        }
+
+        .pillar-item p {
             font-size: 0.82rem;
+            line-height: 1.55;
+            color: rgba(226, 232, 240, 0.82);
+            max-width: 240px;
+            margin: 0 auto;
+        }
+
+        .hero-bottom-bar {
+            position: relative;
+            z-index: 10;
+            height: 8px;
+            width: 100%;
+            background: var(--emerald);
+        }
+
+        /* Slide-out Editorial Menu Drawer */
+        .menu-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 15, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .menu-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .menu-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: min(380px, 88vw);
+            background: #0b101b;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 510;
+            padding: 2rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .menu-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .drawer-brand {
+            font-family: var(--serif);
+            font-size: 1.25rem;
             font-weight: 600;
-            margin-bottom: 1.75rem;
+            color: #ffffff;
+        }
+        .drawer-close {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .drawer-close:hover { border-color: #ffffff; }
+
+        .drawer-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin: 2rem 0 auto;
+        }
+        .drawer-nav a,
+        .drawer-nav button {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: #e2e8f0;
+            font-family: var(--serif);
+            font-size: 1.45rem;
+            padding: 0.55rem 0;
+            text-decoration: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: color 0.18s, transform 0.18s;
+        }
+        .drawer-nav a:hover,
+        .drawer-nav button:hover {
+            color: #34d399;
+            transform: translateX(4px);
         }
 
-        .ng-flag {
-            display: inline-flex;
-            width: 16px;
-            height: 11px;
-            border-radius: 2px;
-            overflow: hidden;
-        }
-        .ng-flag span { flex: 1; height: 100%; }
-        .ng-flag .g { background: #10b981; }
-        .ng-flag .w { background: #ffffff; }
-
-        .hero h1 {
-            font-size: clamp(2.4rem, 5.5vw, 4.3rem);
-            font-weight: 800;
-            line-height: 1.07;
-            letter-spacing: -0.03em;
-            max-width: 880px;
-            margin: 0 auto 1.35rem;
+        .drawer-footer {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
         }
 
-        .gradient-text {
-            background: linear-gradient(135deg, #34d399 0%, #38bdf8 52%, #818cf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        /* =========================================================
+           2. WARM IVORY SECTION: DOWNLOAD & WEB ACCESS MATRIX
+           ========================================================= */
+        .section-ivory {
+            background: var(--ivory);
+            color: var(--ink);
+            padding: 6rem 0;
         }
 
-        .hero-sub {
-            font-size: clamp(1rem, 2vw, 1.18rem);
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto 2.4rem;
+        .section-ink {
+            background: var(--ink);
+            color: #f8fafc;
+            padding: 6rem 0;
+        }
+
+        .editorial-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--stone-border);
+        }
+
+        .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--emerald);
+            margin-bottom: 0.65rem;
+            display: block;
+        }
+
+        .editorial-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 3.6vw, 3rem);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.015em;
+        }
+
+        .editorial-lead {
+            max-width: 440px;
+            font-size: 0.96rem;
+            color: var(--ink-muted);
             line-height: 1.65;
         }
 
-        .hero-choice-card {
-            max-width: 720px;
-            margin: 0 auto 1.5rem;
-            padding: 1.25rem;
-            border-radius: 1.35rem;
-            background: rgba(13, 21, 38, 0.78);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-        }
-
-        .hero-choice-label {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            font-weight: 700;
-            margin-bottom: 0.9rem;
-        }
-
-        .hero-cta-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.85rem;
-        }
-
-        .choice-tile {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.85rem;
-            padding: 1rem 1.15rem;
-            border-radius: 1rem;
-            text-align: left;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .choice-tile-download {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.14));
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            color: #ffffff;
-        }
-        .choice-tile-download:hover {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.22));
-            border-color: rgba(52, 211, 153, 0.75);
-            transform: translateY(-2px);
-        }
-
-        .choice-tile-web {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-        }
-        .choice-tile-web:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(56, 189, 248, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .choice-tile-left {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-        }
-
-        .choice-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 0.75rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .choice-icon.green {
-            background: rgba(16, 185, 129, 0.2);
-            color: #34d399;
-        }
-        .choice-icon.blue {
-            background: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
-        }
-
-        .choice-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.02rem;
-            font-weight: 700;
-            display: block;
-        }
-        .choice-sub {
-            font-size: 0.79rem;
-            color: var(--text-muted);
-            display: block;
-        }
-
-        .hero-sub-links {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 3.5rem;
-        }
-        .hero-sub-links a {
-            color: var(--primary-bright);
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .hero-sub-links a:hover { text-decoration: underline; }
-
-        /* Antigravity-style Interactive Workspace Preview */
-        .preview-shell {
-            max-width: 980px;
-            margin: 0 auto;
-            border-radius: 1.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(9, 13, 22, 0.94));
-            box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65);
-            overflow: hidden;
-            text-align: left;
-        }
-
-        .preview-topbar {
-            padding: 0.8rem 1.2rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(2, 6, 23, 0.55);
-        }
-
-        .window-dots {
-            display: flex;
-            gap: 0.45rem;
-        }
-        .window-dots span {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.15);
-        }
-        .window-dots span:nth-child(1) { background: #ef4444; }
-        .window-dots span:nth-child(2) { background: #f59e0b; }
-        .window-dots span:nth-child(3) { background: #10b981; }
-
-        .preview-url {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            padding: 0.25rem 0.85rem;
-            border-radius: 999px;
-        }
-
-        .preview-body {
-            padding: 1.75rem;
-            display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .preview-stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.85rem;
-        }
-
-        .mini-card {
-            background: rgba(30, 41, 59, 0.42);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1rem 1.1rem;
-        }
-
-        .mini-card-lbl {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 0.35rem;
-        }
-        .mini-card-val {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 800;
-            line-height: 1.1;
-        }
-        .mini-card-val.green { color: #34d399; }
-        .mini-card-val.blue { color: #38bdf8; }
-        .mini-card-sub {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            margin-top: 0.25rem;
-        }
-
-        .preview-courses {
-            background: rgba(30, 41, 59, 0.35);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1rem 1.15rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-        }
-        .preview-courses-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.84rem;
-            font-weight: 700;
-            margin-bottom: 0.25rem;
-        }
-        .preview-course-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.55rem 0.75rem;
-            background: rgba(2, 6, 23, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 0.65rem;
-            font-size: 0.82rem;
-        }
-        .grade-pill {
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0.18rem 0.55rem;
-            border-radius: 999px;
-            background: rgba(16, 185, 129, 0.14);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-        }
-
-        /* Section Common */
-        .section {
-            padding: 4.5rem 0;
-        }
-        .section-head {
-            text-align: center;
-            max-width: 680px;
-            margin: 0 auto 2.75rem;
-        }
-        .section-kicker {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--primary-bright);
-            margin-bottom: 0.6rem;
-        }
-        .section-head h2 {
-            font-size: clamp(1.75rem, 3.5vw, 2.55rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.75rem;
-        }
-        .section-head p {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-
-        /* Antigravity-Inspired Platform Download Tabs & Cards */
+        /* Minimal Underlined Platform Tabs */
         .platform-tabs {
             display: flex;
-            justify-content: center;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 2rem;
+            gap: 1.75rem;
+            margin-bottom: 2.25rem;
+            border-bottom: 1px solid var(--stone-border);
         }
 
         .platform-tab {
-            padding: 0.55rem 1.05rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.86rem;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.75rem 0.15rem;
+            font-family: var(--sans);
+            font-size: 0.84rem;
             font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #64748b;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            transition: all 0.2s;
+            margin-bottom: -1px;
+            transition: color 0.2s, border-color 0.2s;
         }
-        .platform-tab:hover {
-            color: var(--text);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
+        .platform-tab:hover { color: var(--ink); }
         .platform-tab.active {
-            background: rgba(16, 185, 129, 0.15);
-            border-color: rgba(16, 185, 129, 0.45);
-            color: var(--primary-bright);
+            color: var(--ink);
+            border-bottom-color: var(--emerald);
         }
 
         .download-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.15rem;
+            gap: 1.25rem;
         }
 
-        .download-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1.25rem;
-            padding: 1.5rem;
+        .dl-card {
+            background: var(--white);
+            border: 1px solid var(--stone-border);
+            border-radius: 4px;
+            padding: 1.75rem 1.5rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: all 0.25s ease;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
-        .download-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(16, 185, 129, 0.35);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+        .dl-card:hover {
+            transform: translateY(-3px);
+            border-color: #cbd5e1;
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.07);
         }
-        .download-card.recommended {
-            border-color: rgba(16, 185, 129, 0.45);
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.09), rgba(15, 23, 42, 0.72));
+        .dl-card.featured {
+            border-top: 3px solid var(--emerald);
         }
 
-        .dl-card-top {
-            margin-bottom: 1.35rem;
-        }
-        .dl-card-head {
+        .dl-card-meta {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1rem;
+            margin-bottom: 1.25rem;
         }
-        .dl-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 0.85rem;
-            background: rgba(16, 185, 129, 0.12);
-            color: var(--primary-bright);
+
+        .dl-card-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 3px;
+            background: #f1f5f9;
+            color: var(--ink);
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .dl-icon.blue { background: rgba(56, 189, 248, 0.12); color: #38bdf8; }
-        .dl-icon.purple { background: rgba(129, 140, 248, 0.12); color: #818cf8; }
-        .dl-icon.amber { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
-
-        .dl-tag {
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.24rem 0.6rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-muted);
-        }
-        .dl-tag.green {
-            background: rgba(16, 185, 129, 0.16);
-            color: #34d399;
+        .dl-card.featured .dl-card-icon {
+            background: rgba(5, 150, 105, 0.1);
+            color: var(--emerald);
         }
 
-        .download-card h3 {
-            font-size: 1.15rem;
+        .dl-badge {
+            font-size: 0.68rem;
             font-weight: 700;
-            margin-bottom: 0.45rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #64748b;
         }
-        .download-card p {
-            font-size: 0.86rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin-bottom: 0.9rem;
+        .dl-card.featured .dl-badge { color: var(--emerald); }
+
+        .dl-card h3 {
+            font-family: var(--serif);
+            font-size: 1.32rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
         }
-        .dl-meta {
+
+        .dl-card p {
+            font-size: 0.87rem;
+            color: var(--ink-muted);
+            line-height: 1.55;
+            margin-bottom: 1.25rem;
+        }
+
+        .dl-specs {
             list-style: none;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 0.95rem;
+            margin-bottom: 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 0.35rem;
+            gap: 0.45rem;
             font-size: 0.8rem;
-            color: #cbd5e1;
+            color: #334155;
         }
-        .dl-meta li {
+        .dl-specs li {
             display: flex;
             align-items: center;
             gap: 0.45rem;
         }
-        .dl-meta i {
+        .dl-specs i {
             width: 14px;
             height: 14px;
-            color: var(--primary-bright);
+            color: var(--emerald);
+            flex-shrink: 0;
         }
 
-        /* Features Bento */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1.25rem;
-            padding: 1.6rem;
-            transition: border-color 0.2s, transform 0.2s;
-        }
-        .feature-card:hover {
-            border-color: rgba(255, 255, 255, 0.16);
-            transform: translateY(-3px);
-        }
-        .feature-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 0.8rem;
-            background: rgba(16, 185, 129, 0.12);
-            color: var(--primary-bright);
-            display: flex;
+        .btn-card {
+            width: 100%;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1rem;
-        }
-        .feature-card h3 {
-            font-size: 1.1rem;
+            gap: 0.5rem;
+            padding: 0.82rem 1rem;
+            font-family: var(--sans);
+            font-size: 0.74rem;
             font-weight: 700;
-            margin-bottom: 0.45rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
-        .feature-card p {
+
+        .btn-card-primary {
+            background: var(--ink);
+            color: #ffffff;
+            border: 1px solid var(--ink);
+        }
+        .btn-card-primary:hover {
+            background: var(--emerald);
+            border-color: var(--emerald);
+        }
+
+        .btn-card-outline {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid #cbd5e1;
+        }
+        .btn-card-outline:hover {
+            border-color: var(--ink);
+            background: #f8fafc;
+        }
+
+        /* =========================================================
+           3. DEEP INK SECTION: ACADEMIC PLATFORM & LEDGER PREVIEW
+           ========================================================= */
+        .split-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 4.5rem;
+            align-items: center;
+        }
+
+        .feature-ledger {
+            margin-top: 2.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .feature-row {
+            padding: 1.35rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .feature-num {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--emerald-light);
+            padding-top: 0.25rem;
+        }
+
+        .feature-row h3 {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: #ffffff;
+        }
+
+        .feature-row p {
             font-size: 0.88rem;
-            color: var(--text-muted);
+            color: #94a3b8;
             line-height: 1.55;
         }
 
-        /* Grading Bar */
-        .scale-strip {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1.35rem;
-            padding: 1.65rem;
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 0.75rem;
-        }
-        .grade-box {
-            background: rgba(2, 6, 23, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 0.9rem;
-            padding: 0.9rem 0.75rem;
-            text-align: center;
-        }
-        .grade-letter {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary-bright);
-        }
-        .grade-pts {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text);
-        }
-        .grade-range {
-            font-size: 0.74rem;
-            color: var(--text-muted);
+        /* Transcript Ledger Preview Card */
+        .ledger-card {
+            background: #0f1623;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 32px 70px rgba(0, 0, 0, 0.5);
         }
 
-        /* Bottom Final CTA */
-        .cta-banner {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(99, 102, 241, 0.14));
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 1.6rem;
-            padding: 3rem 2rem;
-            text-align: center;
-        }
-        .cta-banner h2 {
-            font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-            font-weight: 800;
-            margin-bottom: 0.75rem;
-        }
-        .cta-banner p {
-            color: var(--text-muted);
-            max-width: 560px;
-            margin: 0 auto 1.75rem;
-        }
-        .cta-banner-actions {
+        .ledger-head {
+            padding: 1.4rem 1.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.85rem;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.02);
         }
 
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 2.25rem 0;
-            margin-top: 3rem;
-            color: var(--text-muted);
+        .ledger-head-left span {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: 0.2rem;
+        }
+        .ledger-head-left strong {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .ledger-gpa-pill {
+            text-align: right;
+        }
+        .ledger-gpa-pill span {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #34d399;
+        }
+        .ledger-gpa-pill strong {
+            font-family: var(--serif);
+            font-size: 1.85rem;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .ledger-table {
+            width: 100%;
+            border-collapse: collapse;
             font-size: 0.85rem;
         }
-        .footer-inner {
+        .ledger-table th {
+            text-align: left;
+            padding: 0.85rem 1.75rem;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #64748b;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .ledger-table td {
+            padding: 0.95rem 1.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+        .ledger-table tr:last-child td { border-bottom: none; }
+        .ledger-grade {
+            font-weight: 700;
+            color: #34d399;
+        }
+
+        .ledger-foot {
+            padding: 1.15rem 1.75rem;
+            background: rgba(5, 150, 105, 0.08);
+            border-top: 1px solid rgba(16, 185, 129, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        /* =========================================================
+           4. GRADING SYSTEM SECTION (WARM IVORY)
+           ========================================================= */
+        .standards-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .standards-panel {
+            background: var(--white);
+            border: 1px solid var(--stone-border);
+            border-radius: 4px;
+            padding: 2rem;
+        }
+
+        .standards-panel h3 {
+            font-family: var(--serif);
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.4rem;
+        }
+
+        .standards-panel > p {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .scale-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        .scale-table th {
+            text-align: left;
+            padding: 0.65rem 0.5rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #64748b;
+            border-bottom: 1px solid var(--stone-border);
+        }
+        .scale-table td {
+            padding: 0.75rem 0.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+        }
+        .scale-table tr:last-child td { border-bottom: none; }
+        .scale-letter {
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--emerald);
+        }
+
+        /* =========================================================
+           5. CLOSING INSTITUTIONAL CTA & FOOTER
+           ========================================================= */
+        .closing-cta {
+            background: #0d1320;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 5.5rem 0;
+            text-align: center;
+        }
+
+        .closing-cta h2 {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 600;
+            margin-bottom: 0.9rem;
+        }
+
+        .closing-cta p {
+            color: #94a3b8;
+            max-width: 540px;
+            margin: 0 auto 2.2rem;
+            font-size: 0.98rem;
+        }
+
+        .site-footer {
+            background: #070a11;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.25rem 0;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .footer-flex {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 1rem;
         }
+
         .footer-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.25rem;
+            gap: 1.5rem;
         }
         .footer-links a {
-            color: var(--text-muted);
+            color: #94a3b8;
             text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
         }
-        .footer-links a:hover { color: var(--primary-bright); }
+        .footer-links a:hover { color: #ffffff; }
 
-        @media (max-width: 980px) {
+        /* Responsive */
+        @media (max-width: 1024px) {
             .download-grid { grid-template-columns: repeat(2, 1fr); }
-            .features-grid { grid-template-columns: repeat(2, 1fr); }
-            .preview-body { grid-template-columns: 1fr; }
-            .scale-strip { grid-template-columns: repeat(3, 1fr); }
-            .nav-links { display: none; }
+            .split-showcase { grid-template-columns: 1fr; gap: 3rem; }
+            .standards-grid { grid-template-columns: 1fr; }
+            .editorial-header { flex-direction: column; align-items: flex-start; }
         }
 
-        @media (max-width: 640px) {
-            .hero { padding: 3.5rem 0 2.5rem; }
-            .hero-cta-row { grid-template-columns: 1fr; }
+        @media (max-width: 767px) {
+            .hero-nav { padding: 1.25rem 1.25rem; }
+            .nav-right .hide-sm { display: none; }
+            .hero-pillars { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1.25rem; }
             .download-grid { grid-template-columns: 1fr; }
-            .features-grid { grid-template-columns: 1fr; }
-            .scale-strip { grid-template-columns: repeat(2, 1fr); }
-            .nav-actions .btn-glass { display: none; }
+            .container { padding: 0 1.25rem; }
+            .section-ivory, .section-ink, .closing-cta { padding: 4rem 0; }
+            .btn-editorial { width: 100%; max-width: 300px; }
+        }
+
+        @media (max-width: 460px) {
+            .hero-pillars { grid-template-columns: 1fr; gap: 1.25rem; text-align: left; }
+            .pillar-item p { margin: 0; max-width: none; }
         }
     </style>
 </head>
 <body data-pwa-no-banner="true">
-    <div class="bg-grid"></div>
-    <div class="bg-orb orb-emerald"></div>
-    <div class="bg-orb orb-indigo"></div>
 
-    <!-- Top Navigation -->
-    <header class="top-nav">
-        <div class="top-nav-inner">
-            <a href="welcome.html" class="brand-link">
-                <span class="brand-badge"><i data-lucide="graduation-cap" style="width: 20px; height: 20px;"></i></span>
-                <span class="brand-wordmark">Spice<span>CGPA</span>.</span>
-            </a>
-
-            <nav class="nav-links" aria-label="Primary navigation">
-                <a href="#downloads">Downloads</a>
-                <a href="#features">Features</a>
-                <a href="#scales">Grading Scale</a>
-                <a href="help.html">Help &amp; Guide</a>
-            </nav>
-
-            <div class="nav-actions">
-                <a href="login.html" class="btn btn-glass" data-web-continue>
-                    <i data-lucide="globe" style="width: 16px;"></i>
-                    <span data-web-continue-label>Continue with Web</span>
-                </a>
-                <button type="button" class="btn btn-primary" data-pwa-install data-pwa-ready-text="Download App">
-                    <i data-lucide="download" style="width: 16px;"></i>
-                    <span data-pwa-label>Download App</span>
+    <!-- Slide-out Editorial Navigation Drawer -->
+    <div class="menu-backdrop" id="menu-backdrop"></div>
+    <aside class="menu-drawer" id="menu-drawer" aria-label="Site navigation">
+        <div>
+            <div class="drawer-top">
+                <span class="drawer-brand">SpiceCGPA Pro</span>
+                <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+                    <i data-lucide="x" style="width: 18px;"></i>
                 </button>
             </div>
+            <ul class="drawer-nav">
+                <li><a href="#top" data-drawer-link>Home <i data-lucide="arrow-up-right" style="width: 18px; opacity: 0.5;"></i></a></li>
+                <li><a href="#downloads" data-drawer-link>Download App <i data-lucide="arrow-up-right" style="width: 18px; opacity: 0.5;"></i></a></li>
+                <li><a href="#capabilities" data-drawer-link>Capabilities <i data-lucide="arrow-up-right" style="width: 18px; opacity: 0.5;"></i></a></li>
+                <li><a href="#standards" data-drawer-link>Grading Standard <i data-lucide="arrow-up-right" style="width: 18px; opacity: 0.5;"></i></a></li>
+                <li><a href="help.html">Help &amp; Guide <i data-lucide="arrow-up-right" style="width: 18px; opacity: 0.5;"></i></a></li>
+            </ul>
         </div>
-    </header>
+        <div class="drawer-footer">
+            <button type="button" class="btn-editorial btn-editorial-primary" style="width: 100%;" data-pwa-install data-pwa-ready-text="Download App">
+                <span data-pwa-label>Download App</span>
+            </button>
+            <a href="login.html" class="btn-editorial btn-editorial-outline" style="width: 100%;" data-web-continue>
+                <span data-web-continue-label>Continue with Web</span>
+            </a>
+        </div>
+    </aside>
 
-    <main>
-        <!-- Hero Welcome + Direct Choice -->
-        <section class="hero">
-            <div class="container">
-                <div class="hero-pill">
-                    <span class="ng-flag" aria-hidden="true"><span class="g"></span><span class="w"></span><span class="g"></span></span>
-                    <span>Built for Nigerian University, Polytechnic &amp; College Students</span>
+    <!-- =========================================================
+         HERO: FULL-BLEED EDITORIAL PHOTO + CENTERED SERIF + PILLARS
+         ========================================================= -->
+    <section class="hero" id="top">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <header class="hero-nav">
+            <div class="nav-left">
+                <button type="button" class="menu-trigger" id="menu-open" aria-label="Open navigation menu">
+                    <span class="menu-lines" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span>Menu</span>
+                </button>
+            </div>
+
+            <a href="welcome.html" class="crest-link" aria-label="SpiceCGPA Pro Home">
+                <!-- Institutional Academic Crest SVG -->
+                <svg class="crest-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 6L52 14V30C52 43.2 43.3 53.6 32 58C20.7 53.6 12 43.2 12 30V14L32 6Z" stroke="#FFFFFF" stroke-width="2.2" fill="rgba(10,14,22,0.45)"/>
+                    <path d="M32 11.5L47 17.5V29.8C47 40 40.3 48.2 32 52C23.7 48.2 17 40 17 29.8V17.5L32 11.5Z" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                    <path d="M32 21L44 26.5L32 32L20 26.5L32 21Z" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round" fill="rgba(16,185,129,0.28)"/>
+                    <path d="M44 26.5V34.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M24.5 29.2V34.5C24.5 34.5 27.6 38 32 38C36.4 38 39.5 34.5 39.5 34.5V29.2" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M25 43.5H39" stroke="#34D399" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </a>
+
+            <div class="nav-right">
+                <a href="#downloads" class="nav-text-link hide-sm">Downloads</a>
+                <a href="login.html" class="nav-text-link" data-web-continue>
+                    <span data-web-continue-label>Continue with Web</span>
+                </a>
+            </div>
+        </header>
+
+        <div class="hero-center">
+            <p class="hero-kicker">SpiceCGPA Pro · Nigerian Academic Platform</p>
+            <h1 class="hero-title">A Clear Path for Academic Excellence</h1>
+            <p class="hero-subtitle">
+                Welcome. Calculate your GPA and cumulative CGPA with institutional precision, plan every semester, and keep your transcripts ready — installed directly as an app or on the web.
+            </p>
+            <div class="hero-actions">
+                <button type="button" class="btn-editorial btn-editorial-primary" id="hero-download-btn" data-pwa-install data-pwa-ready-text="Download App">
+                    <i data-lucide="download" style="width: 15px; height: 15px;"></i>
+                    <span data-pwa-label>Download App</span>
+                </button>
+                <a href="login.html" class="btn-editorial btn-editorial-outline" id="hero-web-btn" data-web-continue>
+                    <span data-web-continue-label>Continue with Web</span>
+                    <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+                </a>
+            </div>
+            <p class="hero-secondary-link">
+                First time here? <a href="signup.html">Create your free student account</a> &nbsp;·&nbsp; <a href="#downloads">Compare download options</a>
+            </p>
+        </div>
+
+        <div class="hero-pillars-wrap">
+            <div class="hero-pillars">
+                <div class="pillar-item">
+                    <h3>Precision</h3>
+                    <p>Calibrated for Nigerian 5.0 and international 4.0 grading systems with instant standing updates.</p>
                 </div>
+                <div class="pillar-item">
+                    <h3>Clarity</h3>
+                    <p>Semester-by-semester tracking and clear visual analytics from 100 Level through graduation.</p>
+                </div>
+                <div class="pillar-item">
+                    <h3>Discipline</h3>
+                    <p>Integrated academic planner and course resource library to keep deadlines and materials organized.</p>
+                </div>
+                <div class="pillar-item">
+                    <h3>Portability</h3>
+                    <p>Install directly onto desktop or mobile with zero app store friction, or continue seamlessly online.</p>
+                </div>
+            </div>
+        </div>
 
-                <h1>
-                    Welcome to <span class="gradient-text">SpiceCGPA Pro</span>.<br>
-                    Track Every Grade to First Class.
-                </h1>
+        <div class="hero-bottom-bar" aria-hidden="true"></div>
+    </section>
 
-                <p class="hero-sub">
-                    Calculate your GPA and cumulative CGPA accurately across Nigerian 5.0 and 4.0 scales, organize every semester, manage course deadlines, and export printable transcripts — right in your browser or installed as an app.
+    <!-- =========================================================
+         DOWNLOADS & WEB ACCESS MATRIX (WARM EDITORIAL IVORY)
+         ========================================================= -->
+    <section class="section-ivory" id="downloads">
+        <div class="container">
+            <div class="editorial-header">
+                <div>
+                    <span class="eyebrow">01 · Platform Distribution</span>
+                    <h2 class="editorial-title">Download the App, or Continue on the Web</h2>
+                </div>
+                <p class="editorial-lead">
+                    Choose how you prefer to study. Install SpiceCGPA directly from your browser as a lightweight standalone application, or sign in immediately on the web.
                 </p>
+            </div>
 
-                <!-- Immediate Choice Box: Download App vs Continue with Web -->
-                <div class="hero-choice-card">
-                    <div class="hero-choice-label">Choose how you'd like to continue</div>
-                    <div class="hero-cta-row">
-                        <button type="button" class="choice-tile choice-tile-download" id="hero-download-btn" data-pwa-install data-pwa-ready-text="Download SpiceCGPA App">
-                            <span class="choice-tile-left">
-                                <span class="choice-icon green"><i data-lucide="download-cloud" style="width: 22px; height: 22px;"></i></span>
-                                <span>
-                                    <span class="choice-title" data-pwa-label>Download App</span>
-                                    <span class="choice-sub">Install directly on Phone, Tablet or PC</span>
-                                </span>
-                            </span>
-                            <i data-lucide="arrow-down-circle" style="width: 20px; color: #34d399;"></i>
-                        </button>
+            <div class="platform-tabs" role="tablist" aria-label="Filter download options">
+                <button type="button" class="platform-tab active" data-filter="all">All Platforms</button>
+                <button type="button" class="platform-tab" data-filter="desktop"><i data-lucide="monitor" style="width: 15px;"></i> Windows, Mac &amp; Linux</button>
+                <button type="button" class="platform-tab" data-filter="android"><i data-lucide="smartphone" style="width: 15px;"></i> Android</button>
+                <button type="button" class="platform-tab" data-filter="ios"><i data-lucide="tablet" style="width: 15px;"></i> iPhone &amp; iPad</button>
+                <button type="button" class="platform-tab" data-filter="web"><i data-lucide="globe" style="width: 15px;"></i> Web Edition</button>
+            </div>
 
-                        <a href="login.html" class="choice-tile choice-tile-web" id="hero-web-btn" data-web-continue>
-                            <span class="choice-tile-left">
-                                <span class="choice-icon blue"><i data-lucide="globe" style="width: 22px; height: 22px;"></i></span>
-                                <span>
-                                    <span class="choice-title" data-web-continue-label>Continue with Web</span>
-                                    <span class="choice-sub" data-web-continue-sub>Sign in &amp; open SpiceCGPA in browser</span>
-                                </span>
-                            </span>
-                            <i data-lucide="arrow-right" style="width: 20px; color: #38bdf8;"></i>
-                        </a>
+            <div class="download-grid" id="download-grid">
+                <!-- Desktop PWA -->
+                <article class="dl-card featured" data-platform="desktop">
+                    <div>
+                        <div class="dl-card-meta">
+                            <span class="dl-card-icon"><i data-lucide="laptop" style="width: 19px;"></i></span>
+                            <span class="dl-badge">Recommended · PC / Mac</span>
+                        </div>
+                        <h3>Desktop Application</h3>
+                        <p>Install SpiceCGPA in its own dedicated window with Start Menu or Dock access and cached offline startup.</p>
+                        <ul class="dl-specs">
+                            <li><i data-lucide="check"></i> Chrome &amp; Microsoft Edge</li>
+                            <li><i data-lucide="check"></i> Windows, macOS &amp; Linux</li>
+                            <li><i data-lucide="check"></i> Automatic silent updates</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-card btn-card-primary" data-pwa-install data-pwa-platform="desktop" data-pwa-ready-text="Install Desktop App">
+                        <i data-lucide="download" style="width: 14px;"></i>
+                        <span data-pwa-label>Download Desktop App</span>
+                    </button>
+                </article>
+
+                <!-- Android PWA -->
+                <article class="dl-card" data-platform="android">
+                    <div>
+                        <div class="dl-card-meta">
+                            <span class="dl-card-icon"><i data-lucide="smartphone" style="width: 19px;"></i></span>
+                            <span class="dl-badge">Mobile · Android</span>
+                        </div>
+                        <h3>Android App</h3>
+                        <p>Add SpiceCGPA straight to your home screen and app drawer with full-screen navigation and low data usage.</p>
+                        <ul class="dl-specs">
+                            <li><i data-lucide="check"></i> Chrome &amp; Samsung Internet</li>
+                            <li><i data-lucide="check"></i> Under 2 MB footprint</li>
+                            <li><i data-lucide="check"></i> Offline dashboard shell</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-card btn-card-outline" data-pwa-install data-pwa-platform="android" data-pwa-ready-text="Install Android App">
+                        <i data-lucide="download" style="width: 14px;"></i>
+                        <span data-pwa-label>Download for Android</span>
+                    </button>
+                </article>
+
+                <!-- iOS PWA -->
+                <article class="dl-card" data-platform="ios">
+                    <div>
+                        <div class="dl-card-meta">
+                            <span class="dl-card-icon"><i data-lucide="tablet-smartphone" style="width: 19px;"></i></span>
+                            <span class="dl-badge">Mobile · iOS / iPadOS</span>
+                        </div>
+                        <h3>iPhone &amp; iPad</h3>
+                        <p>Install via Safari's Add to Home Screen for a dedicated app icon and distraction-free full-screen study view.</p>
+                        <ul class="dl-specs">
+                            <li><i data-lucide="check"></i> Safari iOS &amp; iPadOS</li>
+                            <li><i data-lucide="check"></i> No App Store required</li>
+                            <li><i data-lucide="check"></i> Cloud-synced courses</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-card btn-card-outline" data-pwa-install data-pwa-platform="ios">
+                        <i data-lucide="share" style="width: 14px;"></i>
+                        <span>iOS Install Guide</span>
+                    </button>
+                </article>
+
+                <!-- Continue with Web -->
+                <article class="dl-card" data-platform="web">
+                    <div>
+                        <div class="dl-card-meta">
+                            <span class="dl-card-icon"><i data-lucide="globe" style="width: 19px;"></i></span>
+                            <span class="dl-badge">Instant Access</span>
+                        </div>
+                        <h3>Web Browser</h3>
+                        <p>Prefer zero installation? Sign straight into the full web dashboard from any desktop, campus PC, or mobile browser.</p>
+                        <ul class="dl-specs">
+                            <li><i data-lucide="check"></i> Google Sign-In &amp; email login</li>
+                            <li><i data-lucide="check"></i> Works in every modern browser</li>
+                            <li><i data-lucide="check"></i> Real-time cloud persistence</li>
+                        </ul>
+                    </div>
+                    <a href="login.html" class="btn-card btn-card-outline" data-web-continue>
+                        <span data-web-continue-label>Continue with Web</span>
+                        <i data-lucide="arrow-right" style="width: 14px;"></i>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CAPABILITIES & ARCHITECTURAL LEDGER PREVIEW (DEEP INK)
+         ========================================================= -->
+    <section class="section-ink" id="capabilities">
+        <div class="container">
+            <div class="split-showcase">
+                <div>
+                    <span class="eyebrow">02 · Academic Architecture</span>
+                    <h2 class="editorial-title">Every Semester, Every Credit Unit, Accounted For.</h2>
+
+                    <div class="feature-ledger">
+                        <div class="feature-row">
+                            <span class="feature-num">01</span>
+                            <div>
+                                <h3>Dual 5.0 &amp; 4.0 Scale Calculations</h3>
+                                <p>Record letter grades or numeric scores and switch between Nigerian 5-point and international 4-point scales in Settings.</p>
+                            </div>
+                        </div>
+                        <div class="feature-row">
+                            <span class="feature-num">02</span>
+                            <div>
+                                <h3>Semester Archives &amp; GPA Analytics</h3>
+                                <p>Compare performance across Harmattan and Rain semesters with interactive trend charts and cumulative projections.</p>
+                            </div>
+                        </div>
+                        <div class="feature-row">
+                            <span class="feature-num">03</span>
+                            <div>
+                                <h3>Academic Planner &amp; Course Resources</h3>
+                                <p>Track upcoming exams and assignments while keeping lecture portals, handouts, and past question links organized by course.</p>
+                            </div>
+                        </div>
+                        <div class="feature-row">
+                            <span class="feature-num">04</span>
+                            <div>
+                                <h3>Printable Transcripts &amp; CSV Backups</h3>
+                                <p>Generate clean PDF academic summaries for personal records or export your entire course history to spreadsheet format.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="hero-sub-links">
-                    <span>New to SpiceCGPA? <a href="signup.html">Create a free student account</a></span>
-                    <span>•</span>
-                    <a href="#downloads">See all download options ↓</a>
-                </div>
-
-                <!-- Antigravity-Inspired Live App Preview -->
-                <div class="preview-shell" aria-label="SpiceCGPA Dashboard Preview">
-                    <div class="preview-topbar">
-                        <div class="window-dots" aria-hidden="true">
-                            <span></span><span></span><span></span>
+                <!-- Sample Academic Ledger Card -->
+                <div class="ledger-card" aria-label="Sample Academic Summary">
+                    <div class="ledger-head">
+                        <div class="ledger-head-left">
+                            <span>2026 / 2027 Session · 200 Level</span>
+                            <strong>First Semester Transcript</strong>
                         </div>
-                        <div class="preview-url">SpiceCGPA Pro · 2026/2027 Session · 5.0 Scale</div>
-                        <span style="font-size: 0.74rem; color: #34d399; font-weight: 600;">● Cloud Synced</span>
+                        <div class="ledger-gpa-pill">
+                            <span>Semester GPA</span>
+                            <strong>4.80</strong>
+                        </div>
                     </div>
-                    <div class="preview-body">
-                        <div class="preview-stats">
-                            <div class="mini-card">
-                                <div class="mini-card-lbl">Current CGPA</div>
-                                <div class="mini-card-val green">4.82</div>
-                                <div class="mini-card-sub">First Class Honours 🏅</div>
-                            </div>
-                            <div class="mini-card">
-                                <div class="mini-card-lbl">Total Units</div>
-                                <div class="mini-card-val blue">44</div>
-                                <div class="mini-card-sub">12 Courses Recorded</div>
-                            </div>
-                            <div class="mini-card">
-                                <div class="mini-card-lbl">Target Goal</div>
-                                <div class="mini-card-val">4.90</div>
-                                <div class="mini-card-sub">+0.08 needed this semester</div>
-                            </div>
-                            <div class="mini-card">
-                                <div class="mini-card-lbl">PDF Transcript</div>
-                                <div class="mini-card-val" style="font-size: 1.25rem; margin-top: 0.25rem;">1-Click Export</div>
-                                <div class="mini-card-sub">Clean academic summary</div>
-                            </div>
-                        </div>
 
-                        <div class="preview-courses">
-                            <div class="preview-courses-head">
-                                <span>200 Level · First Semester</span>
-                                <span style="color: #34d399;">GPA 4.86</span>
-                            </div>
-                            <div class="preview-course-row">
-                                <span><strong>CSC 201</strong> · Data Structures</span>
-                                <span style="color: var(--text-muted);">3 Units</span>
-                                <span class="grade-pill">A (5.0)</span>
-                            </div>
-                            <div class="preview-course-row">
-                                <span><strong>MTH 203</strong> · Linear Algebra</span>
-                                <span style="color: var(--text-muted);">3 Units</span>
-                                <span class="grade-pill">A (5.0)</span>
-                            </div>
-                            <div class="preview-course-row">
-                                <span><strong>GST 201</strong> · Nigerian Peoples</span>
-                                <span style="color: var(--text-muted);">2 Units</span>
-                                <span class="grade-pill" style="color: #38bdf8; border-color: rgba(56,189,248,0.3); background: rgba(56,189,248,0.12);">B (4.0)</span>
-                            </div>
-                        </div>
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Units</th>
+                                <th>Grade</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>CSC 201</strong> · Data Structures</td>
+                                <td>3</td>
+                                <td class="ledger-grade">A</td>
+                                <td>15.0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MTH 203</strong> · Linear Algebra I</td>
+                                <td>3</td>
+                                <td class="ledger-grade">A</td>
+                                <td>15.0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CSC 205</strong> · Computer Architecture</td>
+                                <td>2</td>
+                                <td class="ledger-grade">A</td>
+                                <td>10.0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>GST 201</strong> · Nigerian Peoples &amp; Culture</td>
+                                <td>2</td>
+                                <td class="ledger-grade" style="color: #38bdf8;">B</td>
+                                <td>8.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="ledger-foot">
+                        <span>Academic Standing: <strong style="color: #34d399;">First Class Honours</strong></span>
+                        <span>10 Credit Units · 48 Quality Points</span>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Multi-Surface Downloads Section (Antigravity-style Series of Downloads) -->
-        <section class="section" id="downloads">
-            <div class="container">
-                <div class="section-head">
-                    <span class="section-kicker">Install Anywhere</span>
-                    <h2>Download SpiceCGPA for Your Device</h2>
-                    <p>No app store approval wait or heavy installer — install the official Progressive Web App directly from this site or keep using it in your browser.</p>
+    <!-- =========================================================
+         GRADING STANDARD LEDGER (WARM IVORY)
+         ========================================================= -->
+    <section class="section-ivory" id="standards">
+        <div class="container">
+            <div class="editorial-header">
+                <div>
+                    <span class="eyebrow">03 · Nigerian Standard</span>
+                    <h2 class="editorial-title">Grading Scale &amp; Honours Classification</h2>
+                </div>
+                <p class="editorial-lead">
+                    Built around the standard Nigerian 5-point university grading framework, with seamless support for institutions using the 4-point scale.
+                </p>
+            </div>
+
+            <div class="standards-grid">
+                <div class="standards-panel">
+                    <h3>5-Point Grading Breakdown</h3>
+                    <p>Official point weightings applied automatically when adding courses.</p>
+                    <table class="scale-table">
+                        <thead>
+                            <tr>
+                                <th>Grade</th>
+                                <th>Score Range</th>
+                                <th>Grade Points</th>
+                                <th>Remark</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="scale-letter">A</td>
+                                <td>70 – 100</td>
+                                <td>5.0</td>
+                                <td>Excellent</td>
+                            </tr>
+                            <tr>
+                                <td class="scale-letter">B</td>
+                                <td>60 – 69</td>
+                                <td>4.0</td>
+                                <td>Very Good</td>
+                            </tr>
+                            <tr>
+                                <td class="scale-letter">C</td>
+                                <td>50 – 59</td>
+                                <td>3.0</td>
+                                <td>Good</td>
+                            </tr>
+                            <tr>
+                                <td class="scale-letter">D</td>
+                                <td>45 – 49</td>
+                                <td>2.0</td>
+                                <td>Fair</td>
+                            </tr>
+                            <tr>
+                                <td class="scale-letter">E</td>
+                                <td>40 – 44</td>
+                                <td>1.0</td>
+                                <td>Pass</td>
+                            </tr>
+                            <tr>
+                                <td class="scale-letter" style="color: #dc2626;">F</td>
+                                <td>0 – 39</td>
+                                <td>0.0</td>
+                                <td>Fail</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
-                <div class="platform-tabs" role="tablist" aria-label="Filter download options">
-                    <button type="button" class="platform-tab active" data-filter="all">All Platforms</button>
-                    <button type="button" class="platform-tab" data-filter="desktop"><i data-lucide="monitor" style="width: 15px;"></i> Windows / Mac / Linux</button>
-                    <button type="button" class="platform-tab" data-filter="android"><i data-lucide="smartphone" style="width: 15px;"></i> Android</button>
-                    <button type="button" class="platform-tab" data-filter="ios"><i data-lucide="tablet" style="width: 15px;"></i> iPhone &amp; iPad</button>
-                    <button type="button" class="platform-tab" data-filter="web"><i data-lucide="globe" style="width: 15px;"></i> Web App</button>
-                </div>
-
-                <div class="download-grid" id="download-grid">
-                    <!-- Desktop App -->
-                    <article class="download-card recommended" data-platform="desktop">
-                        <div class="dl-card-top">
-                            <div class="dl-card-head">
-                                <span class="dl-icon"><i data-lucide="laptop"></i></span>
-                                <span class="dl-tag green">Desktop PWA</span>
-                            </div>
-                            <h3>Windows, Mac &amp; Linux</h3>
-                            <p>Run SpiceCGPA in its own standalone window with a desktop &amp; Start Menu shortcut.</p>
-                            <ul class="dl-meta">
-                                <li><i data-lucide="check"></i> Chrome &amp; Microsoft Edge ready</li>
-                                <li><i data-lucide="check"></i> Offline shell caching</li>
-                                <li><i data-lucide="check"></i> Instant automatic updates</li>
-                            </ul>
-                        </div>
-                        <button type="button" class="btn btn-primary" data-pwa-install data-pwa-platform="desktop" data-pwa-ready-text="Install Desktop App">
-                            <i data-lucide="download" style="width: 16px;"></i>
-                            <span data-pwa-label>Download for PC / Mac</span>
-                        </button>
-                    </article>
-
-                    <!-- Android App -->
-                    <article class="download-card" data-platform="android">
-                        <div class="dl-card-top">
-                            <div class="dl-card-head">
-                                <span class="dl-icon blue"><i data-lucide="smartphone"></i></span>
-                                <span class="dl-tag">Android</span>
-                            </div>
-                            <h3>Android App</h3>
-                            <p>Add SpiceCGPA directly to your Android home screen and app drawer in one tap.</p>
-                            <ul class="dl-meta">
-                                <li><i data-lucide="check"></i> Full-screen mobile UI</li>
-                                <li><i data-lucide="check"></i> Under 2 MB storage footprint</li>
-                                <li><i data-lucide="check"></i> Chrome &amp; Samsung Internet</li>
-                            </ul>
-                        </div>
-                        <button type="button" class="btn btn-glass" data-pwa-install data-pwa-platform="android" data-pwa-ready-text="Install Android App">
-                            <i data-lucide="download" style="width: 16px;"></i>
-                            <span data-pwa-label>Download for Android</span>
-                        </button>
-                    </article>
-
-                    <!-- iOS App -->
-                    <article class="download-card" data-platform="ios">
-                        <div class="dl-card-top">
-                            <div class="dl-card-head">
-                                <span class="dl-icon purple"><i data-lucide="tablet-smartphone"></i></span>
-                                <span class="dl-tag">iOS / iPadOS</span>
-                            </div>
-                            <h3>iPhone &amp; iPad</h3>
-                            <p>Install via Safari's Add to Home Screen for a native full-screen app icon on iOS.</p>
-                            <ul class="dl-meta">
-                                <li><i data-lucide="check"></i> Custom SpiceCGPA home icon</li>
-                                <li><i data-lucide="check"></i> No App Store needed</li>
-                                <li><i data-lucide="check"></i> Syncs with your cloud account</li>
-                            </ul>
-                        </div>
-                        <button type="button" class="btn btn-glass" data-pwa-install data-pwa-platform="ios">
-                            <i data-lucide="share" style="width: 16px;"></i>
-                            <span>Install on iPhone / iPad</span>
-                        </button>
-                    </article>
-
-                    <!-- Continue with Web -->
-                    <article class="download-card" data-platform="web">
-                        <div class="dl-card-top">
-                            <div class="dl-card-head">
-                                <span class="dl-icon amber"><i data-lucide="globe"></i></span>
-                                <span class="dl-tag">Browser</span>
-                            </div>
-                            <h3>Continue with Web</h3>
-                            <p>Prefer not to install? Use the complete SpiceCGPA experience straight in your browser.</p>
-                            <ul class="dl-meta">
-                                <li><i data-lucide="check"></i> Zero download required</li>
-                                <li><i data-lucide="check"></i> Google Sign-In &amp; email login</li>
-                                <li><i data-lucide="check"></i> Works on any device</li>
-                            </ul>
-                        </div>
-                        <a href="login.html" class="btn btn-glass" data-web-continue>
-                            <i data-lucide="log-in" style="width: 16px;"></i>
-                            <span data-web-continue-label>Continue with Web</span>
-                        </a>
-                    </article>
+                <div class="standards-panel">
+                    <h3>Honours Classification</h3>
+                    <p>Cumulative CGPA thresholds tracked continuously on your dashboard.</p>
+                    <table class="scale-table">
+                        <thead>
+                            <tr>
+                                <th>CGPA Range</th>
+                                <th>Class of Degree</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>4.50 – 5.00</strong></td>
+                                <td style="color: var(--emerald); font-weight: 600;">First Class Honours</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3.50 – 4.49</strong></td>
+                                <td>Second Class Honours (Upper)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2.40 – 3.49</strong></td>
+                                <td>Second Class Honours (Lower)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1.50 – 2.39</strong></td>
+                                <td>Third Class Honours</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1.00 – 1.49</strong></td>
+                                <td>Pass</td>
+                            </tr>
+                            <tr>
+                                <td><strong>0.00 – 0.99</strong></td>
+                                <td style="color: #dc2626;">Fail / Probation</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Features Bento -->
-        <section class="section" id="features">
-            <div class="container">
-                <div class="section-head">
-                    <span class="section-kicker">Everything You Need</span>
-                    <h2>What SpiceCGPA Pro Does</h2>
-                    <p>Built from the ground up for Nigerian academic workflows — from 100 Level entry to graduation.</p>
-                </div>
-
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i data-lucide="calculator"></i></div>
-                        <h3>Accurate 5.0 &amp; 4.0 GPA Engine</h3>
-                        <p>Instant grade point calculations for every course, semester GPA, and overall CGPA with automatic degree classification.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i data-lucide="trending-up"></i></div>
-                        <h3>Interactive Progress Analytics</h3>
-                        <p>Visualize your semester-to-semester trajectory with charts so you always know how each grade affects your standing.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i data-lucide="calendar-check"></i></div>
-                        <h3>Academic Planner &amp; Resources</h3>
-                        <p>Stay ahead of assignments, tests, and exam dates while saving course handouts, portals, and past question links.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i data-lucide="file-text"></i></div>
-                        <h3>Printable PDF Transcripts</h3>
-                        <p>Export clean, structured academic result summaries as PDF or download all your course records as CSV anytime.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i data-lucide="shield-check"></i></div>
-                        <h3>Secure Cloud Sync &amp; Google Login</h3>
-                        <p>Sign in with your email, `.gvu.ed` handle, or Google account so your academic history stays safe across devices.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i data-lucide="wifi-off"></i></div>
-                        <h3>Installable &amp; Offline Ready</h3>
-                        <p>Install directly from the website on desktop or phone for fast startup and cached app-shell access even on poor networks.</p>
-                    </div>
-                </div>
+    <!-- =========================================================
+         CLOSING CTA & INSTITUTIONAL FOOTER
+         ========================================================= -->
+    <section class="closing-cta">
+        <div class="container">
+            <span class="eyebrow">Get Started</span>
+            <h2>Begin Your Academic Record Today</h2>
+            <p>Download the SpiceCGPA app directly to your phone or computer, or sign in right away in your web browser.</p>
+            <div class="hero-actions">
+                <button type="button" class="btn-editorial btn-editorial-primary" data-pwa-install data-pwa-ready-text="Download App">
+                    <i data-lucide="download" style="width: 15px; height: 15px;"></i>
+                    <span data-pwa-label>Download App</span>
+                </button>
+                <a href="login.html" class="btn-editorial btn-editorial-outline" data-web-continue>
+                    <span data-web-continue-label>Continue with Web</span>
+                    <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+                </a>
             </div>
-        </section>
+            <p class="hero-secondary-link">
+                Need a new account? <a href="signup.html">Register free in under a minute</a>
+            </p>
+        </div>
+    </section>
 
-        <!-- Nigerian 5.0 Grading System Quick Overview -->
-        <section class="section" id="scales">
-            <div class="container">
-                <div class="section-head">
-                    <span class="section-kicker">Nigerian 5-Point Standard</span>
-                    <h2>Built Around Real Nigerian Grading Rules</h2>
-                    <p>Switch seamlessly between the Nigerian 5.0 system and international 4.0 scale in Settings.</p>
-                </div>
-
-                <div class="scale-strip">
-                    <div class="grade-box">
-                        <div class="grade-letter">A</div>
-                        <div class="grade-pts">5 Points</div>
-                        <div class="grade-range">70 – 100 · Excellent</div>
-                    </div>
-                    <div class="grade-box">
-                        <div class="grade-letter">B</div>
-                        <div class="grade-pts">4 Points</div>
-                        <div class="grade-range">60 – 69 · Very Good</div>
-                    </div>
-                    <div class="grade-box">
-                        <div class="grade-letter">C</div>
-                        <div class="grade-pts">3 Points</div>
-                        <div class="grade-range">50 – 59 · Good</div>
-                    </div>
-                    <div class="grade-box">
-                        <div class="grade-letter">D</div>
-                        <div class="grade-pts">2 Points</div>
-                        <div class="grade-range">45 – 49 · Fair</div>
-                    </div>
-                    <div class="grade-box">
-                        <div class="grade-letter">E</div>
-                        <div class="grade-pts">1 Point</div>
-                        <div class="grade-range">40 – 44 · Pass</div>
-                    </div>
-                    <div class="grade-box">
-                        <div class="grade-letter" style="color: #f87171;">F</div>
-                        <div class="grade-pts">0 Points</div>
-                        <div class="grade-range">0 – 39 · Fail</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Final CTA -->
-        <section class="section">
-            <div class="container">
-                <div class="cta-banner">
-                    <h2>Ready to Take Control of Your CGPA?</h2>
-                    <p>Install SpiceCGPA directly onto your phone or computer, or jump right into the web app and sign in.</p>
-                    <div class="cta-banner-actions">
-                        <button type="button" class="btn btn-primary btn-lg" data-pwa-install data-pwa-ready-text="Download App Now">
-                            <i data-lucide="download" style="width: 18px;"></i>
-                            <span data-pwa-label>Download App</span>
-                        </button>
-                        <a href="login.html" class="btn btn-glass btn-lg" data-web-continue>
-                            <i data-lucide="globe" style="width: 18px;"></i>
-                            <span data-web-continue-label>Continue with Web</span>
-                        </a>
-                        <a href="signup.html" class="btn btn-glass btn-lg">
-                            <i data-lucide="user-plus" style="width: 18px;"></i>
-                            <span>Create Free Account</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container footer-inner">
+    <footer class="site-footer">
+        <div class="container footer-flex">
             <span>© 2026 SpiceCGPA Pro · Built for Nigerian Students</span>
-            <div class="footer-links">
+            <nav class="footer-links" aria-label="Footer links">
                 <a href="login.html">Sign In</a>
-                <a href="signup.html">Create Account</a>
+                <a href="signup.html">Register</a>
                 <a href="help.html">Help &amp; Guide</a>
                 <a href="admin-login.html">Admin Portal</a>
-            </div>
+            </nav>
         </div>
     </footer>
 
@@ -1187,7 +1406,31 @@
     <script>
         lucide.createIcons();
 
-        // If user already has an active session in localStorage, point "Continue with Web" straight to dashboard
+        // Menu drawer controls
+        const menuOpenBtn = document.getElementById('menu-open');
+        const menuCloseBtn = document.getElementById('drawer-close');
+        const menuDrawer = document.getElementById('menu-drawer');
+        const menuBackdrop = document.getElementById('menu-backdrop');
+
+        function toggleDrawer(open) {
+            menuDrawer.classList.toggle('open', open);
+            menuBackdrop.classList.toggle('open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        menuOpenBtn.addEventListener('click', () => toggleDrawer(true));
+        menuCloseBtn.addEventListener('click', () => toggleDrawer(false));
+        menuBackdrop.addEventListener('click', () => toggleDrawer(false));
+        document.querySelectorAll('[data-drawer-link]').forEach((link) => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && menuDrawer.classList.contains('open')) {
+                toggleDrawer(false);
+            }
+        });
+
+        // Update "Continue with Web" links when user already has an active session
         (function syncExistingSessionLinks() {
             try {
                 const rawUser = localStorage.getItem('user');
@@ -1198,16 +1441,13 @@
                     document.querySelectorAll('[data-web-continue-label]').forEach((el) => {
                         el.textContent = 'Open Dashboard';
                     });
-                    document.querySelectorAll('[data-web-continue-sub]').forEach((el) => {
-                        el.textContent = 'You are signed in — jump into your dashboard';
-                    });
                 }
             } catch (e) {}
         })();
 
         // Platform filter tabs
         const filterTabs = document.querySelectorAll('.platform-tab');
-        const downloadCards = document.querySelectorAll('#download-grid .download-card');
+        const downloadCards = document.querySelectorAll('#download-grid .dl-card');
         const downloadGrid = document.getElementById('download-grid');
 
         filterTabs.forEach((tab) => {
@@ -1224,9 +1464,7 @@
                 });
 
                 if (downloadGrid) {
-                    downloadGrid.style.gridTemplateColumns = visibleCount === 1
-                        ? 'minmax(0, 440px)'
-                        : '';
+                    downloadGrid.style.gridTemplateColumns = visibleCount === 1 ? 'minmax(0, 440px)' : '';
                     downloadGrid.style.justifyContent = visibleCount === 1 ? 'center' : '';
                 }
             });
