@@ -48,7 +48,7 @@ export default function RankingsTab({ students }) {
 
         {/* Top Performer Card */}
         {rankedStudents.length > 0 && (
-          <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 px-4 py-3 rounded-xl flex items-center gap-3">
+          <div className="border border-amber-500/20 px-4 py-3 rounded-xl flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center flex-shrink-0 border border-amber-500/30">
               <Trophy className="w-5 h-5 text-amber-400" />
             </div>
@@ -62,7 +62,7 @@ export default function RankingsTab({ students }) {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-white/[0.01] border border-white/[0.04] p-4 rounded-xl">
+      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-[#161c22] border border-[#2a333d] p-4 rounded-xl">
         {/* Search */}
         <div className="relative w-full sm:w-72">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
@@ -71,7 +71,7 @@ export default function RankingsTab({ students }) {
             placeholder="Search by name or matric..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white/[0.03] border border-white/[0.06] rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 transition-colors"
+            className="w-full bg-[#161c22] border border-[#2a333d] rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#4fb287] transition-colors"
           />
         </div>
 
@@ -81,10 +81,10 @@ export default function RankingsTab({ students }) {
           <select
             value={selectedDept}
             onChange={(e) => setSelectedDept(e.target.value)}
-            className="bg-white/[0.03] border border-white/[0.06] text-xs text-slate-400 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500/50 transition-colors cursor-pointer"
+            className="bg-[#161c22] border border-[#2a333d] text-xs text-slate-400 rounded-xl px-3 py-2 focus:outline-none focus:border-[#4fb287] transition-colors cursor-pointer"
           >
             {departments.map((dept) => (
-              <option key={dept} value={dept} className="bg-[#0B0F19]">
+              <option key={dept} value={dept} className="bg-[#101418]">
                 {dept}
               </option>
             ))}
@@ -93,11 +93,11 @@ export default function RankingsTab({ students }) {
       </div>
 
       {/* Rankings Table */}
-      <div className="glass rounded-xl border border-white/5 overflow-hidden">
+      <div className="surface rounded-xl border border-[#2a333d] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/[0.06] bg-white/[0.01]">
+              <tr className="border-b border-[#2a333d] bg-[#161c22]">
                 <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-slate-500 w-16 text-center">Rank</th>
                 <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-slate-500">Student Name</th>
                 <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-wider text-slate-500">Matric Number</th>
@@ -112,7 +112,7 @@ export default function RankingsTab({ students }) {
                   const degree = getClassOfDegreeBadge(s.cgpa);
                   const isTop3 = s.rank <= 3;
                   return (
-                    <tr key={s.id} className="hover:bg-white/[0.01] transition-colors">
+                    <tr key={s.id} className="hover:bg-[#1d252e] transition-colors">
                       <td className="px-6 py-4 text-center font-bold">
                         {isTop3 ? (
                           <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full border text-xs ${

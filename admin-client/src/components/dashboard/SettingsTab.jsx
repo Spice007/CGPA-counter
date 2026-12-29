@@ -40,7 +40,7 @@ export default function SettingsTab() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Configurations Box */}
-        <div className="md:col-span-2 glass rounded-xl border border-white/5 p-6">
+        <div className="md:col-span-2 surface rounded-xl border border-[#2a333d] p-6">
           <h3 className="text-sm font-bold text-white mb-6 flex items-center gap-2">
             <Settings className="w-4.5 h-4.5 text-emerald-400" />
             Global Institution Profile
@@ -54,7 +54,7 @@ export default function SettingsTab() {
                   type="text"
                   value={schoolName}
                   onChange={(e) => setSchoolName(e.target.value)}
-                  className="w-full bg-white/[0.03] border border-white/[0.06] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 transition-colors"
+                  className="w-full bg-[#161c22] border border-[#2a333d] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#4fb287] transition-colors"
                 />
               </div>
 
@@ -63,10 +63,10 @@ export default function SettingsTab() {
                 <select
                   value={gradingScale}
                   onChange={(e) => setGradingScale(e.target.value)}
-                  className="w-full bg-white/[0.03] border border-white/[0.06] text-xs text-slate-400 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500/50 transition-colors cursor-pointer"
+                  className="w-full bg-[#161c22] border border-[#2a333d] text-xs text-slate-400 rounded-xl px-4 py-3 focus:outline-none focus:border-[#4fb287] transition-colors cursor-pointer"
                 >
-                  <option value="5.0 Scale" className="bg-[#0B0F19]">5.0 Scale (Standard Nigerian)</option>
-                  <option value="4.0 Scale" className="bg-[#0B0F19]">4.0 Scale (US/WASSCE)</option>
+                  <option value="5.0 Scale" className="bg-[#101418]">5.0 Scale (Standard Nigerian)</option>
+                  <option value="4.0 Scale" className="bg-[#101418]">4.0 Scale (US/WASSCE)</option>
                 </select>
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function SettingsTab() {
                   type="number"
                   value={passGrade}
                   onChange={(e) => setPassGrade(e.target.value)}
-                  className="w-full bg-white/[0.03] border border-white/[0.06] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 transition-colors"
+                  className="w-full bg-[#161c22] border border-[#2a333d] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#4fb287] transition-colors"
                 />
               </div>
 
@@ -88,7 +88,7 @@ export default function SettingsTab() {
                   type="text"
                   value="Automatic Live Sync Tunnel Active"
                   disabled
-                  className="w-full bg-white/[0.01] border border-white/[0.03] rounded-xl px-4 py-3 text-xs text-slate-600 focus:outline-none"
+                  className="w-full bg-[#161c22] border border-[#2a333d] rounded-xl px-4 py-3 text-xs text-slate-600 focus:outline-none"
                 />
               </div>
             </div>
@@ -107,17 +107,17 @@ export default function SettingsTab() {
         {/* Database Snapshots & Warnings */}
         <div className="space-y-6">
           {/* Database Info Card */}
-          <div className="glass rounded-xl border border-white/5 p-5 space-y-4">
+          <div className="surface rounded-xl border border-[#2a333d] p-5 space-y-4">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <Database className="w-4.5 h-4.5 text-cyan-400" />
               Database Status
             </h3>
             <div className="space-y-2">
-              <div className="flex justify-between text-xs pb-1.5 border-b border-white/[0.04]">
+              <div className="flex justify-between text-xs pb-1.5 border-b border-[#2a333d]">
                 <span className="text-slate-400">Driver</span>
                 <span className="font-semibold text-white">MongoDB Atlas</span>
               </div>
-              <div className="flex justify-between text-xs pb-1.5 border-b border-white/[0.04]">
+              <div className="flex justify-between text-xs pb-1.5 border-b border-[#2a333d]">
                 <span className="text-slate-400">Environment</span>
                 <span className="font-semibold text-white">Production</span>
               </div>
@@ -141,7 +141,7 @@ export default function SettingsTab() {
           </div>
 
           {/* Security Alert box */}
-          <div className="glass rounded-xl border border-white/5 p-5 border-l-2 border-l-red-500 bg-red-500/[0.02] space-y-2">
+          <div className="surface rounded-xl border border-[#2a333d] p-5 border-l-2 border-l-red-500 bg-red-500/[0.02] space-y-2">
             <h4 className="text-xs font-bold text-red-400 flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4" />
               Security Note

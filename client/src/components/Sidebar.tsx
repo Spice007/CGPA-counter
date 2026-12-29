@@ -38,9 +38,9 @@ export default function Sidebar() {
     };
 
     return (
-        <aside className="w-72 bg-dark-surface/50 backdrop-blur-xl border-r border-white/5 h-screen sticky top-0 flex flex-col p-6">
+        <aside className="w-72 bg-dark-surface border-r border-[#2a333d] h-screen sticky top-0 flex flex-col p-6">
             <div className="flex items-center gap-3 mb-12 px-2">
-                <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+                <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
                     <GraduationCap className="text-white" size={24} />
                 </div>
                 <span className="text-xl font-bold font-outfit tracking-tight">NaijaCGPA<span className="text-primary">.</span></span>
@@ -56,8 +56,8 @@ export default function Sidebar() {
                             className={cn(
                                 "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group",
                                 isActive 
-                                    ? "bg-primary text-white shadow-lg shadow-primary/20" 
-                                    : "text-gray-400 hover:bg-white/5 hover:text-white"
+                                    ? "bg-primary text-white  " 
+                                    : "text-gray-400  hover:text-white"
                             )}
                         >
                             <item.icon size={20} className={cn("transition-colors", isActive ? "text-white" : "group-hover:text-primary")} />

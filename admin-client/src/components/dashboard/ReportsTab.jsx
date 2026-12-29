@@ -56,7 +56,7 @@ export default function ReportsTab({ students }) {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="glass rounded-xl border border-white/5 p-5 flex items-center gap-4">
+        <div className="surface rounded-xl border border-[#2a333d] p-5 flex items-center gap-4">
           <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
             <Users className="w-5 h-5" />
           </div>
@@ -66,7 +66,7 @@ export default function ReportsTab({ students }) {
           </div>
         </div>
 
-        <div className="glass rounded-xl border border-white/5 p-5 flex items-center gap-4">
+        <div className="surface rounded-xl border border-[#2a333d] p-5 flex items-center gap-4">
           <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
             <BarChart3 className="w-5 h-5" />
           </div>
@@ -76,7 +76,7 @@ export default function ReportsTab({ students }) {
           </div>
         </div>
 
-        <div className="glass rounded-xl border border-white/5 p-5 flex items-center gap-4">
+        <div className="surface rounded-xl border border-[#2a333d] p-5 flex items-center gap-4">
           <div className="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
             <Percent className="w-5 h-5" />
           </div>
@@ -86,7 +86,7 @@ export default function ReportsTab({ students }) {
           </div>
         </div>
 
-        <div className="glass rounded-xl border border-white/5 p-5 flex items-center gap-4">
+        <div className="surface rounded-xl border border-[#2a333d] p-5 flex items-center gap-4">
           <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
             <Award className="w-5 h-5" />
           </div>
@@ -100,7 +100,7 @@ export default function ReportsTab({ students }) {
       {/* Class Distribution Charts */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Graphical Progress Casing */}
-        <div className="md:col-span-2 glass rounded-xl border border-white/5 p-6">
+        <div className="md:col-span-2 surface rounded-xl border border-[#2a333d] p-6">
           <h3 className="text-sm font-bold text-white mb-6">Class of Degree Distribution</h3>
           
           <div className="space-y-4">
@@ -110,9 +110,9 @@ export default function ReportsTab({ students }) {
                 <span className="text-white">First Class Honors (4.50 - 5.00)</span>
                 <span>{firstClass} ({getPercent(firstClass)}%)</span>
               </div>
-              <div className="w-full h-2.5 bg-slate-800/50 border border-white/[0.04] rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-slate-800/50 border border-[#2a333d] rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-gradient-to-r from-amber-400 to-amber-500 rounded-full transition-all duration-1000" 
+                  className="h-full rounded-full transition-all duration-1000" 
                   style={{ width: `${getPercent(firstClass)}%` }}
                 />
               </div>
@@ -124,9 +124,9 @@ export default function ReportsTab({ students }) {
                 <span className="text-white">Second Class Upper Division (3.50 - 4.49)</span>
                 <span>{secondUpper} ({getPercent(secondUpper)}%)</span>
               </div>
-              <div className="w-full h-2.5 bg-slate-800/50 border border-white/[0.04] rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-slate-800/50 border border-[#2a333d] rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-gradient-to-r from-slate-300 to-slate-400 rounded-full transition-all duration-1000" 
+                  className="h-full rounded-full transition-all duration-1000" 
                   style={{ width: `${getPercent(secondUpper)}%` }}
                 />
               </div>
@@ -138,9 +138,9 @@ export default function ReportsTab({ students }) {
                 <span className="text-white">Second Class Lower Division (2.40 - 3.49)</span>
                 <span>{secondLower} ({getPercent(secondLower)}%)</span>
               </div>
-              <div className="w-full h-2.5 bg-slate-800/50 border border-white/[0.04] rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-slate-800/50 border border-[#2a333d] rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-gradient-to-r from-blue-400 to-blue-500 rounded-full transition-all duration-1000" 
+                  className="h-full rounded-full transition-all duration-1000" 
                   style={{ width: `${getPercent(secondLower)}%` }}
                 />
               </div>
@@ -152,9 +152,9 @@ export default function ReportsTab({ students }) {
                 <span className="text-white">Third Class Honors (1.50 - 2.39)</span>
                 <span>{thirdClass} ({getPercent(thirdClass)}%)</span>
               </div>
-              <div className="w-full h-2.5 bg-slate-800/50 border border-white/[0.04] rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-slate-800/50 border border-[#2a333d] rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-gradient-to-r from-orange-400 to-orange-500 rounded-full transition-all duration-1000" 
+                  className="h-full rounded-full transition-all duration-1000" 
                   style={{ width: `${getPercent(thirdClass)}%` }}
                 />
               </div>
@@ -166,9 +166,9 @@ export default function ReportsTab({ students }) {
                 <span className="text-white">Pass / Fail (&lt; 1.50)</span>
                 <span>{passFail} ({getPercent(passFail)}%)</span>
               </div>
-              <div className="w-full h-2.5 bg-slate-800/50 border border-white/[0.04] rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-slate-800/50 border border-[#2a333d] rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-gradient-to-r from-red-400 to-red-500 rounded-full transition-all duration-1000" 
+                  className="h-full rounded-full transition-all duration-1000" 
                   style={{ width: `${getPercent(passFail)}%` }}
                 />
               </div>
@@ -177,26 +177,26 @@ export default function ReportsTab({ students }) {
         </div>
 
         {/* Breakdown Card */}
-        <div className="glass rounded-xl border border-white/5 p-6 flex flex-col justify-between">
+        <div className="surface rounded-xl border border-[#2a333d] p-6 flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-bold text-white mb-4">Grade Policy Summary</h3>
             <p className="text-xs text-slate-400 leading-relaxed mb-4">
               Nigerian Universities Commission (NUC) and NBTE standards dictate a 5-Point GPA scoring matrix.
             </p>
             <div className="space-y-2">
-              <div className="flex justify-between text-xs border-b border-white/[0.04] pb-1.5">
+              <div className="flex justify-between text-xs border-b border-[#2a333d] pb-1.5">
                 <span className="text-slate-400">First Class</span>
                 <span className="font-semibold text-white">4.50 - 5.00</span>
               </div>
-              <div className="flex justify-between text-xs border-b border-white/[0.04] pb-1.5">
+              <div className="flex justify-between text-xs border-b border-[#2a333d] pb-1.5">
                 <span className="text-slate-400">2.1 Division</span>
                 <span className="font-semibold text-white">3.50 - 4.49</span>
               </div>
-              <div className="flex justify-between text-xs border-b border-white/[0.04] pb-1.5">
+              <div className="flex justify-between text-xs border-b border-[#2a333d] pb-1.5">
                 <span className="text-slate-400">2.2 Division</span>
                 <span className="font-semibold text-white">2.40 - 3.49</span>
               </div>
-              <div className="flex justify-between text-xs border-b border-white/[0.04] pb-1.5">
+              <div className="flex justify-between text-xs border-b border-[#2a333d] pb-1.5">
                 <span className="text-slate-400">Third Class</span>
                 <span className="font-semibold text-white">1.50 - 2.39</span>
               </div>
@@ -207,7 +207,7 @@ export default function ReportsTab({ students }) {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-white/[0.04] text-[10px] text-slate-500">
+          <div className="pt-6 border-t border-[#2a333d] text-[10px] text-slate-500">
             Reports generated automatically from MongoDB live data.
           </div>
         </div>

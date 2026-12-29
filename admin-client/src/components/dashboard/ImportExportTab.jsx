@@ -52,13 +52,13 @@ export default function ImportExportTab({ students }) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Import Casing */}
-        <div className="glass rounded-xl border border-white/5 p-6 space-y-6">
+        <div className="surface rounded-xl border border-[#2a333d] p-6 space-y-6">
           <div>
             <h3 className="text-sm font-bold text-white mb-1">Import Results from Excel</h3>
             <p className="text-xs text-slate-400">Upload standard `.xlsx` or `.csv` course result spreadsheets to update student scores in bulk.</p>
           </div>
 
-          <form onSubmit={handleImport} className="border-2 border-dashed border-white/10 hover:border-emerald-500/30 rounded-xl p-8 text-center transition-colors cursor-pointer group relative">
+          <form onSubmit={handleImport} className="border-2 border-dashed border-[#2a333d] hover:border-[#2a333d] rounded-xl p-8 text-center transition-colors cursor-pointer group relative">
             <input
               type="file"
               accept=".xlsx,.xls,.csv"
@@ -86,7 +86,7 @@ export default function ImportExportTab({ students }) {
         </div>
 
         {/* Export Casing */}
-        <div className="glass rounded-xl border border-white/5 p-6 space-y-6 flex flex-col justify-between">
+        <div className="surface rounded-xl border border-[#2a333d] p-6 space-y-6 flex flex-col justify-between">
           <div className="space-y-6">
             <div>
               <h3 className="text-sm font-bold text-white mb-1">Export Database Records</h3>
@@ -96,7 +96,7 @@ export default function ImportExportTab({ students }) {
             <div className="grid grid-cols-2 gap-4">
               <button
                 onClick={handleExportJSON}
-                className="flex flex-col items-center justify-center p-4 bg-white/[0.02] border border-white/[0.04] hover:bg-white/[0.04] hover:border-emerald-500/30 rounded-xl transition-all cursor-pointer group gap-2"
+                className="flex flex-col items-center justify-center p-4 bg-[#161c22] border border-[#2a333d] hover:bg-[#1d252e] hover:border-[#2a333d] rounded-xl transition-all cursor-pointer group gap-2"
               >
                 <Download className="w-6 h-6 text-slate-500 group-hover:text-emerald-400 transition-colors" />
                 <span className="text-xs font-semibold text-white">Export Excel</span>
@@ -105,7 +105,7 @@ export default function ImportExportTab({ students }) {
 
               <button
                 onClick={handlePrintPDF}
-                className="flex flex-col items-center justify-center p-4 bg-white/[0.02] border border-white/[0.04] hover:bg-white/[0.04] hover:border-emerald-500/30 rounded-xl transition-all cursor-pointer group gap-2"
+                className="flex flex-col items-center justify-center p-4 bg-[#161c22] border border-[#2a333d] hover:bg-[#1d252e] hover:border-[#2a333d] rounded-xl transition-all cursor-pointer group gap-2"
               >
                 <FileText className="w-6 h-6 text-slate-500 group-hover:text-emerald-400 transition-colors" />
                 <span className="text-xs font-semibold text-white">Export PDF</span>
@@ -114,7 +114,7 @@ export default function ImportExportTab({ students }) {
             </div>
           </div>
 
-          <div className="text-[10px] text-slate-500 pt-6 border-t border-white/[0.04]">
+          <div className="text-[10px] text-slate-500 pt-6 border-t border-[#2a333d]">
             Bulk export processes align with student records currently fetched in context.
           </div>
         </div>

@@ -62,11 +62,9 @@ export default function Login({ onLoginSuccess, apiBase, onApiBaseResolved }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#0B0F19]">
-      {/* Background radial glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/10 rounded-full filter blur-3xl pointer-events-none"></div>
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#101418]">
 
-      <div className="w-full max-w-[400px] p-8 rounded-2xl glass border border-white/5 shadow-2xl relative z-10 animate-fade-in">
+      <div className="w-full max-w-[400px] p-8 rounded-2xl surface border border-[#2a333d] relative z-10 animate-fade-in">
         <div className="flex flex-col items-center mb-8">
           <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4">
             <ShieldCheck className="w-8 h-8 text-emerald-400" />
@@ -84,7 +82,7 @@ export default function Login({ onLoginSuccess, apiBase, onApiBaseResolved }) {
               onChange={(e) => setUsername(e.target.value)}
               required
               placeholder="Enter admin username"
-              className="w-full bg-white/[0.04] border border-white/[0.06] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 transition-colors"
+              className="w-full bg-[#161c22] border border-[#2a333d] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#4fb287] transition-colors"
             />
           </div>
 
@@ -96,7 +94,7 @@ export default function Login({ onLoginSuccess, apiBase, onApiBaseResolved }) {
               onChange={(e) => setPassword(e.target.value)}
               required
               placeholder="Enter admin password"
-              className="w-full bg-white/[0.04] border border-white/[0.06] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 transition-colors"
+              className="w-full bg-[#161c22] border border-[#2a333d] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#4fb287] transition-colors"
             />
           </div>
 

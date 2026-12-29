@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
-    /* Color Palette - flat, muted institutional tones */
+    /* Flat, muted institutional palette */
     --primary: #4fb287;
     --primary-solid: #1f7a55;
     --primary-hover: #186047;
@@ -11,7 +11,7 @@
     --warning: #c59342;
     --info: #5b9cc2;
 
-    /* Dark Mode Defaults - solid flat surfaces */
+    /* Dark theme - solid flat surfaces */
     --bg-main: #101418;
     --bg-surface: #161c22;
     --bg-card: #161c22;
@@ -23,8 +23,6 @@
     --border: #2a333d;
     --text-primary: #eef2f6;
     --text-secondary: #98a4b3;
-    --glass-blur: none;
-    --glass-shadow: none;
 }
 
 [data-theme="light"] {
@@ -47,8 +45,6 @@
     --border: #dbe2ea;
     --text-primary: #17202a;
     --text-secondary: #5c6773;
-    --glass-blur: none;
-    --glass-shadow: none;
 }
 
 /* Light Theme Element Custom Overrides */
@@ -108,15 +104,15 @@ h1, h2, h3, h4, .font-heading {
     font-family: 'Outfit', sans-serif;
 }
 
-/* Surface utilities (flat, no blur/glow) */
-.glass {
+/* Flat surface utilities */
+.surface {
     background: var(--bg-surface);
     border: 1px solid var(--border);
     box-shadow: none;
     border-radius: 12px;
 }
 
-.glass-card {
+.surface-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -179,7 +175,7 @@ h1, h2, h3, h4, .font-heading {
 }
 
 .nav-link:hover {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--bg-input);
     color: #ffffff !important;
 }
 
@@ -208,7 +204,7 @@ h1, h2, h3, h4, .font-heading {
     transition: all 0.3s ease;
 }
 .sidebar-uni-card:hover {
-    background: rgba(30, 41, 59, 0.5);
+    background: var(--bg-input);
     border-color: rgba(31, 122, 85, 0.2);
 }
 
@@ -463,7 +459,7 @@ h1, h2, h3, h4, .font-heading {
     transition: background-color 0.2s;
 }
 .course-item-row:hover {
-    background: rgba(255, 255, 255, 0.01);
+    background: var(--bg-input);
 }
 
 .delete-course-btn {

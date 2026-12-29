@@ -503,7 +503,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
   );
 
   return (
-    <div className="flex flex-col rounded-xl border border-white/[0.06] overflow-hidden bg-[#0B1120] relative">
+    <div className="flex flex-col rounded-xl border border-[#2a333d] overflow-hidden bg-[#0B1120] relative">
       {/* Hidden File Input for CSV Import */}
       <input
         type="file"
@@ -514,7 +514,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
       />
 
       {/* ═══ HEADER SECTION ═══════════════════════════════════════════════════ */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.06] bg-[#0d1323]">
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#2a333d] bg-[#161c22]">
         {/* Left — Title */}
         <div className="flex items-center gap-3">
           <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
@@ -531,13 +531,13 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
         <div className="flex items-center gap-2">
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-1.5 px-3 py-[7px] rounded-lg border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.07] text-xs font-medium text-slate-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-[7px] rounded-lg border border-[#2a333d] bg-[#161c22] hover:bg-[#1d252e] text-xs font-medium text-slate-300 transition-colors cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" /> Import Excel
           </button>
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-1.5 px-3 py-[7px] rounded-lg border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.07] text-xs font-medium text-slate-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-[7px] rounded-lg border border-[#2a333d] bg-[#161c22] hover:bg-[#1d252e] text-xs font-medium text-slate-300 transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" /> Export Excel
           </button>
@@ -549,7 +549,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
           </button>
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3 py-[7px] rounded-lg border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.07] text-xs font-medium text-slate-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-[7px] rounded-lg border border-[#2a333d] bg-[#161c22] hover:bg-[#1d252e] text-xs font-medium text-slate-300 transition-colors cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" /> Print
           </button>
@@ -563,12 +563,12 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
       </div>
 
       {/* ═══ TOOLBAR ROW ═════════════════════════════════════════════════════ */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-white/[0.06] bg-[#0c1220] relative">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-[#2a333d] bg-[#0c1220] relative">
         {/* Left tools */}
         <div className="flex items-center gap-1.5">
           <ToolbarBtn icon={Undo2} />
           <ToolbarBtn icon={Redo2} />
-          <div className="w-px h-5 bg-white/[0.06] mx-1" />
+          <div className="w-px h-5 bg-[#161c22] mx-1" />
           <ToolbarBtn 
             icon={Lock} 
             label="Freeze Panes" 
@@ -581,13 +581,13 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
           <ToolbarBtn icon={Search} label="Find" />
           <ToolbarBtn icon={BookOpen} label="Add Course" onClick={addCourseColumn} className="border-cyan-500/20 text-cyan-400 hover:text-cyan-300" />
           <ToolbarBtn icon={X} label="Clear Sheet" onClick={clearAllRecords} />
-          <ToolbarBtn icon={Database} label="Load Sample Data" onClick={loadMockData} className="border-emerald-500/20 text-emerald-400/90 hover:text-emerald-300" />
-          <div className="w-px h-5 bg-white/[0.06] mx-1" />
+          <ToolbarBtn icon={Database} label="Load Sample Data" onClick={loadMockData} className="border-emerald-500/20 text-[#7dc7a5] hover:text-emerald-300" />
+          <div className="w-px h-5 bg-[#161c22] mx-1" />
           
           {/* Auto Save Toggle */}
           <button
             onClick={() => setAutoSave(!autoSave)}
-            className="flex items-center gap-2 px-2.5 py-[5px] rounded-md border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-2.5 py-[5px] rounded-md border border-[#2a333d] bg-[#161c22] hover:bg-[#1d252e] transition-colors cursor-pointer"
           >
             <span className="text-[11px] font-medium text-slate-400">Auto Save</span>
             <div className="relative">
@@ -604,7 +604,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
 
           {/* Cloud Sync Status Indicator */}
           {onSave && (
-            <div className="flex items-center gap-1.5 px-2.5 py-[5px] rounded-md border border-white/[0.06] bg-[#111927]/60 text-[10px] font-semibold tracking-wide">
+            <div className="flex items-center gap-1.5 px-2.5 py-[5px] rounded-md border border-[#2a333d] bg-[#111927]/60 text-[10px] font-semibold tracking-wide">
               {saveStatus === "saving" && (
                 <>
                   <div className="w-2 h-2 border-2 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
@@ -613,7 +613,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
               )}
               {saveStatus === "all-saved" && (
                 <>
-                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]"></div>
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 "></div>
                   <span className="text-emerald-400 uppercase">CLOUD SYNCED {lastSaved && `(${lastSaved})`}</span>
                 </>
               )}
@@ -650,11 +650,11 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
               }}
             />
             {showColumnsDropdown && (
-              <div className="absolute top-8 right-0 w-48 bg-[#0d1323] border border-white/[0.08] rounded-xl shadow-2xl p-3 z-50 animate-fade-in text-left">
+              <div className="absolute top-8 right-0 w-48 bg-[#161c22] border border-[#2a333d] rounded-xl p-3 z-50 animate-fade-in text-left">
                 <span className="text-[9px] uppercase tracking-wider text-slate-500 font-extrabold block mb-2">Toggle Columns</span>
                 <div className="space-y-1.5 max-h-56 overflow-y-auto">
                   {Object.keys(visibleColumns).map((key) => (
-                    <label key={key} className="flex items-center gap-2 px-1 py-0.5 hover:bg-white/[0.02] cursor-pointer rounded">
+                    <label key={key} className="flex items-center gap-2 px-1 py-0.5 hover:bg-[#1d252e] cursor-pointer rounded">
                       <input
                         type="checkbox"
                         checked={visibleColumns[key]}
@@ -687,9 +687,9 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
         <table className="w-full text-xs border-collapse min-w-[1400px]">
           {/* ── Table Head ───────────────────────────────────────────────── */}
           <thead>
-            <tr className="bg-[#0d1323] text-[11px] text-slate-500 uppercase tracking-wider select-none">
-              <th className="px-3 py-2.5 text-center font-semibold w-10 border-b border-white/[0.05]">#</th>
-              <th className="px-2 py-2.5 text-center font-semibold w-10 border-b border-white/[0.05]">
+            <tr className="bg-[#161c22] text-[11px] text-slate-500 uppercase tracking-wider select-none">
+              <th className="px-3 py-2.5 text-center font-semibold w-10 border-b border-[#2a333d]">#</th>
+              <th className="px-2 py-2.5 text-center font-semibold w-10 border-b border-[#2a333d]">
                 <input
                   type="checkbox"
                   checked={selectAll}
@@ -700,7 +700,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
               
               {visibleColumns.name && (
                 <th className={`px-3 py-2.5 text-left font-semibold border-b border-white/[0.05] min-w-[180px] ${
-                  isFrozen ? "sticky left-0 bg-[#0d1323] z-20 border-r border-white/10" : ""
+                  isFrozen ? "sticky left-0 bg-[#161c22] z-20 border-r border-white/10" : ""
                 }`}>
                   Student Name
                 </th>
@@ -708,22 +708,22 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
 
               {visibleColumns.matric && (
                 <th className={`px-3 py-2.5 text-left font-semibold border-b border-white/[0.05] min-w-[130px] ${
-                  isFrozen ? "sticky left-[180px] bg-[#0d1323] z-20 border-r border-white/10" : ""
+                  isFrozen ? "sticky left-[180px] bg-[#161c22] z-20 border-r border-white/10" : ""
                 }`}>
                   Matric Number
                 </th>
               )}
 
               {visibleColumns.dept && (
-                <th className="px-3 py-2.5 text-left font-semibold border-b border-white/[0.05] min-w-[140px]">Department</th>
+                <th className="px-3 py-2.5 text-left font-semibold border-b border-[#2a333d] min-w-[140px]">Department</th>
               )}
 
               {visibleColumns.level && (
-                <th className="px-3 py-2.5 text-center font-semibold border-b border-white/[0.05] w-20">Level</th>
+                <th className="px-3 py-2.5 text-center font-semibold border-b border-[#2a333d] w-20">Level</th>
               )}
 
               {courseColumns.map((c) => (
-                <th key={c.key} className="px-3 py-2 border-b border-white/[0.05] min-w-[110px] text-center">
+                <th key={c.key} className="px-3 py-2 border-b border-[#2a333d] min-w-[110px] text-center">
                   <div className="flex flex-col items-center justify-center gap-1">
                     <span className="font-bold text-slate-300 tracking-wide">{c.label}</span>
                     <div className="flex items-center gap-1 mt-0.5 justify-center">
@@ -733,7 +733,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
                         max="6"
                         value={c.units}
                         onChange={(e) => handleUnitChange(c.key, parseInt(e.target.value) || 1)}
-                        className="w-8 bg-white/5 border border-white/10 rounded text-center text-[10px] text-emerald-400/90 font-bold focus:outline-none focus:border-emerald-500/50 py-0.5"
+                        className="w-8 bg-[#161c22] border border-[#2a333d] rounded text-center text-[10px] text-[#7dc7a5] font-bold focus:outline-none focus:border-[#4fb287] py-0.5"
                       />
                       <span className="text-[8px] text-slate-500 font-semibold tracking-tight">Units</span>
                     </div>
@@ -742,26 +742,26 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
               ))}
 
               {visibleColumns.totalUnits && (
-                <th className="px-3 py-2.5 text-center font-semibold border-b border-white/[0.05] w-20">Total Units</th>
+                <th className="px-3 py-2.5 text-center font-semibold border-b border-[#2a333d] w-20">Total Units</th>
               )}
 
               {visibleColumns.gpa && (
-                <th className="px-3 py-2.5 text-center font-semibold border-b border-white/[0.05] w-16">GPA</th>
+                <th className="px-3 py-2.5 text-center font-semibold border-b border-[#2a333d] w-16">GPA</th>
               )}
 
               {visibleColumns.cgpa && (
-                <th className="px-3 py-2.5 text-center font-semibold border-b border-white/[0.05] w-16">CGPA</th>
+                <th className="px-3 py-2.5 text-center font-semibold border-b border-[#2a333d] w-16">CGPA</th>
               )}
 
               {visibleColumns.grade && (
-                <th className="px-3 py-2.5 text-center font-semibold border-b border-white/[0.05] w-16">Grade</th>
+                <th className="px-3 py-2.5 text-center font-semibold border-b border-[#2a333d] w-16">Grade</th>
               )}
 
               {visibleColumns.remarks && (
-                <th className="px-3 py-2.5 text-center font-semibold border-b border-white/[0.05] min-w-[110px]">Remarks</th>
+                <th className="px-3 py-2.5 text-center font-semibold border-b border-[#2a333d] min-w-[110px]">Remarks</th>
               )}
 
-              <th className="px-3 py-2.5 text-center font-semibold border-b border-white/[0.05] w-20">Actions</th>
+              <th className="px-3 py-2.5 text-center font-semibold border-b border-[#2a333d] w-20">Actions</th>
             </tr>
           </thead>
 
@@ -789,7 +789,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
                 {visibleColumns.name && (
                   <td className={`px-3 py-2.5 ${isFrozen ? "sticky left-0 bg-[#0B1120] z-10 border-r border-white/5" : ""}`}>
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-500/80 to-blue-500/80 flex items-center justify-center text-[10px] font-bold text-white shrink-0">
+                      <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white shrink-0">
                         {s.name ? s.name.charAt(0).toUpperCase() : "?"}
                       </div>
                       <input
@@ -928,7 +928,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
             {/* ── Empty "Add New" Row ─────────────────────────────────────── */}
             <tr
               onClick={addStudentRow}
-              className="border-b border-white/[0.04] hover:bg-white/[0.02] cursor-pointer transition-colors group"
+              className="border-b border-[#2a333d] hover:bg-[#1d252e] cursor-pointer transition-colors group"
             >
               <td className="px-3 py-3 text-center text-slate-700 font-mono text-[11px]">{students.length + 1}</td>
               <td className="px-2 py-3" />
@@ -943,7 +943,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
       </div>
 
       {/* ═══ FOOTER BAR ══════════════════════════════════════════════════════ */}
-      <div className="flex items-center justify-between px-5 py-3 border-t border-white/[0.06] bg-[#0c1220] select-none">
+      <div className="flex items-center justify-between px-5 py-3 border-t border-[#2a333d] bg-[#0c1220] select-none">
         
         {/* Left — Showing count */}
         <p className="text-[11.5px] text-slate-500 shrink-0">
@@ -961,7 +961,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
         {/* Center — Summary stat cards */}
         <div className="flex items-center gap-3">
           {/* Total Students */}
-          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-white/[0.06] rounded-md">
+          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-[#2a333d] rounded-md">
             <div className="flex flex-col leading-none">
               <span className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">Total Students</span>
               <span className="text-sm font-bold text-white mt-0.5">{totalStudentsCount}</span>
@@ -970,18 +970,18 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
           </div>
 
           {/* Average GPA */}
-          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-white/[0.06] rounded-md">
+          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-[#2a333d] rounded-md">
             <div className="flex flex-col leading-none">
               <span className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">Average GPA</span>
               <span className="text-sm font-bold text-white mt-0.5">{averageGPA}</span>
             </div>
             <svg width="24" height="12" viewBox="0 0 24 12" className="ml-1 opacity-60 shrink-0">
-              <path d="M2,10 Q6,3 10,7 T18,3 T22,1" fill="none" stroke="#10b981" strokeWidth="1.5" />
+              <path d="M2,10 Q6,3 10,7 T18,3 T22,1" fill="none" stroke="#4fb287" strokeWidth="1.5" />
             </svg>
           </div>
 
           {/* Average CGPA */}
-          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-white/[0.06] rounded-md">
+          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-[#2a333d] rounded-md">
             <div className="flex flex-col leading-none">
               <span className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">Average CGPA</span>
               <span className="text-sm font-bold text-white mt-0.5">{averageCGPA}</span>
@@ -992,21 +992,21 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
           </div>
 
           {/* Pass Rate */}
-          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-white/[0.06] rounded-md">
+          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-[#2a333d] rounded-md">
             <div className="flex flex-col leading-none">
               <span className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">Pass Rate</span>
               <span className="text-sm font-bold text-emerald-400 mt-0.5">{passRate}%</span>
             </div>
-            <CircularProgress value={parseFloat(passRate)} color="#10b981" size={18} stroke={2} />
+            <CircularProgress value={parseFloat(passRate)} color="#4fb287" size={18} stroke={2} />
           </div>
 
           {/* Fail Rate */}
-          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-white/[0.06] rounded-md">
+          <div className="flex items-center gap-2 px-3 py-1 bg-[#131b2e] border border-[#2a333d] rounded-md">
             <div className="flex flex-col leading-none">
               <span className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">Fail Rate</span>
               <span className="text-sm font-bold text-red-400 mt-0.5">{failRate}%</span>
             </div>
-            <CircularProgress value={parseFloat(failRate)} color="#ef4444" size={18} stroke={2} />
+            <CircularProgress value={parseFloat(failRate)} color="#c96a6a" size={18} stroke={2} />
           </div>
         </div>
 
@@ -1015,7 +1015,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
           <button 
             disabled={currentPage === 1}
             onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-            className="flex items-center justify-center w-7 h-7 rounded-md border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.06] text-slate-500 hover:text-slate-300 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="flex items-center justify-center w-7 h-7 rounded-md border border-[#2a333d] bg-[#161c22] hover:bg-[#1d252e] text-slate-500 hover:text-slate-300 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
@@ -1039,7 +1039,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
           <button 
             disabled={currentPage === totalPages}
             onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-            className="flex items-center justify-center w-7 h-7 rounded-md border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.06] text-slate-500 hover:text-slate-300 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="flex items-center justify-center w-7 h-7 rounded-md border border-[#2a333d] bg-[#161c22] hover:bg-[#1d252e] text-slate-500 hover:text-slate-300 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
@@ -1048,16 +1048,16 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
 
       {/* ═══ STRUCTURED EDIT STUDENT MODAL ═══════════════════════════════════ */}
       {editingStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-left">
-          <div className="w-full max-w-lg rounded-xl border border-white/[0.08] bg-[#0d1323] p-6 shadow-2xl animate-scale-up">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#101418] animate-fade-in text-left">
+          <div className="w-full max-w-lg rounded-xl border border-[#2a333d] bg-[#161c22] p-6 animate-scale-up">
+            <div className="flex items-center justify-between border-b border-[#2a333d] pb-3 mb-4">
               <div className="flex items-center gap-2">
                 <Edit className="w-5 h-5 text-blue-400" />
                 <h3 className="text-base font-bold text-white">Edit Student Details</h3>
               </div>
               <button
                 onClick={() => setEditingStudent(null)}
-                className="p-1 rounded-md hover:bg-white/[0.06] text-slate-400 hover:text-white transition-colors cursor-pointer border-none bg-transparent"
+                className="p-1 rounded-md hover:bg-[#1d252e] text-slate-400 hover:text-white transition-colors cursor-pointer border-none bg-transparent"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1072,7 +1072,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
                     required
                     value={editingStudent.name}
                     onChange={(e) => setEditingStudent({ ...editingStudent, name: e.target.value })}
-                    className="px-3 py-2 rounded-lg border border-white/10 bg-white/[0.02] text-white focus:outline-none focus:border-blue-500 text-xs w-full"
+                    className="px-3 py-2 rounded-lg border border-[#2a333d] bg-[#161c22] text-white focus:outline-none focus:border-[#4fb287] text-xs w-full"
                   />
                 </div>
 
@@ -1083,7 +1083,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
                     required
                     value={editingStudent.matric}
                     onChange={(e) => setEditingStudent({ ...editingStudent, matric: e.target.value })}
-                    className="px-3 py-2 rounded-lg border border-white/10 bg-white/[0.02] text-white focus:outline-none focus:border-blue-500 text-xs w-full"
+                    className="px-3 py-2 rounded-lg border border-[#2a333d] bg-[#161c22] text-white focus:outline-none focus:border-[#4fb287] text-xs w-full"
                   />
                 </div>
               </div>
@@ -1096,7 +1096,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
                     required
                     value={editingStudent.dept}
                     onChange={(e) => setEditingStudent({ ...editingStudent, dept: e.target.value })}
-                    className="px-3 py-2 rounded-lg border border-white/10 bg-white/[0.02] text-white focus:outline-none focus:border-blue-500 text-xs w-full"
+                    className="px-3 py-2 rounded-lg border border-[#2a333d] bg-[#161c22] text-white focus:outline-none focus:border-[#4fb287] text-xs w-full"
                   />
                 </div>
 
@@ -1105,7 +1105,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
                   <select
                     value={editingStudent.level}
                     onChange={(e) => setEditingStudent({ ...editingStudent, level: parseInt(e.target.value) || 200 })}
-                    className="px-3 py-2 rounded-lg border border-white/10 bg-[#0c1220] text-white focus:outline-none focus:border-blue-500 text-xs w-full cursor-pointer"
+                    className="px-3 py-2 rounded-lg border border-[#2a333d] bg-[#0c1220] text-white focus:outline-none focus:border-[#4fb287] text-xs w-full cursor-pointer"
                   >
                     <option value={100}>100 Lvl</option>
                     <option value={200}>200 Lvl</option>
@@ -1116,11 +1116,11 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
                 </div>
               </div>
 
-              <div className="border-t border-white/[0.06] pt-3">
+              <div className="border-t border-[#2a333d] pt-3">
                 <h4 className="text-[11px] uppercase tracking-wider text-slate-400 font-extrabold mb-2.5">Course Scores</h4>
                 <div className="grid grid-cols-3 gap-3">
                   {courseColumns.map((c) => (
-                    <div key={c.key} className="flex flex-col gap-1 bg-white/[0.01] border border-white/[0.04] p-2.5 rounded-lg">
+                    <div key={c.key} className="flex flex-col gap-1 bg-[#161c22] border border-[#2a333d] p-2.5 rounded-lg">
                       <label className="text-[10px] text-slate-300 font-semibold flex items-center justify-between">
                         <span>{c.label}</span>
                         <span className="text-[8px] text-slate-500 font-normal">({c.units}U)</span>
@@ -1135,18 +1135,18 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
                           const val = e.target.value === "" ? null : parseInt(e.target.value);
                           setEditingStudent({ ...editingStudent, [c.key]: val });
                         }}
-                        className="px-2.5 py-1.5 rounded bg-white/5 border border-white/10 text-white focus:outline-none focus:border-blue-500 text-center font-semibold text-xs w-full"
+                        className="px-2.5 py-1.5 rounded bg-[#161c22] border border-[#2a333d] text-white focus:outline-none focus:border-[#4fb287] text-center font-semibold text-xs w-full"
                       />
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-white/[0.06] pt-4 mt-4">
+              <div className="flex items-center justify-end gap-2 border-t border-[#2a333d] pt-4 mt-4">
                 <button
                   type="button"
                   onClick={() => setEditingStudent(null)}
-                  className="px-4 py-2 rounded-lg border border-white/10 hover:bg-white/[0.04] text-xs font-semibold text-slate-300 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#2a333d] hover:bg-[#1d252e] text-xs font-semibold text-slate-300 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1164,16 +1164,16 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
 
       {/* ═══ FORMULAS EXPLANATION MODAL ══════════════════════════════════════ */}
       {showFormulasModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-left">
-          <div className="w-full max-w-md rounded-xl border border-white/[0.08] bg-[#0d1323] p-6 shadow-2xl animate-scale-up">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#101418] animate-fade-in text-left">
+          <div className="w-full max-w-md rounded-xl border border-[#2a333d] bg-[#161c22] p-6 animate-scale-up">
+            <div className="flex items-center justify-between border-b border-[#2a333d] pb-3 mb-4">
               <div className="flex items-center gap-2">
                 <Calculator className="w-5 h-5 text-emerald-400" />
                 <h3 className="text-sm font-bold text-white">Academic Formula Guide</h3>
               </div>
               <button
                 onClick={() => setShowFormulasModal(false)}
-                className="p-1 rounded-md hover:bg-white/[0.06] text-slate-400 hover:text-white transition-colors cursor-pointer border-none bg-transparent"
+                className="p-1 rounded-md hover:bg-[#1d252e] text-slate-400 hover:text-white transition-colors cursor-pointer border-none bg-transparent"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1182,27 +1182,27 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
             <div className="space-y-4 text-xs text-slate-300 leading-relaxed">
               <div>
                 <span className="text-[9px] uppercase tracking-wider text-slate-500 font-extrabold block mb-1">GPA Formula</span>
-                <div className="bg-white/[0.02] border border-white/[0.05] p-3 rounded-lg font-mono text-center text-white">
+                <div className="bg-[#161c22] border border-[#2a333d] p-3 rounded-lg font-mono text-center text-white">
                   GPA = Sum(Grade Point × Credit Units) / Total Units
                 </div>
               </div>
 
               <div>
                 <span className="text-[9px] uppercase tracking-wider text-slate-500 font-extrabold block mb-1">Grading Scale (Nigerian 5.0 scale)</span>
-                <div className="grid grid-cols-2 gap-2 bg-white/[0.01] border border-white/[0.04] p-3 rounded-lg">
-                  <div className="flex justify-between border-b border-white/[0.04] pb-1">
+                <div className="grid grid-cols-2 gap-2 bg-[#161c22] border border-[#2a333d] p-3 rounded-lg">
+                  <div className="flex justify-between border-b border-[#2a333d] pb-1">
                     <span className="text-slate-400">70 - 100% (A)</span>
                     <strong className="text-emerald-400">5.0 GP</strong>
                   </div>
-                  <div className="flex justify-between border-b border-white/[0.04] pb-1">
+                  <div className="flex justify-between border-b border-[#2a333d] pb-1">
                     <span className="text-slate-400">60 - 69% (B)</span>
                     <strong className="text-blue-400">4.0 GP</strong>
                   </div>
-                  <div className="flex justify-between border-b border-white/[0.04] pb-1">
+                  <div className="flex justify-between border-b border-[#2a333d] pb-1">
                     <span className="text-slate-400">50 - 59% (C)</span>
                     <strong className="text-cyan-400">3.0 GP</strong>
                   </div>
-                  <div className="flex justify-between border-b border-white/[0.04] pb-1">
+                  <div className="flex justify-between border-b border-[#2a333d] pb-1">
                     <span className="text-slate-400">45 - 49% (D)</span>
                     <strong className="text-amber-400">2.0 GP</strong>
                   </div>
@@ -1229,7 +1229,7 @@ export default function CGPAGrid({ students, setStudents, courseColumns, setCour
               </div>
             </div>
 
-            <div className="flex items-center justify-end border-t border-white/[0.06] pt-4 mt-5">
+            <div className="flex items-center justify-end border-t border-[#2a333d] pt-4 mt-5">
               <button
                 onClick={() => setShowFormulasModal(false)}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors cursor-pointer"

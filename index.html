@@ -109,7 +109,7 @@
 
     <!-- Mobile Quick Actions Speed-Dial / Action Sheet -->
     <div class="botnav-actions-overlay" id="botnav-actions-overlay"></div>
-    <div class="botnav-actions-sheet glass" id="botnav-actions-sheet" role="dialog" aria-modal="true" aria-label="Quick Actions">
+    <div class="botnav-actions-sheet surface" id="botnav-actions-sheet" role="dialog" aria-modal="true" aria-label="Quick Actions">
         <div class="botnav-actions-handle"></div>
         <div class="botnav-actions-sheet-header">
             <span class="botnav-actions-sheet-title">Quick Actions</span>
@@ -350,14 +350,7 @@
                         <!-- Trend indicator -->
                         <div style="margin-top: 1.25rem; height: 40px; width: 100%;">
                             <svg viewBox="0 0 200 40" width="100%" height="100%" style="overflow: visible;">
-                                <defs>
-                                    
-                                    <linearGradient id="grad-green" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#4fb287" stop-opacity="0.2" />
-                                        <stop offset="100%" stop-color="#4fb287" stop-opacity="0.0" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M 0 35 Q 35 20, 70 30 T 130 18 T 170 28 T 200 8 L 200 40 L 0 40 Z" fill="url(#grad-green)" />
+                                <path d="M 0 35 Q 35 20, 70 30 T 130 18 T 170 28 T 200 8 L 200 40 L 0 40 Z" fill="rgba(31, 122, 85, 0.12)" />
                                 <path d="M 0 35 Q 35 20, 70 30 T 130 18 T 170 28 T 200 8" stroke="#4fb287" stroke-width="2.5" fill="none" stroke-linecap="round" />
                                 <circle cx="200" cy="8" r="3.5" fill="#4fb287" />
                             </svg>
@@ -378,14 +371,7 @@
                         <!-- Trend indicator -->
                         <div style="margin-top: 1.25rem; height: 40px; width: 100%;">
                             <svg viewBox="0 0 200 40" width="100%" height="100%" style="overflow: visible;">
-                                <defs>
-                                    
-                                    <linearGradient id="grad-purple" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#6b7280" stop-opacity="0.2" />
-                                        <stop offset="100%" stop-color="#6b7280" stop-opacity="0.0" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M 0 32 Q 40 38, 80 20 T 140 28 T 200 10 L 200 40 L 0 40 Z" fill="url(#grad-purple)" />
+                                <path d="M 0 32 Q 40 38, 80 20 T 140 28 T 200 10 L 200 40 L 0 40 Z" fill="rgba(127, 150, 170, 0.12)" />
                                 <path d="M 0 32 Q 40 38, 80 20 T 140 28 T 200 10" stroke="#6b7280" stroke-width="2.5" fill="none" stroke-linecap="round" />
                                 <circle cx="200" cy="10" r="3.5" fill="#6b7280" />
                             </svg>
@@ -406,14 +392,7 @@
                         <!-- Trend indicator -->
                         <div style="margin-top: 1.25rem; height: 40px; width: 100%;">
                             <svg viewBox="0 0 200 40" width="100%" height="100%" style="overflow: visible;">
-                                <defs>
-                                    
-                                    <linearGradient id="grad-gold" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#a08a63" stop-opacity="0.2" />
-                                        <stop offset="100%" stop-color="#a08a63" stop-opacity="0.0" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M 0 35 Q 30 38, 70 32 T 130 22 T 200 15 L 200 40 L 0 40 Z" fill="url(#grad-gold)" />
+                                <path d="M 0 35 Q 30 38, 70 32 T 130 22 T 200 15 L 200 40 L 0 40 Z" fill="rgba(156, 141, 114, 0.12)" />
                                 <path d="M 0 35 Q 30 38, 70 32 T 130 22 T 200 15" stroke="#a08a63" stroke-width="2.5" fill="none" stroke-linecap="round" />
                                 <circle cx="200" cy="15" r="3.5" fill="#a08a63" />
                             </svg>
@@ -470,10 +449,10 @@
                     <!-- Right: Visualization & Grading Guidelines -->
                     <aside style="display: flex; flex-direction: column; gap: 2rem;">
                         <!-- Performance Chart Canvas -->
-                        <div class="glass card">
+                        <div class="surface card">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                                 <h3 class="font-heading" style="font-size: 1.05rem; font-weight: 700; color: #ffffff;">Performance Chart</h3>
-                                <select id="chart-type-selector" class="glass-card" style="padding: 0.35rem 0.75rem; border-radius: 0.5rem; font-size: 0.8rem; width: auto; background: var(--bg-input); color: #ffffff; border: 1px solid var(--border); outline: none; cursor: pointer;">
+                                <select id="chart-type-selector" class="surface-card" style="padding: 0.35rem 0.75rem; border-radius: 0.5rem; font-size: 0.8rem; width: auto; background: var(--bg-input); color: #ffffff; border: 1px solid var(--border); outline: none; cursor: pointer;">
                                     <option value="cgpa">CGPA</option>
                                     <option value="gpa">GPA</option>
                                 </select>
@@ -484,7 +463,7 @@
                         </div>
                         
                         <!-- Grading Scale Info -->
-                        <div class="glass card">
+                        <div class="surface card">
                             <h3 class="font-heading" style="font-size: 1.05rem; font-weight: 700; color: #ffffff; margin-bottom: 1rem;">Grading Guide</h3>
                             <div id="grading-guide-container" class="grading-scale-row">
                                 <!-- Injected dynamically via JS as a horizontal 5-column grid -->
@@ -495,7 +474,7 @@
                                 <p style="font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Score Converter</p>
                                 <div style="display: flex; gap: 0.5rem;">
                                     <input type="number" id="convert-score" placeholder="Enter Score (%)" style="padding: 0.5rem 0.75rem; font-size: 0.875rem;">
-                                    <div id="convert-result" class="glass-card" style="padding: 0.5rem; min-width: 40px; text-align: center; font-weight: 800; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03);">-</div>
+                                    <div id="convert-result" class="surface-card" style="padding: 0.5rem; min-width: 40px; text-align: center; font-weight: 800; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.03);">-</div>
                                 </div>
                             </div>
                         </div>
@@ -506,7 +485,7 @@
             <!-- Mobile View (Hidden on Desktop/Tablet) -->
             <div class="mobile-dashboard">
                 <!-- Welcome card -->
-                <div class="mobile-welcome-card glass">
+                <div class="mobile-welcome-card surface">
                     <div class="mobile-welcome-header">
                         <div class="mobile-welcome-avatar" id="mobile-welcome-avatar">S</div>
                         <div class="mobile-welcome-title">
@@ -544,7 +523,7 @@
                 <div class="mobile-carousel-container">
                     <div class="mobile-kpi-carousel" id="mobile-kpi-carousel">
                         <!-- Card 1: CGPA -->
-                        <div class="mobile-kpi-card glass scroll-snap-align-start">
+                        <div class="mobile-kpi-card surface scroll-snap-align-start">
                             <span class="mobile-kpi-label">Current CGPA</span>
                             <div class="mobile-kpi-value-row">
                                 <h3 class="mobile-kpi-value green" id="mobile-cgpa-val">0.00</h3>
@@ -553,7 +532,7 @@
                             <div class="mobile-kpi-footer">Across all semesters</div>
                         </div>
                         <!-- Card 2: Total Units -->
-                        <div class="mobile-kpi-card glass scroll-snap-align-start">
+                        <div class="mobile-kpi-card surface scroll-snap-align-start">
                             <span class="mobile-kpi-label">Total Units</span>
                             <div class="mobile-kpi-value-row">
                                 <h3 class="mobile-kpi-value purple" id="mobile-units-val">0</h3>
@@ -562,7 +541,7 @@
                             <div class="mobile-kpi-footer">Credit units registered</div>
                         </div>
                         <!-- Card 3: Grade Points -->
-                        <div class="mobile-kpi-card glass scroll-snap-align-start">
+                        <div class="mobile-kpi-card surface scroll-snap-align-start">
                             <span class="mobile-kpi-label">Grade Points</span>
                             <div class="mobile-kpi-value-row">
                                 <h3 class="mobile-kpi-value gold" id="mobile-points-val">0</h3>
@@ -571,7 +550,7 @@
                             <div class="mobile-kpi-footer">Cumulative points earned</div>
                         </div>
                         <!-- Card 4: Academic Standing -->
-                        <div class="mobile-kpi-card glass scroll-snap-align-start">
+                        <div class="mobile-kpi-card surface scroll-snap-align-start">
                             <span class="mobile-kpi-label">Academic Standing</span>
                             <div class="mobile-kpi-value-row">
                                 <h3 class="mobile-kpi-value blue" id="mobile-standing-card-val">Excellent</h3>
@@ -591,22 +570,22 @@
                 <!-- Quick Actions Section -->
                 <div class="mobile-section-title">Quick Actions</div>
                 <div class="mobile-quick-actions">
-                    <button class="mobile-action-btn glass" id="mobile-action-add-course">
+                    <button class="mobile-action-btn surface" id="mobile-action-add-course">
                         <div class="action-icon green"><i data-lucide="plus-circle"></i></div>
                         <span>Add Course</span>
                     </button>
-                    <button class="mobile-action-btn glass" id="mobile-action-add-semester">
+                    <button class="mobile-action-btn surface" id="mobile-action-add-semester">
                         <div class="action-icon purple"><i data-lucide="plus"></i></div>
                         <span>Add Semester</span>
                     </button>
-                    <button class="mobile-action-btn glass" id="mobile-action-export-pdf" style="grid-column: 1 / -1;">
+                    <button class="mobile-action-btn surface" id="mobile-action-export-pdf" style="grid-column: 1 / -1;">
                         <div class="action-icon gold"><i data-lucide="download"></i></div>
                         <span>Save PDF</span>
                     </button>
                 </div>
 
                 <!-- Academic Standing highlight card -->
-                <div class="mobile-standing-highlight-card glass">
+                <div class="mobile-standing-highlight-card surface">
                     <div class="highlight-header">
                         <i data-lucide="graduation-cap"></i>
                         <span>Academic Standing</span>
@@ -631,7 +610,7 @@
 
                 <!-- Level Breakdown progress bars -->
                 <div class="mobile-section-title">Level Breakdown</div>
-                <div class="mobile-level-breakdown glass" id="mobile-level-performance-container">
+                <div class="mobile-level-breakdown surface" id="mobile-level-performance-container">
                     <!-- Injected via mobile.js -->
                 </div>
 
@@ -646,7 +625,7 @@
 
                 <!-- Mobile Chart -->
                 <div class="mobile-section-title">Performance Trend</div>
-                <div class="mobile-chart-card glass">
+                <div class="mobile-chart-card surface">
                     <div class="mobile-chart-header">
                         <span class="chart-title">Performance Trend</span>
                         <div class="mobile-chart-toggles">
@@ -665,22 +644,22 @@
                 <div class="mobile-section-title">Analytics</div>
                 <div class="mobile-carousel-container">
                     <div class="mobile-analytics-carousel" id="mobile-analytics-carousel">
-                        <div class="mobile-analytics-card glass scroll-snap-align-start">
+                        <div class="mobile-analytics-card surface scroll-snap-align-start">
                             <div class="analytics-icon-wrap green"><i data-lucide="trending-up"></i></div>
                             <span class="analytics-label">Highest GPA</span>
                             <h3 class="analytics-val" id="mobile-analytics-highest-gpa">0.00</h3>
                         </div>
-                        <div class="mobile-analytics-card glass scroll-snap-align-start">
+                        <div class="mobile-analytics-card surface scroll-snap-align-start">
                             <div class="analytics-icon-wrap purple"><i data-lucide="award"></i></div>
                             <span class="analytics-label">Best Semester</span>
                             <h3 class="analytics-val" id="mobile-analytics-best-semester">N/A</h3>
                         </div>
-                        <div class="mobile-analytics-card glass scroll-snap-align-start">
+                        <div class="mobile-analytics-card surface scroll-snap-align-start">
                             <div class="analytics-icon-wrap gold"><i data-lucide="book-open"></i></div>
                             <span class="analytics-label">Total Courses</span>
                             <h3 class="analytics-val" id="mobile-analytics-total-courses">0</h3>
                         </div>
-                        <div class="mobile-analytics-card glass scroll-snap-align-start">
+                        <div class="mobile-analytics-card surface scroll-snap-align-start">
                             <div class="analytics-icon-wrap blue"><i data-lucide="shield"></i></div>
                             <span class="analytics-label">Projected CGPA</span>
                             <h3 class="analytics-val" id="mobile-analytics-projected-cgpa">0.00</h3>
@@ -698,7 +677,7 @@
 
             <!-- Courses Section -->
             <div id="section-courses" class="app-section" style="display: none;">
-                <div class="glass card animate-fade-in" style="padding: 2.5rem; max-width: 1200px; margin: 0 auto; width: 100%;">
+                <div class="surface card animate-fade-in" style="padding: 2.5rem; max-width: 1200px; margin: 0 auto; width: 100%;">
                     <h2 class="font-heading" style="margin-bottom: 1.5rem;">All Registered Courses</h2>
                     <div id="all-courses-container">
                         <!-- Full course list injected here -->
@@ -708,7 +687,7 @@
 
             <!-- Profile Section -->
             <div id="section-profile" class="app-section" style="display: none;">
-                <div class="glass card animate-fade-in" style="max-width: 800px; margin: 0 auto;">
+                <div class="surface card animate-fade-in" style="max-width: 800px; margin: 0 auto;">
                     <!-- Complete Registration Banner for Users without Username -->
                     <div id="complete-reg-banner" style="display: none; background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid #1f7a55; border-radius: 8px; padding: 1.15rem 1.25rem; margin-bottom: 1.75rem;">
                         <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
@@ -743,7 +722,7 @@
 
                         <div class="input-group">
                             <label class="input-label">Full Name</label>
-                            <input type="text" id="profile-edit-name" class="glass-card" style="padding: 0.75rem; width: 100%;" placeholder="e.g. John Doe">
+                            <input type="text" id="profile-edit-name" class="surface-card" style="padding: 0.75rem; width: 100%;" placeholder="e.g. John Doe">
                         </div>
                         <div class="input-group">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
@@ -752,24 +731,24 @@
                                     <i data-lucide="shield-check" style="width: 12px; height: 12px;"></i> Active GVU Account
                                 </span>
                             </div>
-                            <input type="text" id="profile-edit-username" class="glass-card" style="padding: 0.75rem; width: 100%; color: #5b8fb8; font-weight: 600; background: var(--bg-input); cursor: not-allowed;" placeholder="e.g. firstname.gvu.ed" readonly>
+                            <input type="text" id="profile-edit-username" class="surface-card" style="padding: 0.75rem; width: 100%; color: #5b8fb8; font-weight: 600; background: var(--bg-input); cursor: not-allowed;" placeholder="e.g. firstname.gvu.ed" readonly>
                             <p style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.35rem;">Generated automatically from your first name with <code>.gvu.ed</code> after registration completion. Required to enter the site.</p>
                         </div>
                         <div class="input-group">
                             <label class="input-label">Matric Number</label>
-                            <input type="text" id="profile-edit-matric" class="glass-card" style="padding: 0.75rem; width: 100%;" placeholder="e.g. 21/0401/001">
+                            <input type="text" id="profile-edit-matric" class="surface-card" style="padding: 0.75rem; width: 100%;" placeholder="e.g. 21/0401/001">
                         </div>
                         <div class="input-group">
                             <label class="input-label">Faculty</label>
-                            <input type="text" id="profile-edit-faculty" class="glass-card" style="padding: 0.75rem; width: 100%;" placeholder="e.g. Faculty of Science">
+                            <input type="text" id="profile-edit-faculty" class="surface-card" style="padding: 0.75rem; width: 100%;" placeholder="e.g. Faculty of Science">
                         </div>
                         <div class="input-group">
                             <label class="input-label">Department</label>
-                            <input type="text" id="profile-edit-department" class="glass-card" style="padding: 0.75rem; width: 100%;" placeholder="e.g. Computer Science">
+                            <input type="text" id="profile-edit-department" class="surface-card" style="padding: 0.75rem; width: 100%;" placeholder="e.g. Computer Science">
                         </div>
 
                         <!-- Account Password (Create Password for Google Users / Update Password) -->
-                        <div id="account-password-box" class="glass-card" style="padding: 1.15rem 1.25rem; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);">
+                        <div id="account-password-box" class="surface-card" style="padding: 1.15rem 1.25rem; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border);">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                                     <i data-lucide="key-round" style="width: 18px; height: 18px; color: #4fb287;"></i>
@@ -786,7 +765,7 @@
                                 <div class="input-group" style="margin: 0;">
                                     <label class="input-label" style="font-size: 0.8rem;">Create Password</label>
                                     <div style="position: relative; display: flex; align-items: center;">
-                                        <input type="password" id="profile-new-password" class="glass-card" style="padding: 0.7rem; padding-right: 2.5rem; width: 100%;" placeholder="Min. 6 characters" autocomplete="new-password">
+                                        <input type="password" id="profile-new-password" class="surface-card" style="padding: 0.7rem; padding-right: 2.5rem; width: 100%;" placeholder="Min. 6 characters" autocomplete="new-password">
                                         <button type="button" id="toggle-profile-pw" style="position: absolute; right: 0.75rem; background: none; border: none; color: #94a3b8; cursor: pointer; padding: 0; display: flex; align-items: center;" title="Show/Hide Password">
                                             <i data-lucide="eye" id="profile-pw-eye" style="width: 16px; height: 16px;"></i>
                                         </button>
@@ -795,7 +774,7 @@
                                 <div class="input-group" style="margin: 0;">
                                     <label class="input-label" style="font-size: 0.8rem;">Confirm Password</label>
                                     <div style="position: relative; display: flex; align-items: center;">
-                                        <input type="password" id="profile-confirm-password" class="glass-card" style="padding: 0.7rem; padding-right: 2.5rem; width: 100%;" placeholder="Re-enter password" autocomplete="new-password">
+                                        <input type="password" id="profile-confirm-password" class="surface-card" style="padding: 0.7rem; padding-right: 2.5rem; width: 100%;" placeholder="Re-enter password" autocomplete="new-password">
                                         <button type="button" id="toggle-profile-confirm-pw" style="position: absolute; right: 0.75rem; background: none; border: none; color: #94a3b8; cursor: pointer; padding: 0; display: flex; align-items: center;" title="Show/Hide Password">
                                             <i data-lucide="eye" id="profile-confirm-pw-eye" style="width: 16px; height: 16px;"></i>
                                         </button>
@@ -819,7 +798,7 @@
                         <i data-lucide="plus"></i> Add New Task
                     </button>
                 </div>
-                <div id="planner-list" class="glass card" style="min-height: 400px;">
+                <div id="planner-list" class="surface card" style="min-height: 400px;">
                     <div style="text-align: center; padding: 4rem; color: var(--text-secondary);">
                         <i data-lucide="calendar" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
                         <p>No upcoming tasks. Click "Add New Task" to stay organized!</p>
@@ -836,7 +815,7 @@
                     </button>
                 </div>
                 <div id="resources-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
-                    <div class="glass card" style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-secondary);">
+                    <div class="surface card" style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-secondary);">
                         <i data-lucide="folder-kanban" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
                         <p>Your resource library is empty. Start adding handouts or portal links.</p>
                     </div>
@@ -850,14 +829,14 @@
                     <p style="color: var(--text-secondary);">A historical look at your academic journey.</p>
                 </div>
                 
-                <div class="glass card" style="margin-bottom: 2rem; padding: 2rem;">
+                <div class="surface card" style="margin-bottom: 2rem; padding: 2rem;">
                     <h3 class="font-heading" style="margin-bottom: 1.5rem;">Academic Progress Trend</h3>
                     <div style="height: 300px; width: 100%;">
                         <canvas id="archiveProgressChart"></canvas>
                     </div>
                 </div>
 
-                <div id="archives-container" class="glass card">
+                <div id="archives-container" class="surface card">
                     <div style="text-align: center; padding: 4rem; color: var(--text-secondary);">
                         <i data-lucide="archive" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
                         <p>No archived semesters found yet.</p>
@@ -879,7 +858,7 @@
                 
                 <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 2rem; gap: 1.25rem;">
                     <!-- Card 1: Total Users -->
-                    <div class="stat-card glass animate-fade-in" style="animation-delay: 0.1s; border-color: var(--primary); padding: 0.9rem 1.15rem; min-height: 120px;">
+                    <div class="stat-card surface animate-fade-in" style="animation-delay: 0.1s; border-color: var(--primary); padding: 0.9rem 1.15rem; min-height: 120px;">
                         <div class="stat-card-header" style="margin-bottom: 0.4rem;">
                             <span class="stat-card-label" style="font-size: 0.75rem;">Total Users</span>
                             <div class="stat-icon-circle green" style="width: 32px; height: 32px;">
@@ -891,7 +870,7 @@
                     </div>
 
                     <!-- Card 2: Active Users -->
-                    <div class="stat-card glass animate-fade-in" style="animation-delay: 0.15s; border-color: var(--info); padding: 0.9rem 1.15rem; min-height: 120px;">
+                    <div class="stat-card surface animate-fade-in" style="animation-delay: 0.15s; border-color: var(--info); padding: 0.9rem 1.15rem; min-height: 120px;">
                         <div class="stat-card-header" style="margin-bottom: 0.4rem;">
                             <span class="stat-card-label" style="font-size: 0.75rem;">Active Users</span>
                             <div class="stat-icon-circle blue" style="width: 32px; height: 32px;">
@@ -903,7 +882,7 @@
                     </div>
 
                     <!-- Card 3: Profile Pictures -->
-                    <div class="stat-card glass animate-fade-in" style="animation-delay: 0.2s; border-color: var(--secondary); padding: 0.9rem 1.15rem; min-height: 120px;">
+                    <div class="stat-card surface animate-fade-in" style="animation-delay: 0.2s; border-color: var(--secondary); padding: 0.9rem 1.15rem; min-height: 120px;">
                         <div class="stat-card-header" style="margin-bottom: 0.4rem;">
                             <span class="stat-card-label" style="font-size: 0.75rem;">Profile Pictures</span>
                             <div class="stat-icon-circle purple" style="width: 32px; height: 32px;">
@@ -915,7 +894,7 @@
                     </div>
 
                     <!-- Card 4: Registered Universities -->
-                    <div class="stat-card glass animate-fade-in" style="animation-delay: 0.25s; border-color: var(--accent); padding: 0.9rem 1.15rem; min-height: 120px;">
+                    <div class="stat-card surface animate-fade-in" style="animation-delay: 0.25s; border-color: var(--accent); padding: 0.9rem 1.15rem; min-height: 120px;">
                         <div class="stat-card-header" style="margin-bottom: 0.4rem;">
                             <span class="stat-card-label" style="font-size: 0.75rem;">Universities</span>
                             <div class="stat-icon-circle purple" style="width: 32px; height: 32px; background: rgba(127, 150, 170, 0.12); color: var(--accent);">
@@ -927,7 +906,7 @@
                     </div>
 
                     <!-- Card 5: Total Courses -->
-                    <div class="stat-card glass animate-fade-in" style="animation-delay: 0.3s; border-color: var(--warning); padding: 0.9rem 1.15rem; min-height: 120px;">
+                    <div class="stat-card surface animate-fade-in" style="animation-delay: 0.3s; border-color: var(--warning); padding: 0.9rem 1.15rem; min-height: 120px;">
                         <div class="stat-card-header" style="margin-bottom: 0.4rem;">
                             <span class="stat-card-label" style="font-size: 0.75rem;">Total Courses</span>
                             <div class="stat-icon-circle gold" style="width: 32px; height: 32px;">
@@ -939,7 +918,7 @@
                     </div>
 
                     <!-- Card 6: Total Results -->
-                    <div class="stat-card glass animate-fade-in" style="animation-delay: 0.35s; border-color: var(--danger); padding: 0.9rem 1.15rem; min-height: 120px;">
+                    <div class="stat-card surface animate-fade-in" style="animation-delay: 0.35s; border-color: var(--danger); padding: 0.9rem 1.15rem; min-height: 120px;">
                         <div class="stat-card-header" style="margin-bottom: 0.4rem;">
                             <span class="stat-card-label" style="font-size: 0.75rem;">Total Results</span>
                             <div class="stat-icon-circle red" style="width: 32px; height: 32px; background: rgba(239, 68, 68, 0.12); color: var(--danger);">
@@ -951,7 +930,7 @@
                     </div>
 
                     <!-- Card 7: Total Credit Units -->
-                    <div class="stat-card glass animate-fade-in" style="animation-delay: 0.4s; border-color: var(--primary); padding: 0.9rem 1.15rem; min-height: 120px;">
+                    <div class="stat-card surface animate-fade-in" style="animation-delay: 0.4s; border-color: var(--primary); padding: 0.9rem 1.15rem; min-height: 120px;">
                         <div class="stat-card-header" style="margin-bottom: 0.4rem;">
                             <span class="stat-card-label" style="font-size: 0.75rem;">Credit Units</span>
                             <div class="stat-icon-circle green" style="width: 32px; height: 32px;">
@@ -963,7 +942,7 @@
                     </div>
 
                     <!-- Card 8: Average GPA -->
-                    <div class="stat-card glass animate-fade-in" style="animation-delay: 0.45s; border-color: var(--warning); padding: 0.9rem 1.15rem; min-height: 120px;">
+                    <div class="stat-card surface animate-fade-in" style="animation-delay: 0.45s; border-color: var(--warning); padding: 0.9rem 1.15rem; min-height: 120px;">
                         <div class="stat-card-header" style="margin-bottom: 0.4rem;">
                             <span class="stat-card-label" style="font-size: 0.75rem;">Average GPA</span>
                             <div class="stat-icon-circle gold" style="width: 32px; height: 32px;">
@@ -978,7 +957,7 @@
                  <!-- Detailed Analytics: Users & Pictures -->
                  <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: start;">
                      <!-- Registered Users List -->
-                     <div class="glass card animate-fade-in" style="animation-delay: 0.5s;">
+                     <div class="surface card animate-fade-in" style="animation-delay: 0.5s;">
                          <h3 class="font-heading" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                              <i data-lucide="users" style="color: var(--primary);"></i> Registered Users
                          </h3>
@@ -989,7 +968,7 @@
                     </div>
 
                     <!-- Profile Pictures Gallery -->
-                    <div class="glass card animate-fade-in" style="animation-delay: 0.6s;">
+                    <div class="surface card animate-fade-in" style="animation-delay: 0.6s;">
                         <h3 class="font-heading" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                             <i data-lucide="image" style="color: var(--secondary);"></i> Uploaded Pictures
                         </h3>
@@ -1105,7 +1084,7 @@
                 <h2 class="mobile-page-title">Settings</h2>
                 
                 <div class="mobile-settings-group">
-                    <div class="mobile-settings-card glass" id="mob-set-account">
+                    <div class="mobile-settings-card surface" id="mob-set-account">
                         <div class="mobile-settings-icon purple"><i data-lucide="user"></i></div>
                         <div class="mobile-settings-details">
                             <h3>Account</h3>
@@ -1114,7 +1093,7 @@
                         <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
                     </div>
                     
-                    <div class="mobile-settings-card glass" id="mob-set-university">
+                    <div class="mobile-settings-card surface" id="mob-set-university">
                         <div class="mobile-settings-icon green"><i data-lucide="school"></i></div>
                         <div class="mobile-settings-details">
                             <h3>University & Session</h3>
@@ -1123,7 +1102,7 @@
                         <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
                     </div>
                     
-                    <div class="mobile-settings-card glass" id="mob-set-appearance">
+                    <div class="mobile-settings-card surface" id="mob-set-appearance">
                         <div class="mobile-settings-icon warning"><i data-lucide="sun"></i></div>
                         <div class="mobile-settings-details">
                             <h3>Appearance</h3>
@@ -1132,7 +1111,7 @@
                         <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
                     </div>
 
-                    <div class="mobile-settings-card glass" id="mob-set-grading">
+                    <div class="mobile-settings-card surface" id="mob-set-grading">
                         <div class="mobile-settings-icon accent"><i data-lucide="award"></i></div>
                         <div class="mobile-settings-details">
                             <h3>Grading System</h3>
@@ -1141,7 +1120,7 @@
                         <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
                     </div>
 
-                    <div class="mobile-settings-card glass" id="mob-set-notifications">
+                    <div class="mobile-settings-card surface" id="mob-set-notifications">
                         <div class="mobile-settings-icon blue"><i data-lucide="bell"></i></div>
                         <div class="mobile-settings-details">
                             <h3>Notifications</h3>
@@ -1150,7 +1129,7 @@
                         <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
                     </div>
 
-                    <div class="mobile-settings-card glass" id="mob-set-backup">
+                    <div class="mobile-settings-card surface" id="mob-set-backup">
                         <div class="mobile-settings-icon green"><i data-lucide="database"></i></div>
                         <div class="mobile-settings-details">
                             <h3>Data Backup</h3>
@@ -1159,7 +1138,7 @@
                         <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
                     </div>
 
-                    <div class="mobile-settings-card glass" id="mob-set-reset-password">
+                    <div class="mobile-settings-card surface" id="mob-set-reset-password">
                         <div class="mobile-settings-icon danger" style="background: rgba(239, 68, 68, 0.15); color: #f87171;"><i data-lucide="key-round"></i></div>
                         <div class="mobile-settings-details">
                             <h3>Reset Password</h3>
@@ -1168,7 +1147,7 @@
                         <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
                     </div>
 
-                    <div class="mobile-settings-card glass" id="mob-set-install" data-pwa-install data-pwa-ready-text="Install SpiceCGPA App">
+                    <div class="mobile-settings-card surface" id="mob-set-install" data-pwa-install data-pwa-ready-text="Install SpiceCGPA App">
                         <div class="mobile-settings-icon green"><i data-lucide="smartphone"></i></div>
                         <div class="mobile-settings-details">
                             <h3 data-pwa-label>Download App (PWA)</h3>
@@ -1177,7 +1156,7 @@
                         <i data-lucide="chevron-right" class="mobile-settings-arrow"></i>
                     </div>
 
-                    <div class="mobile-settings-card glass" id="mob-set-advanced">
+                    <div class="mobile-settings-card surface" id="mob-set-advanced">
                         <div class="mobile-settings-icon danger"><i data-lucide="sliders"></i></div>
                         <div class="mobile-settings-details">
                             <h3>Developer Settings</h3>
@@ -1192,7 +1171,7 @@
     </div>
 
     <!-- Modals -->
-    <div id="course-modal" class="glass" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 1.75rem; z-index: 100; display: none; width: 90%; max-width: 440px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border); box-shadow: none;">
+    <div id="course-modal" class="surface" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 1.75rem; z-index: 100; display: none; width: 90%; max-width: 440px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border); box-shadow: none;">
         <h3 class="font-heading" style="margin-bottom: 1.5rem;">Add Course</h3>
         <div class="input-group">
             <label class="input-label">Course Title</label>
@@ -1233,13 +1212,13 @@
             </div>
         </div>
         <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-            <button id="modal-cancel" class="btn glass-card" style="flex: 1; color: var(--danger);">Cancel</button>
+            <button id="modal-cancel" class="btn surface-card" style="flex: 1; color: var(--danger);">Cancel</button>
             <button id="modal-save" class="btn btn-primary" style="flex: 1;">Save Course</button>
         </div>
     </div>
 
     <!-- University Settings Modal -->
-    <div id="uni-modal" class="glass" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; min-width: 400px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border); box-shadow: none;">
+    <div id="uni-modal" class="surface" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; min-width: 400px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border); box-shadow: none;">
         <h3 class="font-heading" style="margin-bottom: 1.5rem;">University Settings</h3>
         <div class="input-group">
             <label class="input-label">University Name</label>
@@ -1250,13 +1229,13 @@
             <input type="text" id="modal-session" placeholder="e.g. 2026/2027">
         </div>
         <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-            <button id="uni-modal-cancel" class="btn glass-card" style="flex: 1; color: var(--danger);">Cancel</button>
+            <button id="uni-modal-cancel" class="btn surface-card" style="flex: 1; color: var(--danger);">Cancel</button>
             <button id="uni-modal-save" class="btn btn-primary" style="flex: 1;">Save Settings</button>
         </div>
     </div>
 
     <!-- Reset Password Modal (in Advanced Settings) -->
-    <div id="reset-pw-modal" class="glass" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; width: 90%; max-width: 440px; border-radius: 12px; box-shadow: none;">
+    <div id="reset-pw-modal" class="surface" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; width: 90%; max-width: 440px; border-radius: 12px; box-shadow: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
             <div style="display: flex; align-items: center; gap: 0.65rem;">
                 <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.25); display: flex; align-items: center; justify-content: center; color: #f87171;">
@@ -1278,7 +1257,7 @@
             <div class="input-group" style="margin: 0;">
                 <label class="input-label" style="font-size: 0.8rem;">New Password</label>
                 <div style="position: relative; display: flex; align-items: center;">
-                    <input type="password" id="modal-reset-new-pw" class="glass-card" style="padding: 0.75rem; padding-right: 2.5rem; width: 100%;" placeholder="Minimum 6 characters" autocomplete="new-password">
+                    <input type="password" id="modal-reset-new-pw" class="surface-card" style="padding: 0.75rem; padding-right: 2.5rem; width: 100%;" placeholder="Minimum 6 characters" autocomplete="new-password">
                     <button type="button" id="toggle-modal-reset-pw" style="position: absolute; right: 0.75rem; background: none; border: none; color: #94a3b8; cursor: pointer; padding: 0; display: flex; align-items: center;" title="Show/Hide">
                         <i data-lucide="eye" id="modal-reset-pw-eye" style="width: 16px; height: 16px;"></i>
                     </button>
@@ -1287,7 +1266,7 @@
             <div class="input-group" style="margin: 0;">
                 <label class="input-label" style="font-size: 0.8rem;">Confirm New Password</label>
                 <div style="position: relative; display: flex; align-items: center;">
-                    <input type="password" id="modal-reset-confirm-pw" class="glass-card" style="padding: 0.75rem; padding-right: 2.5rem; width: 100%;" placeholder="Re-enter new password" autocomplete="new-password">
+                    <input type="password" id="modal-reset-confirm-pw" class="surface-card" style="padding: 0.75rem; padding-right: 2.5rem; width: 100%;" placeholder="Re-enter new password" autocomplete="new-password">
                     <button type="button" id="toggle-modal-reset-confirm-pw" style="position: absolute; right: 0.75rem; background: none; border: none; color: #94a3b8; cursor: pointer; padding: 0; display: flex; align-items: center;" title="Show/Hide">
                         <i data-lucide="eye" id="modal-reset-confirm-pw-eye" style="width: 16px; height: 16px;"></i>
                     </button>
@@ -1311,7 +1290,7 @@
     </div>
     
     <!-- Edit Semester Modal -->
-    <div id="edit-semester-modal" class="glass" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; min-width: 400px; max-width: 90vw; border-radius: 12px;">
+    <div id="edit-semester-modal" class="surface" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; min-width: 400px; max-width: 90vw; border-radius: 12px;">
         <h3 class="font-heading" style="margin-bottom: 0.35rem; font-size: 1.25rem;">Edit Semester Details</h3>
         <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem;">Update the academic session or semester type for this card.</p>
         
@@ -1324,7 +1303,7 @@
 
         <div class="input-group">
             <label class="input-label">Academic Level</label>
-            <select id="edit-semester-level" style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; background: rgba(30,41,59,0.8); border: 1px solid var(--border); color: var(--text-primary); outline: none;">
+            <select id="edit-semester-level" style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary); outline: none;">
                 <option value="100">100 Level (100L)</option>
                 <option value="200">200 Level (200L)</option>
                 <option value="300">300 Level (300L)</option>
@@ -1344,14 +1323,14 @@
         
         <div class="input-group">
             <label class="input-label">Semester</label>
-            <select id="edit-semester-type" style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; background: rgba(30,41,59,0.8); border: 1px solid var(--border); color: var(--text-primary); outline: none;">
+            <select id="edit-semester-type" style="width: 100%; padding: 0.75rem; border-radius: 0.5rem; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary); outline: none;">
                 <option value="First Semester">First Semester</option>
                 <option value="Second Semester">Second Semester</option>
             </select>
         </div>
         
         <div style="display: flex; gap: 1rem; margin-top: 1.75rem;">
-            <button id="edit-semester-cancel" class="btn glass-card" style="flex: 1; color: var(--danger);">Cancel</button>
+            <button id="edit-semester-cancel" class="btn surface-card" style="flex: 1; color: var(--danger);">Cancel</button>
             <button id="edit-semester-save" class="btn btn-primary" style="flex: 1;">Save Changes</button>
         </div>
     </div>
@@ -1360,7 +1339,7 @@
 
     <!-- Photo Selection Modal -->
     <div id="photo-select-modal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.7);  z-index: 150; display: none; align-items: center; justify-content: center; padding: 1rem;">
-        <div class="glass" style="width: 100%; max-width: 360px; padding: 2rem; position: relative; text-align: center; border-radius: 12px;">
+        <div class="surface" style="width: 100%; max-width: 360px; padding: 2rem; position: relative; text-align: center; border-radius: 12px;">
             <button id="photo-select-close-btn" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 0.25rem;">
                 <i data-lucide="x" style="width: 20px; height: 20px;"></i>
             </button>
@@ -1380,7 +1359,7 @@
 
     <!-- Camera Modal -->
     <div id="camera-modal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.85);  z-index: 200; display: none; align-items: center; justify-content: center; padding: 1rem;">
-        <div class="glass" style="width: 100%; max-width: 520px; padding: 2rem; position: relative; border-radius: 12px;">
+        <div class="surface" style="width: 100%; max-width: 520px; padding: 2rem; position: relative; border-radius: 12px;">
             <button id="camera-close-btn" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 0.25rem;">
                 <i data-lucide="x" style="width: 24px; height: 24px;"></i>
             </button>
@@ -1390,7 +1369,7 @@
             </div>
             <canvas id="camera-canvas" style="display: none;"></canvas>
             <div style="display: flex; justify-content: flex-end; gap: 1rem;">
-                <button id="camera-cancel-btn" class="btn glass-card" style="color: var(--danger);">Cancel</button>
+                <button id="camera-cancel-btn" class="btn surface-card" style="color: var(--danger);">Cancel</button>
                 <button id="camera-capture-btn" class="btn btn-primary">
                     <i data-lucide="camera"></i> Capture
                 </button>
@@ -1399,7 +1378,7 @@
     </div>
 
     <!-- Planner Modal -->
-    <div id="planner-modal" class="glass" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; min-width: 400px; border-radius: 12px;">
+    <div id="planner-modal" class="surface" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; min-width: 400px; border-radius: 12px;">
         <h3 class="font-heading" style="margin-bottom: 1.5rem;">Add New Task</h3>
         <div class="input-group">
             <label class="input-label">Task Description</label>
@@ -1430,13 +1409,13 @@
             </select>
         </div>
         <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-            <button id="planner-modal-cancel" class="btn glass-card" style="flex: 1; color: var(--danger);">Cancel</button>
+            <button id="planner-modal-cancel" class="btn surface-card" style="flex: 1; color: var(--danger);">Cancel</button>
             <button id="planner-modal-save" class="btn btn-primary" style="flex: 1;">Save Task</button>
         </div>
     </div>
 
     <!-- Resource Modal -->
-    <div id="resource-modal" class="glass" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; min-width: 400px; border-radius: 12px;">
+    <div id="resource-modal" class="surface" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; z-index: 100; display: none; min-width: 400px; border-radius: 12px;">
         <h3 class="font-heading" style="margin-bottom: 1.5rem;">Add Resource</h3>
         <div class="input-group">
             <label class="input-label">Resource Title</label>
@@ -1457,7 +1436,7 @@
             </select>
         </div>
         <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-            <button id="resource-modal-cancel" class="btn glass-card" style="flex: 1; color: var(--danger);">Cancel</button>
+            <button id="resource-modal-cancel" class="btn surface-card" style="flex: 1; color: var(--danger);">Cancel</button>
             <button id="resource-modal-save" class="btn btn-primary" style="flex: 1;">Save Resource</button>
         </div>
     </div>

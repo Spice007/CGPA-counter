@@ -105,7 +105,7 @@ export default function CalculatorPage() {
                         <p className="text-gray-400">Add your courses for the current semester.</p>
                     </div>
 
-                    <div className="flex gap-4 p-2 bg-white/5 rounded-2xl border border-white/5">
+                    <div className="flex gap-4 p-2 bg-white/5 rounded-2xl border border-[#2a333d]">
                         <select 
                             value={session} 
                             onChange={(e) => setSession(e.target.value)}
@@ -126,11 +126,11 @@ export default function CalculatorPage() {
                     </div>
                 </div>
 
-                <div className="glass-card overflow-hidden !p-0">
+                <div className="surface-card overflow-hidden !p-0">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="bg-white/5 border-b border-white/5">
+                                <tr className="bg-white/5 border-b border-[#2a333d]">
                                     <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Course Title</th>
                                     <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Course Code</th>
                                     <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider w-32">Units</th>
@@ -169,7 +169,7 @@ export default function CalculatorPage() {
                                             </td>
                                             <td className="px-6 py-4">
                                                 <select 
-                                                    className="bg-white/5 border border-white/10 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
+                                                    className="bg-white/5 border border-[#2a333d] rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
                                                     value={course.unit}
                                                     onChange={(e) => handleCourseChange(index, 'unit', Number(e.target.value))}
                                                 >
@@ -179,7 +179,7 @@ export default function CalculatorPage() {
                                             <td className="px-6 py-4">
                                                 <select 
                                                     className={cn(
-                                                        "bg-white/5 border border-white/10 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 font-bold cursor-pointer transition-colors",
+                                                        "bg-white/5 border border-[#2a333d] rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 font-bold cursor-pointer transition-colors",
                                                         course.grade === 'A' ? 'text-primary' : course.grade === 'F' ? 'text-danger' : 'text-white'
                                                     )}
                                                     value={course.grade}
@@ -218,7 +218,7 @@ export default function CalculatorPage() {
                             </button>
                             
                             {/* Grade Summary Chips */}
-                            <div className="hidden lg:flex items-center gap-2 px-4 py-2 bg-white/5 rounded-xl text-[10px] font-bold uppercase tracking-widest text-gray-500 border border-white/5">
+                            <div className="hidden lg:flex items-center gap-2 px-4 py-2 bg-white/5 rounded-xl text-[10px] font-bold uppercase tracking-widest text-gray-500 border border-[#2a333d]">
                                 <span>A: {courses.filter(c => c.grade === 'A').length}</span>
                                 <div className="w-px h-3 bg-white/10" />
                                 <span>B: {courses.filter(c => c.grade === 'B').length}</span>
@@ -234,8 +234,8 @@ export default function CalculatorPage() {
                                 <p className="text-xs text-gray-400 uppercase font-bold tracking-widest">Expected GPA</p>
                                 <motion.p 
                                     key={calculateLocalGPA()}
-                                    initial={{ scale: 1.2, color: '#10b981' }}
-                                    animate={{ scale: 1, color: '#10b981' }}
+                                    initial={{ scale: 1.2, color: '#4fb287' }}
+                                    animate={{ scale: 1, color: '#4fb287' }}
                                     className="text-4xl font-extrabold text-primary font-outfit"
                                 >
                                     {calculateLocalGPA()}
@@ -255,7 +255,7 @@ export default function CalculatorPage() {
 
                 {/* Calculation Info */}
                 <div className="grid md:grid-cols-2 gap-8">
-                    <div className="glass-card flex gap-4 border-l-4 border-info">
+                    <div className="surface-card flex gap-4 border-l-4 border-info">
                         <div className="p-3 bg-info/10 rounded-xl h-fit">
                             <Info size={24} className="text-info" />
                         </div>
@@ -267,7 +267,7 @@ export default function CalculatorPage() {
                         </div>
                     </div>
                     
-                    <div className="glass-card flex gap-4 border-l-4 border-warning">
+                    <div className="surface-card flex gap-4 border-l-4 border-warning">
                         <div className="p-3 bg-warning/10 rounded-xl h-fit">
                             <RefreshCcw size={24} className="text-warning" />
                         </div>

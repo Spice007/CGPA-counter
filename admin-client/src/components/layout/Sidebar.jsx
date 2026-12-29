@@ -31,17 +31,17 @@ export default function Sidebar({ activeTab, setActiveTab }) {
   const pathname = usePathname();
 
   return (
-    <aside className="w-56 h-screen fixed left-0 top-0 bg-[#0a0e1a] flex flex-col z-50 border-r border-white/[0.06]">
+    <aside className="w-56 h-screen fixed left-0 top-0 bg-[#0a0e1a] flex flex-col z-50 border-r border-[#2a333d]">
       {/* ── Logo / Brand ── */}
-      <div className="px-4 pt-6 pb-4 border-b border-white/[0.06] flex flex-col items-center text-center">
+      <div className="px-4 pt-6 pb-4 border-b border-[#2a333d] flex flex-col items-center text-center">
         {/* Custom Combined Logo (Student Cap + School Building) */}
         <div className="mb-3.5 flex items-center justify-center">
           <svg viewBox="0 0 64 64" className="w-14 h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
             {/* Graduation Cap (Top) */}
-            <path d="M32 6L14 14L32 22L50 14L32 6Z" fill="#10b981" />
-            <path d="M20 17.5V23C20 27 25 28.5 32 28.5C39 28.5 44 27 44 23V17.5" stroke="#10b981" strokeWidth="3" strokeLinecap="round" />
-            <path d="M46.5 15.5V26.5" stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="46.5" cy="27.5" r="1.5" fill="#10b981" />
+            <path d="M32 6L14 14L32 22L50 14L32 6Z" fill="#4fb287" />
+            <path d="M20 17.5V23C20 27 25 28.5 32 28.5C39 28.5 44 27 44 23V17.5" stroke="#4fb287" strokeWidth="3" strokeLinecap="round" />
+            <path d="M46.5 15.5V26.5" stroke="#4fb287" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="46.5" cy="27.5" r="1.5" fill="#4fb287" />
 
             {/* School Building (Bottom) */}
             <path d="M32 32L14 39H50L32 32Z" fill="#ffffff" />
@@ -124,9 +124,9 @@ export default function Sidebar({ activeTab, setActiveTab }) {
       </nav>
 
       {/* ── Bottom Section ── */}
-      <div className="px-3 pb-3 pt-2 border-t border-white/[0.06] space-y-2.5">
+      <div className="px-3 pb-3 pt-2 border-t border-[#2a333d] space-y-2.5">
         {/* Storage Widget */}
-        <div className="bg-white/[0.02] rounded-lg p-2.5 border border-white/[0.04]">
+        <div className="bg-[#161c22] rounded-lg p-2.5 border border-[#2a333d]">
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-1.5">
               <HardDrive className="w-3 h-3 text-slate-600" />

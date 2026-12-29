@@ -199,7 +199,7 @@ function updateAccordionSemesters() {
     if (!container) return;
     
     if (typeof semesters === 'undefined' || semesters.length === 0) {
-        container.innerHTML = `<div class="glass" style="padding: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.85rem; border-radius: 16px;">
+        container.innerHTML = `<div class="surface" style="padding: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.85rem; border-radius: 16px;">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 0.5rem; opacity: 0.5;"><path d="M20.9 18.59a1 1 0 0 1-1 1H4.1a1 1 0 0 1-1-1V5.4a1 1 0 0 1 1-1h15.8a1 1 0 0 1 1 1v13.19Z"/><path d="M3 9h18"/><path d="M9 21v-3"/></svg>
             <p>No semesters added yet. Click "+ Add Semester" to start.</p>
         </div>`;
@@ -219,7 +219,7 @@ function updateAccordionSemesters() {
         const activeClass = isExpanded ? 'active' : '';
 
         return `
-            <div class="mobile-accordion-item glass ${activeClass}" data-sem-id="${sem.id}">
+            <div class="mobile-accordion-item surface ${activeClass}" data-sem-id="${sem.id}">
                 <div class="mobile-accordion-header" onclick="toggleAccordion('${sem.id}')">
                     <div class="mobile-accordion-title-wrap">
                         <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">

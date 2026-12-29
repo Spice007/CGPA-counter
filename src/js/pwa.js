@@ -83,7 +83,7 @@
                 box-shadow: none;
             }
             [data-theme="light"] .spice-pwa-btn-pill {
-                color: #059669;
+                color: #4fb287;
                 background: rgba(31, 122, 85, 0.1);
                 border-color: #7f8a96;
             }
@@ -193,7 +193,7 @@
                 border-radius: 0.75rem;
                 flex-shrink: 0;
                 object-fit: cover;
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                border: 1px solid var(--border, #2a333d);
             }
             .spice-pwa-banner-text {
                 flex: 1;
@@ -230,7 +230,7 @@
                 cursor: pointer;
                 white-space: nowrap;
             }
-            .spice-pwa-banner-install:hover { filter: brightness(1.06); }
+            .spice-pwa-banner-install:hover { background: #186047; }
             .spice-pwa-banner-close {
                 background: transparent;
                 border: none;
@@ -255,7 +255,7 @@
                 position: fixed;
                 inset: 0;
                 z-index: 1200;
-                background: rgba(2, 6, 23, 0.75);
+                background: rgba(16, 20, 24, 0.92);
                 
                 display: none;
                 align-items: center;
@@ -268,8 +268,8 @@
             .spice-pwa-modal {
                 width: 100%;
                 max-width: 460px;
-                background: #0f172a;
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                background: var(--bg-surface, #161c22);
+                border: 1px solid var(--border, #2a333d);
                 border-radius: 1.35rem;
                 padding: 1.5rem;
                 color: #f8fafc;
@@ -339,8 +339,8 @@
                 color: #4fb287;
             }
             .spice-pwa-steps {
-                background: rgba(2, 6, 23, 0.45);
-                border: 1px solid rgba(255, 255, 255, 0.08);
+                background: var(--bg-input, #12171d);
+                border: 1px solid var(--border, #2a333d);
                 border-radius: 0.95rem;
                 padding: 1rem 1.1rem;
                 margin-bottom: 1.15rem;
@@ -355,7 +355,7 @@
                 margin: 0 0 0.65rem;
                 color: #4fb287;
             }
-            [data-theme="light"] .spice-pwa-steps h4 { color: #059669; }
+            [data-theme="light"] .spice-pwa-steps h4 { color: #4fb287; }
             .spice-pwa-steps ol {
                 margin: 0;
                 padding-left: 1.2rem;

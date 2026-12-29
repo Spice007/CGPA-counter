@@ -299,7 +299,7 @@
         transition: all 0.2s;
     }
     .drawer-link:active {
-        background: rgba(255, 255, 255, 0.03);
+        background: var(--bg-input);
     }
     .drawer-link.active {
         background: rgba(31, 122, 85, 0.1);
@@ -522,7 +522,7 @@
     }
     .mobile-action-btn:active {
         transform: scale(0.95);
-        background: rgba(255, 255, 255, 0.02);
+        background: var(--bg-input);
     }
     .action-icon {
         width: 38px;
@@ -704,7 +704,7 @@
         cursor: pointer;
     }
     .mobile-accordion-header:active {
-        background: rgba(255, 255, 255, 0.01);
+        background: var(--bg-input);
     }
     .mobile-accordion-title-wrap h3 {
         font-size: 0.95rem;
@@ -746,7 +746,7 @@
         display: none;
         padding: 0 1.25rem 1.25rem 1.25rem;
         border-top: 1px solid var(--border);
-        background: rgba(13, 20, 35, 0.2);
+        background: var(--bg-input);
     }
     .mobile-accordion-item.active .mobile-accordion-content {
         display: block;
@@ -933,7 +933,7 @@
     }
     .botnav-actions-sheet-close {
         background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--border, #2a333d);
         border-radius: 50%;
         width: 32px;
         height: 32px;
@@ -964,7 +964,7 @@
         align-items: center;
         gap: 0.9rem;
         padding: 0.85rem 1rem;
-        background: rgba(255, 255, 255, 0.03);
+        background: var(--bg-input);
         border: 1px solid rgba(255, 255, 255, 0.07);
         border-radius: 16px;
         text-align: left;
@@ -1174,7 +1174,7 @@
     }
     .mobile-settings-card:active {
         transform: scale(0.98);
-        background: rgba(255, 255, 255, 0.02);
+        background: var(--bg-input);
     }
     .mobile-settings-icon {
         width: 40px;
@@ -1222,12 +1222,12 @@
         width: 100% !important;
     }
     
-    .glass.card {
+    .surface.card {
         padding: 1.5rem !important; /* Shorter padding on mobile for existing cards */
         border-radius: 16px !important;
     }
 
-    #section-courses .glass.card {
+    #section-courses .surface.card {
         padding: 1.25rem 1rem !important;
     }
     #section-courses h2 {
@@ -1247,7 +1247,7 @@
     }
     
     /* Profile Section Adjustments */
-    #section-profile .glass.card {
+    #section-profile .surface.card {
         padding: 1.5rem 1.25rem !important;
     }
     #section-profile h2 {
@@ -1280,7 +1280,7 @@
     #section-archives h1 {
         font-size: 1.6rem !important;
     }
-    #section-archives .glass.card {
+    #section-archives .surface.card {
         padding: 1rem !important;
     }
     #section-archives h3 {
@@ -1296,13 +1296,13 @@
         border-radius: 20px !important;
     }
     
-    #photo-select-modal .glass {
+    #photo-select-modal .surface {
         width: 100% !important;
         max-width: 320px !important;
         padding: 1.5rem !important;
     }
     
-    #camera-modal .glass {
+    #camera-modal .surface {
         padding: 1.25rem !important;
         border-radius: 20px !important;
     }

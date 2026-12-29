@@ -1061,7 +1061,7 @@ function renderSemesters() {
 
     if (!Array.isArray(semesters) || semesters.length === 0) {
         semestersContainer.innerHTML = `
-            <div class="glass card animate-fade-in" style="text-align: center; padding: 3rem 1.5rem; border: 1px dashed rgba(255,255,255,0.12); border-radius: 1rem; margin-bottom: 1.5rem;">
+            <div class="surface card animate-fade-in" style="text-align: center; padding: 3rem 1.5rem; border: 1px dashed rgba(255,255,255,0.12); border-radius: 1rem; margin-bottom: 1.5rem;">
                 <div style="width: 52px; height: 52px; border-radius: 50%; background: rgba(31, 122, 85, 0.12); color: #4fb287; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem; border: 1px solid rgba(31, 122, 85, 0.25);">
                     <i data-lucide="book-open" style="width: 26px; height: 26px;"></i>
                 </div>
@@ -1084,7 +1084,7 @@ function renderSemesters() {
         const semLevel = getSemesterLevel(sem, index, semesters);
         const displayLevel = String(semLevel).toUpperCase().endsWith('L') ? semLevel : `${semLevel}L`;
         const card = document.createElement('div');
-        card.className = 'glass card animate-fade-in';
+        card.className = 'surface card animate-fade-in';
         card.style.animationDelay = `${index * 0.1}s`;
         
         card.innerHTML = `
@@ -1095,13 +1095,13 @@ function renderSemesters() {
                 </div>
                 <div style="display: flex; gap: 0.5rem; align-items: center;">
                     <span class="gpa-pill">GPA: ${semGPA}</span>
-                    <button onclick="openCourseModal('${sem.id}')" title="Add Course" class="btn glass-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
+                    <button onclick="openCourseModal('${sem.id}')" title="Add Course" class="btn surface-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
                         <i data-lucide="plus-circle" style="width: 18px;"></i>
                     </button>
-                    <button onclick="openEditSemesterModal('${sem.id}')" title="Edit Level & Semester Details" class="btn glass-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
+                    <button onclick="openEditSemesterModal('${sem.id}')" title="Edit Level & Semester Details" class="btn surface-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
                         <i data-lucide="edit-3" style="width: 18px;"></i>
                     </button>
-                    <button onclick="deleteSemester('${sem.id}')" title="Delete Semester" class="btn glass-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--warning);">
+                    <button onclick="deleteSemester('${sem.id}')" title="Delete Semester" class="btn surface-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--warning);">
                         <i data-lucide="trash-2" style="width: 18px;"></i>
                     </button>
                 </div>
@@ -1410,7 +1410,7 @@ function renderGradingGuide() {
     };
     
     container.innerHTML = activeScale.filter(item => item.grade !== 'F').map(item => `
-        <div class="glass-card" style="padding: 0.75rem 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; border: 1px solid rgba(255,255,255,0.03); background: rgba(255,255,255,0.01);">
+        <div class="surface-card" style="padding: 0.75rem 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; border: 1px solid rgba(255,255,255,0.03); background: rgba(255,255,255,0.01);">
             <span style="font-size: 0.7rem; color: #64748b; font-weight: 600; text-transform: uppercase;">${item.grade} (${item.range})</span>
             <strong style="color: ${colors[item.grade] || 'var(--primary)'}; font-size: 1.1rem; font-weight: 800; font-family: 'Outfit';">${item.gp}</strong>
         </div>
@@ -2370,8 +2370,7 @@ function exportToPDF() {
     overlay.style.left = '0';
     overlay.style.right = '0';
     overlay.style.bottom = '0';
-    overlay.style.background = 'rgba(15, 23, 42, 0.94)';
-    overlay.style.backdropFilter = 'blur(12px)';
+    overlay.style.background = '#101418';
     overlay.style.zIndex = '999999';
     overlay.style.display = 'flex';
     overlay.style.flexDirection = 'column';
@@ -2402,7 +2401,7 @@ function exportToPDF() {
     container.style.padding = '36px';
     container.style.boxSizing = 'border-box';
     container.style.borderRadius = '12px';
-    container.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.5)';
+    container.style.boxShadow = 'none';
 
     container.innerHTML = `
         <!-- Header -->
@@ -2412,7 +2411,7 @@ function exportToPDF() {
                 <p style="font-size: 13px; color: #64748b; margin: 0; font-weight: 500;">SpiceCGPA Pro • Academic Performance Report</p>
             </div>
             <div style="text-align: right;">
-                <span style="display: inline-block; background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; border: 1px solid #a7f3d0; text-transform: uppercase; letter-spacing: 0.05em;">Verified Report</span>
+                <span style="display: inline-block; background: #ecfdf5; color: #4fb287; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; border: 1px solid #a7f3d0; text-transform: uppercase; letter-spacing: 0.05em;">Verified Report</span>
                 <p style="font-size: 11px; color: #94a3b8; margin: 6px 0 0 0;">Date: ${todayStr}</p>
             </div>
         </div>
@@ -2439,7 +2438,7 @@ function exportToPDF() {
 
         <!-- CGPA & Summary Metrics -->
         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px;">
-            <div style="background: #0f172a; color: #ffffff; padding: 16px; border-radius: 12px; text-align: center;">
+            <div style="background: var(--bg-surface, #161c22); color: #ffffff; padding: 16px; border-radius: 12px; text-align: center;">
                 <div style="font-size: 10px; text-transform: uppercase; opacity: 0.8; font-weight: 700; letter-spacing: 0.05em;">Cumulative CGPA</div>
                 <div style="font-size: 24px; font-weight: 800; color: #4fb287; margin-top: 2px;">${cgpaVal}</div>
             </div>
@@ -2467,7 +2466,7 @@ function exportToPDF() {
             const semUnits = sem.courses.reduce((sum, c) => sum + parseInt(c.units || 0), 0);
             return `
                 <div style="margin-bottom: 24px; page-break-inside: avoid;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #ffffff; padding: 10px 16px; border-top-left-radius: 10px; border-top-right-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-surface, #161c22); color: #ffffff; padding: 10px 16px; border-top-left-radius: 10px; border-top-right-radius: 10px;">
                         <span style="font-size: 14px; font-weight: 700; font-family: 'Outfit', sans-serif;">${formatSemesterName(sem.name)}</span>
                         <div style="font-size: 12px; font-weight: 600; color: #cbd5e1;">
                             <span style="margin-right: 12px;">Units: <strong style="color: #ffffff;">${semUnits}</strong></span>
@@ -2497,7 +2496,7 @@ function exportToPDF() {
                                         <td style="padding: 10px 14px; font-weight: 700; color: #0f172a; font-family: monospace; font-size: 13px;">${course.code}</td>
                                         <td style="padding: 10px 14px; color: #334155; font-weight: 500;">${course.title}</td>
                                         <td style="padding: 10px 14px; text-align: center; color: #475569; font-weight: 600;">${course.units} U</td>
-                                        <td style="padding: 10px 14px; text-align: center; font-weight: 700; color: #059669;">${getGradeLetter(course.grade)} (${course.grade})</td>
+                                        <td style="padding: 10px 14px; text-align: center; font-weight: 700; color: #4fb287;">${getGradeLetter(course.grade)} (${course.grade})</td>
                                         <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #0f172a;">${pts}</td>
                                     </tr>
                                 `;
@@ -2597,7 +2596,7 @@ function renderPlanner() {
     container.innerHTML = `
         <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
             ${tasks.map(task => `
-                <div class="glass-card animate-fade-in" style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem; border-left: 4px solid ${priorityColors[task.priority] || 'var(--border)'}; opacity: ${task.completed ? '0.6' : '1'}">
+                <div class="surface-card animate-fade-in" style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem; border-left: 4px solid ${priorityColors[task.priority] || 'var(--border)'}; opacity: ${task.completed ? '0.6' : '1'}">
                     <div style="display: flex; align-items: center; gap: 1rem;">
                         <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})" style="width: 20px; height: 20px; cursor: pointer;">
                         <div>
@@ -2657,7 +2656,7 @@ function renderResources() {
     const container = document.getElementById('resources-grid');
     if (resources.length === 0) {
         container.innerHTML = `
-            <div class="glass card" style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-secondary);">
+            <div class="surface card" style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-secondary);">
                 <i data-lucide="folder-kanban" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
                 <p>Your resource library is empty. Start adding handouts or portal links.</p>
             </div>
@@ -2669,7 +2668,7 @@ function renderResources() {
     const catIcons = { portal: 'globe', handout: 'file-text', past_questions: 'history', video: 'play-circle', other: 'link' };
 
     container.innerHTML = resources.map(res => `
-        <div class="glass card animate-fade-in" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem;">
+        <div class="surface card animate-fade-in" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem;">
             <div style="display: flex; align-items: center; gap: 1rem;">
                 <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(127, 150, 170, 0.1); display: flex; align-items: center; justify-content: center; color: var(--secondary);">
                     <i data-lucide="${catIcons[res.category] || 'link'}"></i>
@@ -2778,7 +2777,7 @@ function renderArchives() {
                 const gpa = totalUnits > 0 ? (totalPoints / totalUnits).toFixed(2) : "0.00";
                 
                 return `
-                    <div class="glass-card animate-fade-in" style="padding: 1.5rem;">
+                    <div class="surface-card animate-fade-in" style="padding: 1.5rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                             <h3 class="font-heading">${sem.name}</h3>
                             <div class="badge" style="background: var(--secondary); color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 800;">GPA: ${gpa}</div>
