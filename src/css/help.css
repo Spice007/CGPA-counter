@@ -573,7 +573,7 @@ input {
     font-weight: 700;
 }
 
-/* ── Callouts (flat, no tint glow) ───────────────────────────────────────── */
+/* Callouts (flat, no tint glow) */
 
 .callout {
     margin: 1.25rem 0;

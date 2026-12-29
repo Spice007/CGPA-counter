@@ -17,19 +17,19 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --bg: #050c1a;
-            --bg-card: #0a1628;
-            --bg-card2: #0d1c35;
-            --border: rgba(255,255,255,0.07);
-            --primary: #10b981;
-            --primary-dim: rgba(16,185,129,0.12);
-            --accent: #8b5cf6;
-            --accent-dim: rgba(139,92,246,0.12);
-            --blue: #3b82f6;
-            --blue-dim: rgba(59,130,246,0.12);
-            --gold: #f59e0b;
-            --gold-dim: rgba(245,158,11,0.12);
-            --danger: #ef4444;
+            --bg: #101418;
+            --bg-card: #161c22;
+            --bg-card2: #12171d;
+            --border: #2a333d;
+            --primary: #4fb287;
+            --primary-dim: rgba(31, 122, 85, 0.12);
+            --accent: #9c8d72;
+            --accent-dim: rgba(127, 150, 170, 0.12);
+            --blue: #5b9cc2;
+            --blue-dim: rgba(91, 156, 194, 0.12);
+            --gold: #c59342;
+            --gold-dim: rgba(197, 147, 66, 0.12);
+            --danger: #dc5b5b;
             --danger-dim: rgba(239,68,68,0.1);
             --text: #f1f5f9;
             --text2: #94a3b8;
@@ -43,8 +43,6 @@
             min-height: 100vh;
             display: flex;
         }
-
-        /* ── SIDEBAR ── */
         .sidebar {
             width: 240px;
             background: var(--bg-card);
@@ -144,8 +142,6 @@
         .admin-info { flex: 1; min-width: 0; }
         .admin-name { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .admin-role { font-size: 0.7rem; color: var(--primary); font-weight: 600; }
-
-        /* ── MAIN CONTENT ── */
         .main {
             margin-left: 240px;
             flex: 1;
@@ -178,8 +174,6 @@
         }
         .refresh-btn:hover { opacity: 0.85; transform: translateY(-1px); }
         .refresh-btn svg { width: 15px; height: 15px; }
-
-        /* ── STAT CARDS ── */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -197,11 +191,11 @@
             transition: transform 0.2s, border-color 0.2s;
         }
 
-        .stat-card:hover { transform: translateY(-2px); }
-        .stat-card.green { border-color: rgba(16,185,129,0.3); }
-        .stat-card.purple { border-color: rgba(139,92,246,0.3); }
-        .stat-card.blue { border-color: rgba(59,130,246,0.3); }
-        .stat-card.gold { border-color: rgba(245,158,11,0.3); }
+        .stat-card:hover { transform: none; }
+        .stat-card.green { border-color: rgba(31, 122, 85, 0.3); }
+        .stat-card.purple { border-color: rgba(127, 150, 170, 0.3); }
+        .stat-card.blue { border-color: rgba(91, 156, 194, 0.3); }
+        .stat-card.gold { border-color: rgba(197, 147, 66, 0.3); }
 
         .stat-icon {
             width: 40px; height: 40px;
@@ -222,30 +216,8 @@
         .stat-value.blue { color: var(--blue); }
         .stat-value.gold { color: var(--gold); }
         .stat-sub { font-size: 0.75rem; color: var(--text3); }
-
-        .stat-glow {
-            position: absolute;
-            top: -20px; right: -20px;
-            width: 80px; height: 80px;
-            border-radius: 50%;
-            filter: blur(30px);
-            opacity: 0.15;
-            pointer-events: none;
-        }
-        .stat-card.green .stat-glow { background: var(--primary); }
-        .stat-card.purple .stat-glow { background: var(--accent); }
-        .stat-card.blue .stat-glow { background: var(--blue); }
-        .stat-card.gold .stat-glow { background: var(--gold); }
-
-        /* ── CHARTS ROW ── */
-        .charts-row {
-            display: grid;
-            grid-template-columns: 1.6fr 1fr;
-            gap: 1.25rem;
-            margin-bottom: 2rem;
-        }
-
-        .card {
+.stat-card.green
+.card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 1rem;
@@ -263,8 +235,6 @@
         }
 
         .card-title svg { width: 18px; height: 18px; color: var(--primary); }
-
-        /* ── TABLE ── */
         .table-row { display: grid; gap: 1.25rem; margin-bottom: 2rem; }
 
         table { width: 100%; border-collapse: collapse; }
@@ -310,14 +280,12 @@
             font-size: 0.7rem;
             font-weight: 700;
         }
-        .badge.first { background: rgba(16,185,129,0.15); color: var(--primary); }
-        .badge.second-upper { background: rgba(59,130,246,0.15); color: var(--blue); }
-        .badge.second-lower { background: rgba(139,92,246,0.15); color: var(--accent); }
-        .badge.third { background: rgba(245,158,11,0.15); color: var(--gold); }
+        .badge.first { background: rgba(31, 122, 85, 0.12); color: var(--primary); }
+        .badge.second-upper { background: rgba(91, 156, 194, 0.12); color: var(--blue); }
+        .badge.second-lower { background: rgba(127, 150, 170, 0.12); color: var(--accent); }
+        .badge.third { background: rgba(197, 147, 66, 0.12); color: var(--gold); }
         .badge.probation { background: var(--danger-dim); color: var(--danger); }
-        .badge.new { background: rgba(16,185,129,0.1); color: var(--primary); }
-
-        /* ── LOADING ── */
+        .badge.new { background: rgba(31, 122, 85, 0.1); color: var(--primary); }
         .loading {
             display: flex;
             flex-direction: column;
@@ -344,8 +312,6 @@
             color: var(--text3);
         }
         .empty-state svg { width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.4; }
-
-        /* ── RESPONSIVE ── */
         @media (max-width: 1200px) {
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .charts-row { grid-template-columns: 1fr; }
@@ -419,28 +385,24 @@
         <!-- STATS CARDS -->
         <div class="stats-grid">
             <div class="stat-card green">
-                <div class="stat-glow"></div>
                 <div class="stat-icon green"><i data-lucide="users"></i></div>
                 <div class="stat-label">Total Students</div>
                 <div class="stat-value green" id="s-total">—</div>
                 <div class="stat-sub">Registered accounts</div>
             </div>
             <div class="stat-card blue">
-                <div class="stat-glow"></div>
                 <div class="stat-icon blue"><i data-lucide="activity"></i></div>
                 <div class="stat-label">Active (7 days)</div>
                 <div class="stat-value blue" id="s-active">—</div>
                 <div class="stat-sub">Last logged in ≤ 7 days</div>
             </div>
             <div class="stat-card purple">
-                <div class="stat-glow"></div>
                 <div class="stat-icon purple"><i data-lucide="book-open"></i></div>
                 <div class="stat-label">Total Courses</div>
                 <div class="stat-value purple" id="s-courses">—</div>
                 <div class="stat-sub">Registered by all users</div>
             </div>
             <div class="stat-card gold">
-                <div class="stat-glow"></div>
                 <div class="stat-icon gold"><i data-lucide="trending-up"></i></div>
                 <div class="stat-label">Avg GPA</div>
                 <div class="stat-value gold" id="s-avgcgpa">—</div>
@@ -451,28 +413,24 @@
         <!-- SECOND ROW STATS -->
         <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 2rem;">
             <div class="stat-card green">
-                <div class="stat-glow"></div>
                 <div class="stat-icon green"><i data-lucide="award"></i></div>
                 <div class="stat-label">First Class</div>
                 <div class="stat-value green" id="s-first">—</div>
                 <div class="stat-sub">CGPA ≥ 4.50</div>
             </div>
             <div class="stat-card blue">
-                <div class="stat-glow"></div>
                 <div class="stat-icon blue"><i data-lucide="star"></i></div>
                 <div class="stat-label">2nd Upper</div>
                 <div class="stat-value blue" id="s-2upper">—</div>
                 <div class="stat-sub">CGPA 3.50 – 4.49</div>
             </div>
             <div class="stat-card purple">
-                <div class="stat-glow"></div>
                 <div class="stat-icon purple"><i data-lucide="box"></i></div>
                 <div class="stat-label">Total Credit Units</div>
                 <div class="stat-value purple" id="s-units">—</div>
                 <div class="stat-sub">Cumulative registered</div>
             </div>
             <div class="stat-card gold">
-                <div class="stat-glow"></div>
                 <div class="stat-icon gold"><i data-lucide="school"></i></div>
                 <div class="stat-label">Universities</div>
                 <div class="stat-value gold" id="s-unis">—</div>
@@ -773,7 +731,7 @@
                     labels: Object.keys(counts),
                     datasets: [{
                         data: Object.values(counts),
-                        backgroundColor: ['#10b981','#3b82f6','#8b5cf6','#f59e0b','#64748b'],
+                        backgroundColor: ['#4fb287','#5b9cc2','#9c8d72','#c59342','#64748b'],
                         borderRadius: 8,
                         borderWidth: 0
                     }]
@@ -805,7 +763,7 @@
                     labels: sorted.map(e=>e[0]),
                     datasets: [{
                         data: sorted.map(e=>e[1]),
-                        backgroundColor: ['#10b981','#3b82f6','#8b5cf6','#f59e0b','#ef4444','#06b6d4','#84cc16'],
+                        backgroundColor: ['#4fb287','#5b9cc2','#9c8d72','#c59342','#dc5b5b','#5b9cc2','#7f9e6a'],
                         borderWidth: 2,
                         borderColor: '#0a1628'
                     }]

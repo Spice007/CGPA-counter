@@ -120,7 +120,7 @@ function updateWelcomeCard() {
     }
 }
 
-/* 4. KPI Carousel Values & Glow Indicators */
+/* 4. KPI Carousel Values & Indicators */
 function updateKpiCarousel() {
     const cgpaVal = document.getElementById('cgpa-display')?.textContent || '0.00';
     const totalUnits = document.getElementById('total-units-display')?.textContent || '0';
@@ -223,7 +223,7 @@ function updateAccordionSemesters() {
                 <div class="mobile-accordion-header" onclick="toggleAccordion('${sem.id}')">
                     <div class="mobile-accordion-title-wrap">
                         <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
-                            <span onclick="event.stopPropagation(); if (typeof openEditSemesterModal === 'function') openEditSemesterModal('${sem.id}');" title="Click to edit level & semester" style="background: rgba(99, 102, 241, 0.15); color: #818cf8; font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.45rem; border-radius: 99px; border: 1px solid rgba(99, 102, 241, 0.25); cursor: pointer;">${displayLevel}</span>
+                            <span onclick="event.stopPropagation(); if (typeof openEditSemesterModal === 'function') openEditSemesterModal('${sem.id}');" title="Click to edit level & semester" style="background: rgba(127, 150, 170, 0.12); color: #7f96aa; font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.45rem; border-radius: 99px; border: 1px solid rgba(127, 150, 170, 0.25); cursor: pointer;">${displayLevel}</span>
                             <h3 style="margin: 0;">${formattedTitle}</h3>
                         </div>
                         <div class="mobile-accordion-meta">
@@ -255,7 +255,7 @@ function updateAccordionSemesters() {
                                     <span class="mobile-course-units">${course.units} U</span>
                                     <span class="mobile-course-grade">${getGradeLetter(course.grade)}</span>
                                     <button onclick="event.stopPropagation(); deleteCourse('${sem.id}', '${course.id}')" class="mobile-course-delete-btn" title="Delete Course">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#dc5b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
                                     </button>
                                 </div>
                             </div>
@@ -795,9 +795,6 @@ function updateMobileChart() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     
-    const gradient = ctx.createLinearGradient(0, 0, 0, 180);
-    gradient.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
-    gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
 
     mobileChartInstance = new Chart(ctx, {
         type: 'line',
@@ -806,17 +803,17 @@ function updateMobileChart() {
             datasets: [{
                 label: activeChartType === 'gpa' ? 'GPA' : 'CGPA',
                 data: chartData.length > 0 ? chartData : [0.0],
-                borderColor: '#10b981',
+                borderColor: '#4fb287',
                 borderWidth: 3,
                 tension: 0.35,
                 fill: true,
-                backgroundColor: gradient,
+                backgroundColor: 'rgba(31, 122, 85, 0.12)',
                 pointRadius: 4,
-                pointBackgroundColor: '#10b981',
+                pointBackgroundColor: '#4fb287',
                 pointBorderColor: '#090d16',
                 pointBorderWidth: 1.5,
                 pointHoverRadius: 6,
-                pointHoverBackgroundColor: '#10b981',
+                pointHoverBackgroundColor: '#4fb287',
                 pointHoverBorderColor: '#ffffff',
                 pointHoverBorderWidth: 2
             }]
