@@ -41,7 +41,8 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#101418] flex items-center justify-center p-6 relative overflow-hidden">
+        <div className="min-h-screen bg-[#0f172a] flex items-center justify-center p-6 relative overflow-hidden">
+            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/10 blur-[120px] rounded-full" />
             
             <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -49,14 +50,14 @@ export default function RegisterPage() {
                 className="w-full max-w-2xl relative z-10"
             >
                 <div className="text-center mb-10">
-                    <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary/20">
                         <GraduationCap className="text-white" size={32} />
                     </div>
                     <h1 className="text-4xl font-bold font-outfit mb-2">Create Account</h1>
                     <p className="text-gray-400">Join thousands of students tracking their success</p>
                 </div>
 
-                <div className="surface-card">
+                <div className="glass-card">
                     <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-6">
                         {/* Column 1 */}
                         <div className="space-y-6">
@@ -161,7 +162,7 @@ export default function RegisterPage() {
                         </div>
                     </form>
 
-                    <div className="mt-8 text-center pt-8 border-t border-[#2a333d]">
+                    <div className="mt-8 text-center pt-8 border-t border-white/5">
                         <p className="text-gray-400">
                             Already have an account? {' '}
                             <Link href="/login" className="text-primary font-semibold hover:underline">Sign in instead</Link>

@@ -65,7 +65,7 @@ export default function TopNavbar() {
   ];
 
   return (
-    <header className="h-[60px] sticky top-0 z-40 flex items-center justify-between px-6 bg-[#0B1120] border-b border-[#2a333d] relative select-none">
+    <header className="h-[60px] sticky top-0 z-40 flex items-center justify-between px-6 bg-[#0B1120] border-b border-white/5 relative select-none">
       
       {/* ── Search Bar ── */}
       <div className="relative w-96 group">
@@ -73,13 +73,13 @@ export default function TopNavbar() {
         <input
           type="text"
           placeholder="Search students, matric number, courses..."
-          className="w-full bg-[#161c22] border border-[#2a333d] rounded-lg py-2 pl-10 pr-20 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-slate-600 transition-colors"
+          className="w-full bg-white/[0.04] border border-white/[0.06] rounded-lg py-2 pl-10 pr-20 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-slate-600 transition-colors"
         />
         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
-          <kbd className="text-[10px] text-slate-500 bg-[#161c22] border border-[#2a333d] rounded px-1.5 py-0.5 font-mono leading-none">
+          <kbd className="text-[10px] text-slate-500 bg-white/[0.06] border border-white/[0.08] rounded px-1.5 py-0.5 font-mono leading-none">
             Ctrl
           </kbd>
-          <kbd className="text-[10px] text-slate-500 bg-[#161c22] border border-[#2a333d] rounded px-1.5 py-0.5 font-mono leading-none">
+          <kbd className="text-[10px] text-slate-500 bg-white/[0.06] border border-white/[0.08] rounded px-1.5 py-0.5 font-mono leading-none">
             K
           </kbd>
         </div>
@@ -92,7 +92,7 @@ export default function TopNavbar() {
         <div className="relative">
           <div 
             onClick={() => setShowSessionDropdown(!showSessionDropdown)}
-            className="flex items-center gap-2 bg-[#161c22] border border-[#2a333d] rounded-lg px-3 py-1.5 cursor-pointer hover:bg-[#1d252e] transition-colors"
+            className="flex items-center gap-2 bg-white/[0.04] border border-white/[0.06] rounded-lg px-3 py-1.5 cursor-pointer hover:bg-white/[0.07] transition-colors"
           >
             <CalendarDays className="w-3.5 h-3.5 text-slate-400" />
             <span className="text-[13px] text-slate-200 font-medium whitespace-nowrap">
@@ -102,7 +102,7 @@ export default function TopNavbar() {
           </div>
 
           {showSessionDropdown && (
-            <div className="absolute top-11 right-0 w-44 bg-[#161c22] border border-[#2a333d] rounded-lg py-1 z-50 animate-fade-in">
+            <div className="absolute top-11 right-0 w-44 bg-[#0d1323] border border-white/[0.08] rounded-lg shadow-xl py-1 z-50 animate-fade-in">
               {["2023/2024", "2024/2025", "2025/2026"].map((s) => (
                 <div
                   key={s}
@@ -122,7 +122,7 @@ export default function TopNavbar() {
         </div>
 
         {/* Divider */}
-        <div className="w-px h-6 bg-[#161c22]" />
+        <div className="w-px h-6 bg-white/[0.06]" />
 
         {/* Action Icons */}
         <div className="flex items-center gap-2">
@@ -135,7 +135,7 @@ export default function TopNavbar() {
                 setShowProfileDropdown(false);
                 setShowSessionDropdown(false);
               }}
-              className="relative w-9 h-9 flex items-center justify-center rounded-lg bg-[#161c22] text-slate-400 hover:text-slate-200 hover:bg-[#1d252e] transition-colors cursor-pointer"
+              className="relative w-9 h-9 flex items-center justify-center rounded-lg bg-white/[0.04] text-slate-400 hover:text-slate-200 hover:bg-white/[0.07] transition-colors cursor-pointer"
             >
               <Bell className="w-[18px] h-[18px]" />
               <span className="absolute top-1.5 right-1.5 flex items-center justify-center min-w-[14px] h-[14px] rounded-full bg-red-500 text-[8px] font-bold text-white px-0.5 leading-none">
@@ -144,14 +144,14 @@ export default function TopNavbar() {
             </button>
 
             {showNotifications && (
-              <div className="absolute top-11 right-0 w-80 bg-[#161c22] border border-[#2a333d] rounded-xl py-2 z-50 animate-fade-in">
-                <div className="px-4 py-2 border-b border-[#2a333d] flex items-center justify-between">
+              <div className="absolute top-11 right-0 w-80 bg-[#0d1323] border border-white/[0.08] rounded-xl shadow-2xl py-2 z-50 animate-fade-in">
+                <div className="px-4 py-2 border-b border-white/[0.06] flex items-center justify-between">
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Notifications</span>
                   <span className="text-[9px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full">3 New</span>
                 </div>
                 <div className="divide-y divide-white/[0.04] max-h-60 overflow-y-auto">
                   {notifications.map((n) => (
-                    <div key={n.id} className="p-3.5 hover:bg-[#1d252e] transition-colors flex flex-col gap-1">
+                    <div key={n.id} className="p-3.5 hover:bg-white/[0.02] transition-colors flex flex-col gap-1">
                       <p className={`text-xs ${n.read ? "text-slate-400" : "text-white font-medium"}`}>{n.text}</p>
                       <span className="text-[9px] text-slate-500">{n.time}</span>
                     </div>
@@ -164,7 +164,7 @@ export default function TopNavbar() {
           {/* Dark/Light mode toggle */}
           <button 
             onClick={toggleTheme}
-            className="w-9 h-9 flex items-center justify-center rounded-lg bg-[#161c22] text-slate-400 hover:text-slate-200 hover:bg-[#1d252e] transition-colors cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center rounded-lg bg-white/[0.04] text-slate-400 hover:text-slate-200 hover:bg-white/[0.07] transition-colors cursor-pointer"
             title="Toggle Light/Dark Theme"
           >
             {isDarkMode ? <Moon className="w-[18px] h-[18px]" /> : <Sun className="w-[18px] h-[18px] text-amber-400 animate-spin-slow" />}
@@ -173,7 +173,7 @@ export default function TopNavbar() {
           {/* Settings gear */}
           <button 
             onClick={() => setShowSettingsModal(true)}
-            className="w-9 h-9 flex items-center justify-center rounded-lg bg-[#161c22] text-slate-400 hover:text-slate-200 hover:bg-[#1d252e] transition-colors cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center rounded-lg bg-white/[0.04] text-slate-400 hover:text-slate-200 hover:bg-white/[0.07] transition-colors cursor-pointer"
             title="Dashboard Settings"
           >
             <Settings className="w-[18px] h-[18px]" />
@@ -181,7 +181,7 @@ export default function TopNavbar() {
         </div>
 
         {/* Divider */}
-        <div className="w-px h-6 bg-[#161c22]" />
+        <div className="w-px h-6 bg-white/[0.06]" />
 
         {/* Admin Profile */}
         <div className="relative">
@@ -191,9 +191,9 @@ export default function TopNavbar() {
               setShowNotifications(false);
               setShowSessionDropdown(false);
             }}
-            className="flex items-center gap-2.5 cursor-pointer hover:bg-[#1d252e] rounded-lg px-2 py-1.5 transition-colors"
+            className="flex items-center gap-2.5 cursor-pointer hover:bg-white/[0.03] rounded-lg px-2 py-1.5 transition-colors"
           >
-            <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
               {(adminUser?.username || "AD").substring(0, 2).toUpperCase()}
             </div>
             <div className="hidden lg:block min-w-0 text-left">
@@ -204,8 +204,8 @@ export default function TopNavbar() {
           </div>
 
           {showProfileDropdown && (
-            <div className="absolute top-12 right-0 w-48 bg-[#161c22] border border-[#2a333d] rounded-lg py-1 z-50 animate-fade-in">
-              <div className="px-3.5 py-2.5 border-b border-[#2a333d] leading-none">
+            <div className="absolute top-12 right-0 w-48 bg-[#0d1323] border border-white/[0.08] rounded-lg shadow-xl py-1 z-50 animate-fade-in">
+              <div className="px-3.5 py-2.5 border-b border-white/[0.05] leading-none">
                 <span className="text-[10px] text-slate-500">Logged in as</span>
                 <p className="text-xs font-bold text-white mt-1">{adminUser?.username || "Super Admin"}</p>
               </div>
@@ -214,7 +214,7 @@ export default function TopNavbar() {
                   setShowSettingsModal(true);
                   setShowProfileDropdown(false);
                 }}
-                className="px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-[#1d252e] cursor-pointer transition-colors flex items-center gap-2"
+                className="px-3.5 py-2 text-xs font-medium text-slate-300 hover:bg-white/[0.05] cursor-pointer transition-colors flex items-center gap-2"
               >
                 <User className="w-3.5 h-3.5" /> Profile Settings
               </div>
@@ -227,7 +227,7 @@ export default function TopNavbar() {
                   }
                 }}
 
-                className="px-3.5 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/[0.04] cursor-pointer transition-colors border-t border-[#2a333d] flex items-center gap-2"
+                className="px-3.5 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/[0.04] cursor-pointer transition-colors border-t border-white/[0.05] flex items-center gap-2"
               >
                 <LogOut className="w-3.5 h-3.5" /> Logout
               </div>
@@ -238,16 +238,16 @@ export default function TopNavbar() {
 
       {/* ── Settings Modal ── */}
       {showSettingsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#101418] animate-fade-in text-left">
-          <div className="w-full max-w-md rounded-xl border border-[#2a333d] bg-[#161c22] p-6 animate-scale-up">
-            <div className="flex items-center justify-between border-b border-[#2a333d] pb-3 mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-left">
+          <div className="w-full max-w-md rounded-xl border border-white/[0.08] bg-[#0d1323] p-6 shadow-2xl animate-scale-up">
+            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
               <div className="flex items-center gap-2">
                 <Sliders className="w-5 h-5 text-emerald-400" />
                 <h3 className="text-sm font-bold text-white">System Settings</h3>
               </div>
               <button
                 onClick={() => setShowSettingsModal(false)}
-                className="p-1 rounded-md hover:bg-[#1d252e] text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="p-1 rounded-md hover:bg-white/[0.06] text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -261,18 +261,18 @@ export default function TopNavbar() {
 
               <div className="space-y-2">
                 <span className="text-[9px] uppercase tracking-wider text-slate-500 font-bold block">Application Mode</span>
-                <div className="flex items-center justify-between bg-[#161c22] border border-[#2a333d] p-2.5 rounded-lg">
+                <div className="flex items-center justify-between bg-white/[0.02] border border-white/[0.05] p-2.5 rounded-lg">
                   <span className="font-semibold text-white">Academic Scale</span>
                   <span className="font-bold text-emerald-400">Nigerian 5.0 scale</span>
                 </div>
-                <div className="flex items-center justify-between bg-[#161c22] border border-[#2a333d] p-2.5 rounded-lg">
+                <div className="flex items-center justify-between bg-white/[0.02] border border-white/[0.05] p-2.5 rounded-lg">
                   <span className="font-semibold text-white">Auto Save state</span>
                   <span className="font-bold text-emerald-400">Active (Auto Cloud)</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 border-t border-[#2a333d] pt-4 mt-5">
+            <div className="flex items-center justify-end gap-2 border-t border-white/[0.06] pt-4 mt-5">
               <button
                 onClick={() => setShowSettingsModal(false)}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors cursor-pointer"

@@ -452,13 +452,13 @@ function showLoadingOverlay(message, isRetry = false) {
         overlay.id = 'loading-overlay';
         overlay.style.cssText = `
             position: fixed; inset: 0; z-index: 9999;
-            background: var(--bg-surface); 
+            background: rgba(2,6,23,0.92); backdrop-filter: blur(8px);
             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem;
         `;
         document.body.appendChild(overlay);
     }
     overlay.innerHTML = `
-        <div style="width:52px;height:52px;border-radius:50%;border:3px solid rgba(31, 122, 85, 0.12);border-top-color:#4fb287;animation:spin 0.9s linear infinite;"></div>
+        <div style="width:52px;height:52px;border-radius:50%;border:3px solid rgba(16,185,129,0.15);border-top-color:#10b981;animation:spin 0.9s linear infinite;"></div>
         <p style="color:#94a3b8;font-family:'Inter',sans-serif;font-size:0.95rem;text-align:center;max-width:280px;line-height:1.6;">${message}</p>
         ${isRetry ? '<p style="color:#475569;font-size:0.8rem;font-family:Inter,sans-serif;">Retrying automatically…</p>' : ''}
         <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
@@ -523,7 +523,7 @@ function setupNavigation() {
             l.style.color = 'var(--text-secondary)';
             if (l.id === `nav-${targetId.replace('section-', '')}`) {
                 l.classList.add('active');
-                l.style.background = 'rgba(31, 122, 85, 0.1)';
+                l.style.background = 'rgba(16, 185, 129, 0.1)';
                 l.style.color = 'var(--primary)';
             }
         });
@@ -889,8 +889,8 @@ function setupEventListeners() {
                 if (alertBox) {
                     alertBox.textContent = msg;
                     alertBox.style.display = 'block';
-                    alertBox.style.background = isError ? 'rgba(220, 91, 91, 0.12)' : 'rgba(31, 122, 85, 0.12)';
-                    alertBox.style.border = isError ? '1px solid rgba(220, 91, 91, 0.25)' : '1px solid rgba(31, 122, 85, 0.25)';
+                    alertBox.style.background = isError ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)';
+                    alertBox.style.border = isError ? '1px solid rgba(239, 68, 68, 0.3)' : '1px solid rgba(16, 185, 129, 0.3)';
                     alertBox.style.color = isError ? '#fca5a5' : '#6ee7b7';
                 }
             };
@@ -1039,11 +1039,11 @@ function renderLevelStats() {
                     <span style="font-weight: 600; font-size: 0.875rem; color: var(--text-primary);">${l.name}</span>
                 </div>
                 <div class="level-progress-bar-wrap" style="flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; position: relative;">
-                    <div class="level-progress-bar" style="width: ${percentage}%; height: 100%; background: #4fb287; border-radius: 4px;"></div>
+                    <div class="level-progress-bar" style="width: ${percentage}%; height: 100%; background: linear-gradient(90deg, #10b981 0%, #6366f1 50%, #8b5cf6 100%); border-radius: 4px; box-shadow: 0 0 10px rgba(99, 102, 241, 0.25);"></div>
                 </div>
                 <div class="level-stats-wrap" style="display: flex; align-items: center; gap: 1.5rem; text-align: right; width: 160px; justify-content: flex-end; flex-shrink: 0;">
                     <div>
-                        <span style="font-size: 1.25rem; font-weight: 800; color: #4fb287; font-family: 'Outfit', sans-serif;">${l.gpa}</span>
+                        <span style="font-size: 1.25rem; font-weight: 800; color: #10b981; font-family: 'Outfit', sans-serif;">${l.gpa}</span>
                         <span style="font-size: 0.75rem; color: #64748b; margin-left: 0.15rem; font-weight: 600;">GPA</span>
                     </div>
                     <div style="font-size: 0.825rem; color: #94a3b8; font-weight: 600; min-width: 65px;">${l.units} Units</div>
@@ -1061,8 +1061,8 @@ function renderSemesters() {
 
     if (!Array.isArray(semesters) || semesters.length === 0) {
         semestersContainer.innerHTML = `
-            <div class="surface card animate-fade-in" style="text-align: center; padding: 3rem 1.5rem; border: 1px dashed rgba(255,255,255,0.12); border-radius: 1rem; margin-bottom: 1.5rem;">
-                <div style="width: 52px; height: 52px; border-radius: 50%; background: rgba(31, 122, 85, 0.12); color: #4fb287; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem; border: 1px solid rgba(31, 122, 85, 0.25);">
+            <div class="glass card animate-fade-in" style="text-align: center; padding: 3rem 1.5rem; border: 1px dashed rgba(255,255,255,0.12); border-radius: 1rem; margin-bottom: 1.5rem;">
+                <div style="width: 52px; height: 52px; border-radius: 50%; background: rgba(16, 185, 129, 0.12); color: #10b981; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1rem; border: 1px solid rgba(16, 185, 129, 0.25);">
                     <i data-lucide="book-open" style="width: 26px; height: 26px;"></i>
                 </div>
                 <h3 class="font-heading" style="font-weight: 700; font-size: 1.15rem; color: #ffffff; margin-bottom: 0.35rem;">No Semesters Added Yet</h3>
@@ -1084,24 +1084,24 @@ function renderSemesters() {
         const semLevel = getSemesterLevel(sem, index, semesters);
         const displayLevel = String(semLevel).toUpperCase().endsWith('L') ? semLevel : `${semLevel}L`;
         const card = document.createElement('div');
-        card.className = 'surface card animate-fade-in';
+        card.className = 'glass card animate-fade-in';
         card.style.animationDelay = `${index * 0.1}s`;
         
         card.innerHTML = `
             <div class="semester-card-header">
                 <div style="display: flex; align-items: center; gap: 0.65rem;">
-                    <span onclick="openEditSemesterModal('${sem.id}')" title="Click to edit level & semester" style="background: rgba(127, 150, 170, 0.12); color: #7f96aa; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 99px; border: 1px solid rgba(127, 150, 170, 0.25); letter-spacing: 0.03em; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(127, 150, 170, 0.25)'" onmouseout="this.style.background='rgba(127, 150, 170, 0.12)'">${displayLevel}</span>
+                    <span onclick="openEditSemesterModal('${sem.id}')" title="Click to edit level & semester" style="background: rgba(99, 102, 241, 0.15); color: #818cf8; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 99px; border: 1px solid rgba(99, 102, 241, 0.3); letter-spacing: 0.03em; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(99, 102, 241, 0.3)'" onmouseout="this.style.background='rgba(99, 102, 241, 0.15)'">${displayLevel}</span>
                     <h3 class="font-heading" style="margin: 0;">${formatSemesterName(sem.name)}</h3>
                 </div>
                 <div style="display: flex; gap: 0.5rem; align-items: center;">
                     <span class="gpa-pill">GPA: ${semGPA}</span>
-                    <button onclick="openCourseModal('${sem.id}')" title="Add Course" class="btn surface-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
+                    <button onclick="openCourseModal('${sem.id}')" title="Add Course" class="btn glass-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
                         <i data-lucide="plus-circle" style="width: 18px;"></i>
                     </button>
-                    <button onclick="openEditSemesterModal('${sem.id}')" title="Edit Level & Semester Details" class="btn surface-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
+                    <button onclick="openEditSemesterModal('${sem.id}')" title="Edit Level & Semester Details" class="btn glass-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
                         <i data-lucide="edit-3" style="width: 18px;"></i>
                     </button>
-                    <button onclick="deleteSemester('${sem.id}')" title="Delete Semester" class="btn surface-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--warning);">
+                    <button onclick="deleteSemester('${sem.id}')" title="Delete Semester" class="btn glass-card" style="padding: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); color: var(--warning);">
                         <i data-lucide="trash-2" style="width: 18px;"></i>
                     </button>
                 </div>
@@ -1115,7 +1115,7 @@ function renderSemesters() {
                             <td style="padding: 0.85rem 0; font-weight: 700; color: var(--text-primary); font-family: monospace;">${course.code}</td>
                             <td style="padding: 0.85rem 0; color: var(--text-secondary); font-weight: 500;">${course.title}</td>
                             <td style="padding: 0.85rem 0; text-align: center; color: #94a3b8; font-weight: 600;">${course.units} Units</td>
-                            <td style="padding: 0.85rem 0; text-align: center; font-weight: 700; color: #4fb287;">Grade: ${getGradeLetter(course.grade)} (${course.grade})</td>
+                            <td style="padding: 0.85rem 0; text-align: center; font-weight: 700; color: #10b981;">Grade: ${getGradeLetter(course.grade)} (${course.grade})</td>
                             <td style="padding: 0.85rem 0; text-align: right;">
                                 <button onclick="deleteCourse('${sem.id}', '${course.id}')" class="delete-course-btn">
                                     <i data-lucide="x" style="width: 14px; height: 14px;"></i>
@@ -1271,6 +1271,10 @@ function initChart() {
             cgpaChart = null;
         }
 
+        // Create a beautiful glowing green gradient under the curve
+        const gradient = ctx.createLinearGradient(0, 0, 0, 220);
+        gradient.addColorStop(0, 'rgba(16, 185, 129, 0.22)');
+        gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
 
         const safeSemesters = Array.isArray(semesters) ? semesters : [];
         const chartData = safeSemesters.map(s => calculateGPA(s.courses));
@@ -1287,17 +1291,17 @@ function initChart() {
                 datasets: [{
                     label: 'GPA Trend',
                     data: chartData.length > 0 ? chartData : [0.0],
-                    borderColor: '#4fb287',
+                    borderColor: '#10b981',
                     borderWidth: 3.5,
                     tension: 0.4,
                     fill: true,
-                    backgroundColor: 'rgba(31, 122, 85, 0.12)',
+                    backgroundColor: gradient,
                     pointRadius: 5,
-                    pointBackgroundColor: '#4fb287',
+                    pointBackgroundColor: '#10b981',
                     pointBorderColor: '#090d16',
                     pointBorderWidth: 2,
                     pointHoverRadius: 7,
-                    pointHoverBackgroundColor: '#4fb287',
+                    pointHoverBackgroundColor: '#10b981',
                     pointHoverBorderColor: '#ffffff',
                     pointHoverBorderWidth: 2
                 }]
@@ -1357,7 +1361,10 @@ function updateChart() {
         const canvas = document.getElementById('cgpaChart');
         if (canvas) {
             const ctx = canvas.getContext('2d');
-            cgpaChart.data.datasets[0].backgroundColor = 'rgba(31, 122, 85, 0.12)';
+            const gradient = ctx.createLinearGradient(0, 0, 0, 220);
+            gradient.addColorStop(0, 'rgba(16, 185, 129, 0.22)');
+            gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+            cgpaChart.data.datasets[0].backgroundColor = gradient;
         }
 
         const safeSemesters = Array.isArray(semesters) ? semesters : [];
@@ -1401,16 +1408,16 @@ function renderGradingGuide() {
 
     const activeScale = scaleMap[gradingScale] || scaleMap["5"];
     const colors = {
-        'A': '#4fb287', // green
-        'B': '#5b9cc2', // blue
-        'C': '#c59342', // gold/yellow
-        'D': '#9c8d72', // purple
+        'A': '#10b981', // green
+        'B': '#3b82f6', // blue
+        'C': '#f59e0b', // gold/yellow
+        'D': '#8b5cf6', // purple
         'E': '#f43f5e', // pink/red
-        'F': '#dc5b5b'  // red
+        'F': '#ef4444'  // red
     };
     
     container.innerHTML = activeScale.filter(item => item.grade !== 'F').map(item => `
-        <div class="surface-card" style="padding: 0.75rem 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; border: 1px solid rgba(255,255,255,0.03); background: rgba(255,255,255,0.01);">
+        <div class="glass-card" style="padding: 0.75rem 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; border: 1px solid rgba(255,255,255,0.03); background: rgba(255,255,255,0.01);">
             <span style="font-size: 0.7rem; color: #64748b; font-weight: 600; text-transform: uppercase;">${item.grade} (${item.range})</span>
             <strong style="color: ${colors[item.grade] || 'var(--primary)'}; font-size: 1.1rem; font-weight: 800; font-family: 'Outfit';">${item.gp}</strong>
         </div>
@@ -1468,7 +1475,7 @@ function updateGradeFromScore() {
     const score = parseInt(scoreVal);
     if (isNaN(score) || score < 0 || score > 100) {
         calcText.textContent = 'Invalid';
-        calcText.parentElement.style.color = '#dc5b5b';
+        calcText.parentElement.style.color = '#ef4444';
         gradeSelect.value = '0';
         return;
     }
@@ -1492,12 +1499,12 @@ function updateGradeFromScore() {
     }
 
     const colors = {
-        'A': '#4fb287', // green
-        'B': '#5b9cc2', // blue
-        'C': '#c59342', // gold/yellow
-        'D': '#9c8d72', // purple
+        'A': '#10b981', // green
+        'B': '#3b82f6', // blue
+        'C': '#f59e0b', // gold/yellow
+        'D': '#8b5cf6', // purple
         'E': '#f43f5e', // pink/red
-        'F': '#dc5b5b'  // red
+        'F': '#ef4444'  // red
     };
 
     const canonicalSelectValue = { 'A': '5', 'B': '4', 'C': '3', 'D': '2', 'E': '1', 'F': '0' };
@@ -1753,14 +1760,14 @@ function loadProfile() {
             dashWelcome.innerHTML = `Welcome back 👋`;
         }
         if (currentUsername) {
-            dashWelcome.innerHTML += ` <span style="font-size: 0.8rem; vertical-align: middle; background: rgba(31, 122, 85, 0.12); color: #4fb287; border: 1px solid rgba(31, 122, 85, 0.25); padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem;"><i data-lucide="shield-check" style="width:13px;height:13px;"></i> ${currentUsername}</span>`;
+            dashWelcome.innerHTML += ` <span style="font-size: 0.8rem; vertical-align: middle; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem;"><i data-lucide="shield-check" style="width:13px;height:13px;"></i> ${currentUsername}</span>`;
             if (window.lucide) lucide.createIcons();
         }
     }
     if (dashUni) {
         const uniPart = studentProfile.uni ? studentProfile.uni : 'Set your university';
         const properSess = formatToAcademicSession(studentProfile.session || '2026/2027');
-        dashUni.innerHTML = `<span style="color: #4fb287; font-weight: 600;">${uniPart}</span><span style="color: #64748b;"> · ${properSess} Session</span>`;
+        dashUni.innerHTML = `<span style="color: #10b981; font-weight: 600;">${uniPart}</span><span style="color: #64748b;"> · ${properSess} Session</span>`;
     }
 }
 
@@ -1789,15 +1796,15 @@ function loadProfileEditForm() {
             usernameEl.value = effectiveUsername;
             if (userBadgeEl) {
                 userBadgeEl.innerHTML = '<i data-lucide="shield-check" style="width: 12px; height: 12px;"></i> Active GVU Account';
-                userBadgeEl.style.color = '#4fb287';
-                userBadgeEl.style.background = 'rgba(31, 122, 85, 0.12)';
+                userBadgeEl.style.color = '#34d399';
+                userBadgeEl.style.background = 'rgba(16, 185, 129, 0.15)';
             }
         } else {
             const rawFirst = (studentProfile.name || currentUser.fullName || '').trim().split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, '') || 'yourname';
             usernameEl.value = `${rawFirst}.gvu.ed (Assigned upon saving)`;
             if (userBadgeEl) {
                 userBadgeEl.innerHTML = '<i data-lucide="clock" style="width: 12px; height: 12px;"></i> Pending Registration';
-                userBadgeEl.style.color = '#c59342';
+                userBadgeEl.style.color = '#f59e0b';
                 userBadgeEl.style.background = 'rgba(245, 158, 11, 0.15)';
             }
         }
@@ -1824,7 +1831,7 @@ function loadProfileEditForm() {
             const pwDesc = document.getElementById('pw-box-desc');
             if (pwBadge) {
                 pwBadge.innerHTML = '<i data-lucide="shield-alert" style="width: 12px; height: 12px;"></i> No Password Set';
-                pwBadge.style.color = '#c59342';
+                pwBadge.style.color = '#f59e0b';
                 pwBadge.style.background = 'rgba(245, 158, 11, 0.15)';
             }
             if (pwTitle) pwTitle.textContent = 'Create Account Password';
@@ -2370,7 +2377,8 @@ function exportToPDF() {
     overlay.style.left = '0';
     overlay.style.right = '0';
     overlay.style.bottom = '0';
-    overlay.style.background = '#101418';
+    overlay.style.background = 'rgba(15, 23, 42, 0.94)';
+    overlay.style.backdropFilter = 'blur(12px)';
     overlay.style.zIndex = '999999';
     overlay.style.display = 'flex';
     overlay.style.flexDirection = 'column';
@@ -2385,7 +2393,7 @@ function exportToPDF() {
     modalTitle.style.color = '#ffffff';
     modalTitle.innerHTML = `
         <div style="font-size: 1.25rem; font-weight: 700; font-family: 'Outfit', sans-serif; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-            <svg class="animate-spin" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4fb287" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            <svg class="animate-spin" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
             Generating Academic Transcript PDF...
         </div>
         <div style="font-size: 0.85rem; color: #94a3b8;">Compiling your grades and progress report</div>
@@ -2401,7 +2409,7 @@ function exportToPDF() {
     container.style.padding = '36px';
     container.style.boxSizing = 'border-box';
     container.style.borderRadius = '12px';
-    container.style.boxShadow = 'none';
+    container.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.5)';
 
     container.innerHTML = `
         <!-- Header -->
@@ -2411,7 +2419,7 @@ function exportToPDF() {
                 <p style="font-size: 13px; color: #64748b; margin: 0; font-weight: 500;">SpiceCGPA Pro • Academic Performance Report</p>
             </div>
             <div style="text-align: right;">
-                <span style="display: inline-block; background: #ecfdf5; color: #4fb287; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; border: 1px solid #a7f3d0; text-transform: uppercase; letter-spacing: 0.05em;">Verified Report</span>
+                <span style="display: inline-block; background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; border: 1px solid #a7f3d0; text-transform: uppercase; letter-spacing: 0.05em;">Verified Report</span>
                 <p style="font-size: 11px; color: #94a3b8; margin: 6px 0 0 0;">Date: ${todayStr}</p>
             </div>
         </div>
@@ -2438,9 +2446,9 @@ function exportToPDF() {
 
         <!-- CGPA & Summary Metrics -->
         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px;">
-            <div style="background: var(--bg-surface, #161c22); color: #ffffff; padding: 16px; border-radius: 12px; text-align: center;">
+            <div style="background: #0f172a; color: #ffffff; padding: 16px; border-radius: 12px; text-align: center;">
                 <div style="font-size: 10px; text-transform: uppercase; opacity: 0.8; font-weight: 700; letter-spacing: 0.05em;">Cumulative CGPA</div>
-                <div style="font-size: 24px; font-weight: 800; color: #4fb287; margin-top: 2px;">${cgpaVal}</div>
+                <div style="font-size: 24px; font-weight: 800; color: #34d399; margin-top: 2px;">${cgpaVal}</div>
             </div>
             <div style="background: #f1f5f9; border: 1px solid #e2e8f0; padding: 16px; border-radius: 12px; text-align: center;">
                 <div style="font-size: 10px; text-transform: uppercase; color: #64748b; font-weight: 700; letter-spacing: 0.05em;">Academic Standing</div>
@@ -2466,11 +2474,11 @@ function exportToPDF() {
             const semUnits = sem.courses.reduce((sum, c) => sum + parseInt(c.units || 0), 0);
             return `
                 <div style="margin-bottom: 24px; page-break-inside: avoid;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-surface, #161c22); color: #ffffff; padding: 10px 16px; border-top-left-radius: 10px; border-top-right-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #ffffff; padding: 10px 16px; border-top-left-radius: 10px; border-top-right-radius: 10px;">
                         <span style="font-size: 14px; font-weight: 700; font-family: 'Outfit', sans-serif;">${formatSemesterName(sem.name)}</span>
                         <div style="font-size: 12px; font-weight: 600; color: #cbd5e1;">
                             <span style="margin-right: 12px;">Units: <strong style="color: #ffffff;">${semUnits}</strong></span>
-                            GPA: <strong style="color: #4fb287; font-size: 13px;">${semGPA}</strong>
+                            GPA: <strong style="color: #34d399; font-size: 13px;">${semGPA}</strong>
                         </div>
                     </div>
 
@@ -2496,7 +2504,7 @@ function exportToPDF() {
                                         <td style="padding: 10px 14px; font-weight: 700; color: #0f172a; font-family: monospace; font-size: 13px;">${course.code}</td>
                                         <td style="padding: 10px 14px; color: #334155; font-weight: 500;">${course.title}</td>
                                         <td style="padding: 10px 14px; text-align: center; color: #475569; font-weight: 600;">${course.units} U</td>
-                                        <td style="padding: 10px 14px; text-align: center; font-weight: 700; color: #4fb287;">${getGradeLetter(course.grade)} (${course.grade})</td>
+                                        <td style="padding: 10px 14px; text-align: center; font-weight: 700; color: #059669;">${getGradeLetter(course.grade)} (${course.grade})</td>
                                         <td style="padding: 10px 14px; text-align: right; font-weight: 700; color: #0f172a;">${pts}</td>
                                     </tr>
                                 `;
@@ -2591,12 +2599,12 @@ function renderPlanner() {
         return;
     }
 
-    const priorityColors = { high: '#dc5b5b', medium: '#c59342', low: '#5b9cc2' };
+    const priorityColors = { high: '#ef4444', medium: '#f59e0b', low: '#3b82f6' };
 
     container.innerHTML = `
         <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
             ${tasks.map(task => `
-                <div class="surface-card animate-fade-in" style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem; border-left: 4px solid ${priorityColors[task.priority] || 'var(--border)'}; opacity: ${task.completed ? '0.6' : '1'}">
+                <div class="glass-card animate-fade-in" style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem; border-left: 4px solid ${priorityColors[task.priority] || 'var(--border)'}; opacity: ${task.completed ? '0.6' : '1'}">
                     <div style="display: flex; align-items: center; gap: 1rem;">
                         <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})" style="width: 20px; height: 20px; cursor: pointer;">
                         <div>
@@ -2656,7 +2664,7 @@ function renderResources() {
     const container = document.getElementById('resources-grid');
     if (resources.length === 0) {
         container.innerHTML = `
-            <div class="surface card" style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-secondary);">
+            <div class="glass card" style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-secondary);">
                 <i data-lucide="folder-kanban" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
                 <p>Your resource library is empty. Start adding handouts or portal links.</p>
             </div>
@@ -2668,9 +2676,9 @@ function renderResources() {
     const catIcons = { portal: 'globe', handout: 'file-text', past_questions: 'history', video: 'play-circle', other: 'link' };
 
     container.innerHTML = resources.map(res => `
-        <div class="surface card animate-fade-in" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem;">
+        <div class="glass card animate-fade-in" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem;">
             <div style="display: flex; align-items: center; gap: 1rem;">
-                <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(127, 150, 170, 0.1); display: flex; align-items: center; justify-content: center; color: var(--secondary);">
+                <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(99, 102, 241, 0.1); display: flex; align-items: center; justify-content: center; color: var(--secondary);">
                     <i data-lucide="${catIcons[res.category] || 'link'}"></i>
                 </div>
                 <div>
@@ -2723,11 +2731,11 @@ function renderArchives() {
                 datasets: [{
                     label: `GPA Progression (${gradingScale}.0 Scale)`,
                     data: data,
-                    borderColor: '#7f96aa',
-                    backgroundColor: 'rgba(127, 150, 170, 0.1)',
+                    borderColor: '#6366f1',
+                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
                     fill: true,
                     tension: 0.4,
-                    pointBackgroundColor: '#7f96aa',
+                    pointBackgroundColor: '#6366f1',
                     pointRadius: 5,
                     pointHoverRadius: 8
                 }]
@@ -2777,7 +2785,7 @@ function renderArchives() {
                 const gpa = totalUnits > 0 ? (totalPoints / totalUnits).toFixed(2) : "0.00";
                 
                 return `
-                    <div class="surface-card animate-fade-in" style="padding: 1.5rem;">
+                    <div class="glass-card animate-fade-in" style="padding: 1.5rem;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                             <h3 class="font-heading">${sem.name}</h3>
                             <div class="badge" style="background: var(--secondary); color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 800;">GPA: ${gpa}</div>
@@ -2965,28 +2973,28 @@ async function fetchAdminAnalytics() {
 
                     const initials = ((u.fullName || 'U').split(' ').map(w => w[0]).join('').substring(0, 2) || 'U').toUpperCase();
                     const avatarHTML = u.profilePicture
-                        ? `<img src="${u.profilePicture}" alt="${initials}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(31, 122, 85,0.3);">`
-                        : `<div style="width:44px;height:44px;border-radius:50%;background:rgba(31, 122, 85,0.08);border:2px solid rgba(31, 122, 85,0.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:var(--primary);flex-shrink:0;">${initials}</div>`;
+                        ? `<img src="${u.profilePicture}" alt="${initials}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(16,185,129,0.3);">`
+                        : `<div style="width:44px;height:44px;border-radius:50%;background:rgba(16,185,129,0.08);border:2px solid rgba(16,185,129,0.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:var(--primary);flex-shrink:0;">${initials}</div>`;
 
                     const hasPic = u.profilePicture ? '📷' : '';
                     const isActive = u.lastLogin && (Date.now() - new Date(u.lastLogin).getTime()) < 7 * 24 * 60 * 60 * 1000;
 
                     return `
-                        <div style="display:flex;flex-direction:column;padding:1rem 1.15rem;background:var(--bg-surface);border-radius:0.85rem;border:1px solid var(--border);gap:0.45rem;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(31, 122, 85,0.3)'" onmouseout="this.style.borderColor='var(--border)'">
+                        <div style="display:flex;flex-direction:column;padding:1rem 1.15rem;background:rgba(13,20,35,0.5);border-radius:0.85rem;border:1px solid var(--border);gap:0.45rem;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(16,185,129,0.3)'" onmouseout="this.style.borderColor='var(--border)'">
                             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
                                 <div style="display:flex;align-items:center;gap:0.75rem;min-width:0;flex:1;">
                                     ${avatarHTML}
                                     <div style="min-width:0;flex:1;">
                                         <div style="display:flex;align-items:center;gap:0.4rem;">
                                             <h4 style="font-weight:700;font-size:0.9rem;color:var(--text-primary);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.fullName || 'Unknown User'}</h4>
-                                            ${isActive ? '<span style="font-size:0.6rem;background:rgba(31, 122, 85, 0.12);color:var(--primary);padding:0.1rem 0.35rem;border-radius:99px;font-weight:700;white-space:nowrap;">ACTIVE</span>' : ''}
+                                            ${isActive ? '<span style="font-size:0.6rem;background:rgba(16,185,129,0.15);color:var(--primary);padding:0.1rem 0.35rem;border-radius:99px;font-weight:700;white-space:nowrap;">ACTIVE</span>' : ''}
                                             ${hasPic}
                                         </div>
                                         <p style="font-size:0.72rem;color:var(--text-secondary);margin:0.1rem 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.email || ''}</p>
                                     </div>
                                 </div>
                                 <div style="flex-shrink:0;">
-                                    ${u.matricNumber ? `<span style="font-family:monospace;font-size:0.65rem;background:rgba(31, 122, 85,0.1);color:var(--primary);padding:0.15rem 0.4rem;border-radius:0.25rem;font-weight:700;">${u.matricNumber}</span>` : ''}
+                                    ${u.matricNumber ? `<span style="font-family:monospace;font-size:0.65rem;background:rgba(16,185,129,0.1);color:var(--primary);padding:0.15rem 0.4rem;border-radius:0.25rem;font-weight:700;">${u.matricNumber}</span>` : ''}
                                 </div>
                             </div>
                             ${(u.university || u.department) ? `
@@ -3009,7 +3017,7 @@ async function fetchAdminAnalytics() {
                     picturesGallery.innerHTML = withPics.map(u => `
                         <div style="aspect-ratio:1;border-radius:0.5rem;overflow:hidden;border:2px solid var(--border);background:#000;cursor:pointer;transition:border-color 0.2s;"
                              title="${(u.fullName || '')} — ${(u.email || '')}"
-                             onmouseover="this.style.borderColor='rgba(31, 122, 85,0.4)'" onmouseout="this.style.borderColor='var(--border)'">
+                             onmouseover="this.style.borderColor='rgba(16,185,129,0.4)'" onmouseout="this.style.borderColor='var(--border)'">
                             <img src="${u.profilePicture}" alt="${u.fullName || 'User'}" style="width:100%;height:100%;object-fit:cover;">
                         </div>`).join('');
                 } else {

@@ -66,7 +66,8 @@ export default function SemestersTab() {
         {/* Active Configuration */}
         <div className="md:col-span-2 space-y-6">
           {/* Current Status Board */}
-          <div className="surface rounded-xl border border-[#2a333d] p-6 relative overflow-hidden">
+          <div className="glass rounded-xl border border-white/5 p-6 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full filter blur-2xl pointer-events-none"></div>
             <div className="flex items-start justify-between">
               <div>
                 <span className="text-[10px] uppercase font-bold tracking-widest text-slate-500">Active Status</span>
@@ -79,11 +80,11 @@ export default function SemestersTab() {
             </div>
 
             <div className="grid grid-cols-2 gap-4 mt-6">
-              <div className="bg-[#161c22] border border-[#2a333d] p-4 rounded-xl">
+              <div className="bg-white/[0.02] border border-white/[0.04] p-4 rounded-xl">
                 <span className="text-slate-500 text-xs block">Active Session</span>
                 <span className="text-white text-xl font-black mt-1 block">{currentSession}</span>
               </div>
-              <div className="bg-[#161c22] border border-[#2a333d] p-4 rounded-xl">
+              <div className="bg-white/[0.02] border border-white/[0.04] p-4 rounded-xl">
                 <span className="text-slate-500 text-xs block">Active Semester</span>
                 <span className="text-emerald-400 text-xl font-black mt-1 block">{currentSemester}</span>
               </div>
@@ -93,7 +94,7 @@ export default function SemestersTab() {
           {/* Manage Sessions & Semesters */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {/* Sessions Box */}
-            <div className="surface rounded-xl border border-[#2a333d] p-5">
+            <div className="glass rounded-xl border border-white/5 p-5">
               <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
                 <Calendar className="w-4.5 h-4.5 text-emerald-400" />
                 Select Session
@@ -121,7 +122,7 @@ export default function SemestersTab() {
             </div>
 
             {/* Semesters Box */}
-            <div className="surface rounded-xl border border-[#2a333d] p-5">
+            <div className="glass rounded-xl border border-white/5 p-5">
               <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
                 <Clock className="w-4.5 h-4.5 text-cyan-400" />
                 Select Semester
@@ -152,7 +153,7 @@ export default function SemestersTab() {
 
         {/* Sidebar Creation Panel */}
         <div className="space-y-6">
-          <div className="surface rounded-xl border border-[#2a333d] p-5">
+          <div className="glass rounded-xl border border-white/5 p-5">
             <h3 className="text-sm font-bold text-white mb-4">Add Academic Session</h3>
             <form onSubmit={handleAddSession} className="space-y-4">
               <div className="space-y-1">
@@ -162,7 +163,7 @@ export default function SemestersTab() {
                   placeholder="e.g. 2025/2026"
                   value={newSession}
                   onChange={(e) => setNewSession(e.target.value)}
-                  className="w-full bg-[#161c22] border border-[#2a333d] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#4fb287] transition-colors"
+                  className="w-full bg-white/[0.03] border border-white/[0.06] rounded-xl px-4 py-3 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/50 transition-colors"
                 />
               </div>
               <button
@@ -175,7 +176,7 @@ export default function SemestersTab() {
             </form>
           </div>
 
-          <div className="surface rounded-xl border border-[#2a333d] p-5">
+          <div className="glass rounded-xl border border-white/5 p-5">
             <h3 className="text-sm font-bold text-white mb-2">Academic Calendar</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
               Active sessions and semesters govern the context for GPAs. Switching sessions changes the spreadsheet rows to display only relevant marks for that term.

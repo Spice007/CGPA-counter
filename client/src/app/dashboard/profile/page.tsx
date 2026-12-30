@@ -148,11 +148,11 @@ export default function ProfilePage() {
                         animate={{ opacity: 1, x: 0 }}
                         className="lg:col-span-1 space-y-6"
                     >
-                        <div className="surface-card text-center relative overflow-hidden">
-                            <div className="absolute top-0 left-0 w-full h-24" />
+                        <div className="glass-card text-center relative overflow-hidden">
+                            <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-r from-primary/20 to-secondary/20" />
                             <div className="relative pt-8 pb-4">
                                 <div className="relative inline-block mb-4">
-                                    <div className="w-24 h-24 rounded-full bg-dark-bg border-4 border-[#2a333d] flex items-center justify-center text-primary mx-auto overflow-hidden">
+                                    <div className="w-24 h-24 rounded-full bg-dark-bg border-4 border-white/10 flex items-center justify-center text-primary mx-auto overflow-hidden">
                                         {formData.profilePicture ? (
                                             <img src={formData.profilePicture} alt="Profile" className="w-full h-full object-cover" />
                                         ) : (
@@ -164,7 +164,7 @@ export default function ProfilePage() {
                                             type="button"
                                             onClick={() => setIsSelectionModalOpen(true)}
                                             title="Update Profile Picture"
-                                            className="p-2 bg-primary rounded-full text-white hover:bg-primary-hover transition-colors"
+                                            className="p-2 bg-primary rounded-full text-white hover:bg-primary-hover transition-colors shadow-lg"
                                         >
                                             <Camera size={14} />
                                         </button>
@@ -183,7 +183,7 @@ export default function ProfilePage() {
                                 <h3 className="text-xl font-bold">{profile?.fullName}</h3>
                                 <p className="text-sm text-gray-400">{profile?.email}</p>
                             </div>
-                            <div className="flex justify-around border-t border-[#2a333d] py-4 mt-4">
+                            <div className="flex justify-around border-t border-white/5 py-4 mt-4">
                                 <div className="text-center">
                                     <p className="text-xs text-gray-500 uppercase font-bold tracking-widest">Matric</p>
                                     <p className="font-mono text-sm">{profile?.matricNumber}</p>
@@ -191,7 +191,7 @@ export default function ProfilePage() {
                             </div>
                         </div>
 
-                        <div className="surface-card border-l-4 border-primary">
+                        <div className="glass-card border-l-4 border-primary">
                             <div className="flex gap-3 items-center text-primary mb-3">
                                 <ShieldCheck size={20} />
                                 <h4 className="font-bold text-sm">Account Status</h4>
@@ -208,7 +208,7 @@ export default function ProfilePage() {
                         animate={{ opacity: 1, x: 0 }}
                         className="lg:col-span-2"
                     >
-                        <form onSubmit={handleSubmit} className="surface-card space-y-6">
+                        <form onSubmit={handleSubmit} className="glass-card space-y-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
                                     <label className="text-xs font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
@@ -267,7 +267,7 @@ export default function ProfilePage() {
                                 </div>
                             </div>
 
-                            <div className="pt-6 border-t border-[#2a333d] flex justify-end">
+                            <div className="pt-6 border-t border-white/5 flex justify-end">
                                 <button 
                                     type="submit" 
                                     disabled={updateMutation.isPending}
@@ -284,8 +284,8 @@ export default function ProfilePage() {
 
             {/* Selection Modal */}
             {isSelectionModalOpen && (
-                <div className="fixed inset-0 bg-[#101418] z-50 flex items-center justify-center p-4">
-                    <div className="bg-dark-surface p-6 rounded-2xl max-w-sm w-full relative border border-[#2a333d] text-center">
+                <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+                    <div className="bg-dark-surface p-6 rounded-2xl max-w-sm w-full relative border border-white/10 shadow-2xl text-center">
                         <button 
                             type="button"
                             onClick={() => setIsSelectionModalOpen(false)}
@@ -324,8 +324,8 @@ export default function ProfilePage() {
 
             {/* Camera Modal */}
             {isCameraOpen && (
-                <div className="fixed inset-0 bg-[#101418] z-50 flex items-center justify-center p-4">
-                    <div className="bg-dark-surface p-6 rounded-2xl max-w-lg w-full relative border border-[#2a333d]">
+                <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+                    <div className="bg-dark-surface p-6 rounded-2xl max-w-lg w-full relative border border-white/10 shadow-2xl">
                         <button 
                             type="button"
                             onClick={stopCamera}

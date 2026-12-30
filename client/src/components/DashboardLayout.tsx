@@ -38,33 +38,33 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     }, []);
 
     return (
-        <div className="flex min-h-screen bg-[#101418] text-white">
+        <div className="flex min-h-screen bg-[#0f172a] text-white">
             <Sidebar />
             
             <div className="flex-1 flex flex-col">
                 {/* Top Header */}
-                <header className="h-20 border-b border-[#2a333d] flex items-center justify-between px-10 bg-dark-surface sticky top-0 z-40">
+                <header className="h-20 border-b border-white/5 flex items-center justify-between px-10 bg-dark-surface/30 backdrop-blur-md sticky top-0 z-40">
                     <div className="relative w-96">
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
                         <input 
                             type="text" 
                             placeholder="Search courses, semesters..." 
-                            className="w-full bg-white/5 border border-[#2a333d] rounded-xl py-2 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                            className="w-full bg-white/5 border border-white/10 rounded-xl py-2 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
                         />
                     </div>
 
                     <div className="flex items-center gap-6">
-                        <button className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center transition-colors relative">
+                        <button className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors relative">
                             <Bell size={20} className="text-gray-400" />
                             <span className="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full" />
                         </button>
                         
-                        <div className="flex items-center gap-4 border-l border-[#2a333d] pl-6">
+                        <div className="flex items-center gap-4 border-l border-white/10 pl-6">
                             <div className="text-right hidden sm:block">
                                 <p className="text-sm font-bold">{user?.fullName || 'Student'}</p>
                                 <p className="text-xs text-gray-500">{user?.matricNumber || 'U2023/...'}</p>
                             </div>
-                            <div className="w-10 h-10 rounded-full flex items-center justify-center border-2 border-[#2a333d] overflow-hidden">
+                            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center shadow-lg border-2 border-white/10 overflow-hidden">
                                 {user?.profilePicture ? (
                                     <img src={user.profilePicture} alt="Profile" className="w-full h-full object-cover" />
                                 ) : (

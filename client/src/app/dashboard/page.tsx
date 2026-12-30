@@ -101,7 +101,7 @@ export default function DashboardPage() {
 
                 {/* Charts and Tables */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <div className="lg:col-span-2 surface-card h-[400px]">
+                    <div className="lg:col-span-2 glass-card h-[400px]">
                         <div className="flex justify-between items-center mb-6">
                             <h3 className="text-xl font-bold">GPA Progression</h3>
                             <div className="flex items-center gap-2 text-sm text-gray-400">
@@ -111,24 +111,30 @@ export default function DashboardPage() {
                         <div className="w-full h-full pb-10">
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart data={chartData}>
+                                    <defs>
+                                        <linearGradient id="colorGpa" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                                            <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                                        </linearGradient>
+                                    </defs>
                                     <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
                                     <XAxis dataKey="name" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                                     <YAxis domain={[0, 5]} stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                                     <Tooltip 
-                                        contentStyle={{ backgroundColor: '#161c22', border: 'none', borderRadius: '12px', boxShadow: 'none' }}
-                                        itemStyle={{ color: '#4fb287' }}
+                                        contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '12px', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
+                                        itemStyle={{ color: '#10b981' }}
                                     />
-                                    <Area type="monotone" dataKey="gpa" stroke="#4fb287" strokeWidth={3} fillOpacity={1} fill="rgba(31, 122, 85, 0.12)" />
+                                    <Area type="monotone" dataKey="gpa" stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#colorGpa)" />
                                 </AreaChart>
                             </ResponsiveContainer>
                         </div>
                     </div>
 
-                    <div className="surface-card">
+                    <div className="glass-card">
                         <h3 className="text-xl font-bold mb-6">Recent Results</h3>
                         <div className="space-y-4">
                             {recentResults?.slice(0, 5).map((result: any, i: number) => (
-                                <div key={i} className="flex items-center justify-between p-4 bg-white/5 rounded-xl transition-colors group cursor-pointer">
+                                <div key={i} className="flex items-center justify-between p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors group cursor-pointer">
                                     <div className="flex items-center gap-4">
                                         <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold">
                                             {result.gpa}
@@ -150,14 +156,14 @@ export default function DashboardPage() {
 
                 {/* Level Performance Section */}
                 <div className="grid grid-cols-1 gap-8">
-                    <div className="surface-card">
+                    <div className="glass-card">
                         <div className="flex items-center gap-2 mb-6">
                             <Layers className="text-secondary" />
                             <h3 className="text-xl font-bold">Level Performance (Session GPA)</h3>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {levelResults?.map((level: any, i: number) => (
-                                <div key={i} className="flex flex-col p-6 bg-white/5 rounded-xl transition-colors group cursor-pointer border border-[#2a333d]">
+                                <div key={i} className="flex flex-col p-6 bg-white/5 rounded-xl hover:bg-white/10 transition-colors group cursor-pointer border border-white/5">
                                     <div className="flex justify-between items-start mb-4">
                                         <div>
                                             <p className="font-semibold text-lg">{level.session} Session</p>
@@ -190,7 +196,7 @@ function StatCard({ title, value, subValue, icon, trend }: any) {
     return (
         <motion.div 
             whileHover={{ y: -4 }}
-            className="surface-card relative overflow-hidden group"
+            className="glass-card relative overflow-hidden group"
         >
             <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 {icon}

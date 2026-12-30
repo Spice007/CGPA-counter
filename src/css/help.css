@@ -1,6 +1,6 @@
 /* ==========================================================================
    SpiceCGPA Pro — Help Centre
-   Flat, matte documentation styling.
+   Flat, matte documentation styling. No glassmorphism, no glow, no gradients.
    ========================================================================== */
 
 :root {
@@ -573,7 +573,7 @@ input {
     font-weight: 700;
 }
 
-/* Callouts */
+/* ── Callouts (flat, no tint glow) ───────────────────────────────────────── */
 
 .callout {
     margin: 1.25rem 0;

@@ -31,7 +31,8 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#101418] flex items-center justify-center p-6 relative overflow-hidden">
+        <div className="min-h-screen bg-[#0f172a] flex items-center justify-center p-6 relative overflow-hidden">
+            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full" />
             
             <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -39,14 +40,14 @@ export default function LoginPage() {
                 className="w-full max-w-md relative z-10"
             >
                 <div className="text-center mb-10">
-                    <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary/20">
                         <GraduationCap className="text-white" size={32} />
                     </div>
                     <h1 className="text-4xl font-bold font-outfit mb-2">Welcome Back</h1>
                     <p className="text-gray-400">Enter your credentials to access your results</p>
                 </div>
 
-                <div className="surface-card">
+                <div className="glass-card">
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="space-y-2">
                             <label className="text-sm font-medium text-gray-400">Email Address</label>
@@ -90,7 +91,7 @@ export default function LoginPage() {
                         </button>
                     </form>
 
-                    <div className="mt-8 text-center pt-8 border-t border-[#2a333d]">
+                    <div className="mt-8 text-center pt-8 border-t border-white/5">
                         <p className="text-gray-400">
                             Don't have an account? {' '}
                             <Link href="/register" className="text-primary font-semibold hover:underline">Create one now</Link>

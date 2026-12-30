@@ -31,8 +31,10 @@ export default function LandingPage() {
     };
 
     return (
-        <div className="min-height-screen bg-[#101418] relative overflow-hidden">
+        <div className="min-height-screen bg-[#0f172a] relative overflow-hidden">
             {/* Background Decorations */}
+            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full" />
+            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/10 blur-[120px] rounded-full" />
 
             {/* Navbar */}
             <nav className="container mx-auto px-6 py-6 flex justify-between items-center relative z-10">
@@ -61,7 +63,7 @@ export default function LandingPage() {
                         className="text-6xl md:text-7xl font-extrabold font-outfit leading-tight mb-8"
                     >
                         Master Your Grades with <br />
-                        <span className="">
+                        <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
                             NaijaCGPA Pro
                         </span>
                     </motion.h1>
@@ -78,7 +80,7 @@ export default function LandingPage() {
                         <Link href="/register" className="btn-primary px-8 py-4 text-lg flex items-center gap-2 group">
                             Start Calculating <ArrowRight className="group-hover:translate-x-1 transition-transform" />
                         </Link>
-                        <button className="surface-card !p-4 !px-8 text-lg font-semibold">
+                        <button className="glass-card !p-4 !px-8 text-lg font-semibold hover:bg-white/5">
                             Learn More
                         </button>
                     </motion.div>
@@ -117,7 +119,7 @@ function FeatureCard({ icon, title, description }: { icon: React.ReactNode, titl
     return (
         <motion.div 
             variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-            className="surface-card transition-colors"
+            className="glass-card hover:translate-y-[-8px] transition-all duration-500"
         >
             <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center mb-6">
                 {icon}

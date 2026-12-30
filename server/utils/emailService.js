@@ -128,18 +128,18 @@ const sendResetEmail = async (email, resetUrl) => {
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
             <div style="text-align: center; margin-bottom: 20px;">
                 <div style="font-size: 2rem;">🎓</div>
-                <h2 style="color: #1f7a55; margin: 6px 0 0; font-weight: 800;">Spice CGPA Pro</h2>
+                <h2 style="color: #059669; margin: 6px 0 0; font-weight: 800;">Spice CGPA Pro</h2>
             </div>
             <h3 style="color: #1e293b; margin-top: 0;">Password Reset Request</h3>
             <p style="color: #475569; line-height: 1.6;">Hello,</p>
             <p style="color: #475569; line-height: 1.6;">You are receiving this email because a password reset was requested for your Spice CGPA Pro account.</p>
             <p style="color: #475569; line-height: 1.6;">Please click the button below to reset your password. This link is valid for 1 hour:</p>
             <div style="text-align: center; margin: 30px 0;">
-                <a href="${resetUrl}" style="background: #1f7a55; color: #ffffff; padding: 12px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">Reset Password</a>
+                <a href="${resetUrl}" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff; padding: 12px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">Reset Password</a>
             </div>
             <p style="word-break: break-all; color: #64748b; font-size: 0.85rem; line-height: 1.5;">
                 If the button does not work, copy and paste this link: <br>
-                <a href="${resetUrl}" style="color: #1f7a55;">${resetUrl}</a>
+                <a href="${resetUrl}" style="color: #059669;">${resetUrl}</a>
             </p>
             <p style="color: #94a3b8; font-size: 0.85rem;">If you did not request this, please ignore this email and your password will remain unchanged.</p>
             <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0;">
@@ -211,7 +211,7 @@ const sendWelcomeEmail = async (email, userName, options = {}) => {
     }
 
     const usernameHtml = usernameHandle ? `
-        <div style="background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 14px 18px; margin: 20px 0;">
+        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1px solid #86efac; border-radius: 8px; padding: 14px 18px; margin: 20px 0;">
             <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #15803d; font-weight: 700;">Your Official Student Handle</div>
             <div style="font-size: 1.15rem; font-weight: 800; color: #166534; font-family: monospace; margin-top: 4px;">${usernameHandle}</div>
         </div>
@@ -232,7 +232,7 @@ const sendWelcomeEmail = async (email, userName, options = {}) => {
                         <table role="presentation" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);">
                             <!-- Header Banner -->
                             <tr>
-                                <td style="background: #1f7a55; padding: 32px 24px; text-align: center;">
+                                <td style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); padding: 32px 24px; text-align: center;">
                                     <div style="font-size: 2.2rem; margin-bottom: 6px;">🎓</div>
                                     <h1 style="color: #ffffff; margin: 0; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.025em;">Spice CGPA Pro</h1>
                                     <p style="color: #d1fae5; margin: 6px 0 0; font-size: 0.95rem; font-weight: 500;">Your Ultimate Academic Companion</p>
@@ -254,25 +254,25 @@ const sendWelcomeEmail = async (email, userName, options = {}) => {
                                         <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                                             <tr>
                                                 <td style="padding: 8px 0; font-size: 0.95rem; color: #334155; line-height: 1.5;">
-                                                    <span style="color: #1f7a55; font-weight: bold; margin-right: 8px;">📊</span>
+                                                    <span style="color: #10b981; font-weight: bold; margin-right: 8px;">📊</span>
                                                     <strong>Instant CGPA Tracking</strong> — Add your courses and calculate your real-time cumulative grade point average instantly.
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td style="padding: 8px 0; font-size: 0.95rem; color: #334155; line-height: 1.5;">
-                                                    <span style="color: #1f7a55; font-weight: bold; margin-right: 8px;">📈</span>
+                                                    <span style="color: #10b981; font-weight: bold; margin-right: 8px;">📈</span>
                                                     <strong>Performance Analytics</strong> — Visualize your progress across levels, semesters, and sessions with intuitive charts.
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td style="padding: 8px 0; font-size: 0.95rem; color: #334155; line-height: 1.5;">
-                                                    <span style="color: #1f7a55; font-weight: bold; margin-right: 8px;">🎯</span>
+                                                    <span style="color: #10b981; font-weight: bold; margin-right: 8px;">🎯</span>
                                                     <strong>Target CGPA Forecaster</strong> — Calculate the exact grades you need in upcoming semesters to hit your target degree classification.
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td style="padding: 8px 0; font-size: 0.95rem; color: #334155; line-height: 1.5;">
-                                                    <span style="color: #1f7a55; font-weight: bold; margin-right: 8px;">📄</span>
+                                                    <span style="color: #10b981; font-weight: bold; margin-right: 8px;">📄</span>
                                                     <strong>PDF Result Slips</strong> — Export beautifully styled academic slips and transcripts ready for print or sharing.
                                                 </td>
                                             </tr>
@@ -281,14 +281,14 @@ const sendWelcomeEmail = async (email, userName, options = {}) => {
 
                                     <!-- CTA Button -->
                                     <div style="text-align: center; margin: 32px 0 24px;">
-                                        <a href="${dashboardUrl}" style="background: #1f7a55; color: #ffffff; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1rem; display: inline-block; ">
+                                        <a href="${dashboardUrl}" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1rem; display: inline-block; box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);">
                                             Open Your Dashboard 🚀
                                         </a>
                                     </div>
 
                                     <p style="font-size: 0.85rem; color: #64748b; text-align: center; margin-top: 10px;">
                                         Or copy this link to your browser: <br>
-                                        <a href="${dashboardUrl}" style="color: #1f7a55; word-break: break-all;">${dashboardUrl}</a>
+                                        <a href="${dashboardUrl}" style="color: #059669; word-break: break-all;">${dashboardUrl}</a>
                                     </p>
 
                                     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 28px 0;">
@@ -395,7 +395,7 @@ const sendLoginNotification = async (email, userName, ipAddress = 'Unknown IP', 
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
             <div style="text-align: center; margin-bottom: 20px;">
                 <div style="font-size: 2rem;">🛡️</div>
-                <h2 style="color: #1f7a55; margin: 6px 0 0; font-weight: 800;">Spice CGPA Pro</h2>
+                <h2 style="color: #059669; margin: 6px 0 0; font-weight: 800;">Spice CGPA Pro</h2>
                 <h3 style="color: #1e293b; margin-top: 6px;">New Login Alert</h3>
             </div>
             <p style="color: #475569; line-height: 1.6;">Hello ${userName},</p>

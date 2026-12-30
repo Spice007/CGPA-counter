@@ -10,15 +10,19 @@ const config: Config = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#1f7a55',
-          hover: '#186047',
+          DEFAULT: '#10b981',
+          hover: '#059669',
         },
-        secondary: '#7f96aa',
-        accent: '#9c8d72',
+        secondary: '#6366f1',
+        accent: '#8b5cf6',
         dark: {
-          bg: '#101418',
-          surface: '#161c22',
+          bg: '#0f172a',
+          surface: '#1e293b',
         }
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
     },
   },

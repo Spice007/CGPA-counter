@@ -68,7 +68,7 @@ export default function TranscriptPage() {
                         <p className="text-gray-400">Generate and download your official result summary.</p>
                     </div>
                     <div className="flex gap-4">
-                        <button onClick={handlePrint} className="surface-card !py-3 !px-6 flex items-center gap-2">
+                        <button onClick={handlePrint} className="glass-card !py-3 !px-6 flex items-center gap-2 hover:bg-white/10">
                             <Printer size={20} /> Print
                         </button>
                         <button onClick={handleDownloadPDF} className="btn-primary flex items-center gap-2 !px-8">
@@ -80,7 +80,7 @@ export default function TranscriptPage() {
                 {/* Transcript Document Preview */}
                 <div 
                     ref={transcriptRef}
-                    className="bg-white text-gray-900 rounded-3xl p-12 min-h-[1000px] print:shadow-none print:p-8"
+                    className="bg-white text-gray-900 rounded-3xl p-12 shadow-2xl min-h-[1000px] print:shadow-none print:p-8"
                 >
                     {/* Document Header */}
                     <div className="flex justify-between items-start border-b-4 border-gray-900 pb-8 mb-12">

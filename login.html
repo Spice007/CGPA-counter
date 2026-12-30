@@ -38,13 +38,15 @@
             font-family: 'Inter', sans-serif;
             display: flex;
             min-height: 100vh;
-            background: #101418;
+            background: #020617;
             overflow-x: hidden;
             color: #f8fafc;
         }
+
+        /* ── Left Branding Panel ── */
         .brand-panel {
             width: 50%;
-            background: #101418;
+            background: linear-gradient(135deg, #020813 0%, #051427 60%, #020813 100%);
             position: relative;
             display: flex;
             flex-direction: column;
@@ -52,6 +54,49 @@
             padding: 4.5rem 5rem;
             overflow: hidden;
             border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Grid Pattern */
+        .brand-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Glowing Orbs */
+        .brand-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #10b981 0%, transparent 70%);
+            top: -150px;
+            left: -150px;
+            animation: pulseOrb 8s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+            bottom: -100px;
+            right: -100px;
+            animation: pulseOrb 10s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes pulseOrb {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.12; }
+            100% { transform: scale(1.1) translate(30px, 20px); opacity: 0.20; }
         }
 
         .brand-logo {
@@ -78,7 +123,7 @@
         }
 
         .brand-logo h1 span { 
-            color: #4fb287; 
+            color: #10b981; 
         }
 
         /* Pill built for Nigerians */
@@ -86,11 +131,11 @@
             display: inline-flex;
             align-items: center;
             gap: 0.65rem;
-            background: rgba(31, 122, 85, 0.08);
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.18);
             padding: 0.45rem 1rem;
             border-radius: 99px;
-            color: #4fb287;
+            color: #34d399;
             font-weight: 600;
             font-size: 0.8rem;
             margin-bottom: 2rem;
@@ -139,11 +184,14 @@
         }
 
         .brand-headline span {
-            color: #4fb287; background: none;
+            background: linear-gradient(135deg, #10b981 30%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .brand-subline {
-            color: #98a4b3;
+            color: #94a3b8;
             font-size: 1.05rem;
             line-height: 1.6;
             max-width: 445px;
@@ -151,17 +199,18 @@
         }
 
         /* Stats Panel */
-        .stats-card {
+        .stats-glass-card {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: var(--bg-surface, #161c22);
-            
-            border: 1px solid #2a333d;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 1.25rem;
             padding: 1.5rem 2rem;
             max-width: 490px;
-            box-shadow: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
         }
 
         .stat-col {
@@ -185,9 +234,9 @@
         }
 
         .stat-icon-wrap.icon-green {
-            background: rgba(31, 122, 85, 0.1);
-            color: #4fb287;
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
         }
 
         .stat-icon-wrap.icon-blue {
@@ -197,9 +246,9 @@
         }
 
         .stat-icon-wrap.icon-purple {
-            background: rgba(127, 150, 170, 0.12);
-            color: #9c8d72;
-            border: 1px solid rgba(127, 150, 170, 0.2);
+            background: rgba(139, 92, 246, 0.12);
+            color: #8b5cf6;
+            border: 1px solid rgba(139, 92, 246, 0.2);
         }
 
         .stat-val {
@@ -221,7 +270,59 @@
             height: 40px;
             background: rgba(255, 255, 255, 0.08);
         }
-.fc-label {
+
+        /* Floating Cards */
+        .floating-glass-card {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            width: 225px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            z-index: 5;
+            transition: all 0.3s ease;
+        }
+
+        .floating-glass-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(16, 185, 129, 0.2);
+            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.1);
+        }
+
+        .card-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 1.25rem;
+            background: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        .floating-glass-card.card-1 {
+            right: 6%;
+            top: 22%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-glass-card.card-2 {
+            right: 4%;
+            top: 55%;
+            animation: floatReverse 7s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1.2deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(12px) rotate(-1deg); }
+        }
+
+        .fc-label {
             font-size: 0.72rem;
             font-weight: 700;
             color: #64748b;
@@ -239,8 +340,8 @@
         }
 
         .fc-val.text-green {
-            color: #4fb287;
-            text-shadow: none;
+            color: #10b981;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
         }
 
         .fc-subline {
@@ -249,18 +350,18 @@
             gap: 0.35rem;
             font-size: 0.82rem;
             font-weight: 600;
-            color: #c59342;
+            color: #f59e0b;
             margin-top: 0.25rem;
         }
 
         .fc-subline.text-green-accent {
-            color: #4fb287;
+            color: #34d399;
         }
 
         .arrow-up-icon {
             width: 14px;
             height: 14px;
-            color: #4fb287;
+            color: #34d399;
             stroke-width: 3px;
         }
 
@@ -294,7 +395,7 @@
         .trust-badge svg {
             width: 14px;
             height: 14px;
-            color: #4fb287;
+            color: #10b981;
         }
 
         .ratings-row {
@@ -315,7 +416,7 @@
             border: 2px solid #020617;
             margin-right: -10px;
             object-fit: cover;
-            box-shadow: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             transition: all 0.2s;
         }
 
@@ -330,14 +431,14 @@
             height: 38px;
             border-radius: 50%;
             border: 2px solid #020617;
-            background: #1f7a55;
+            background: linear-gradient(135deg, #10b981, #059669);
             color: #ffffff;
             font-weight: 700;
             font-size: 0.8rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             margin-left: 5px;
         }
 
@@ -359,8 +460,8 @@
         }
 
         .star-filled {
-            fill: #c59342;
-            color: #c59342;
+            fill: #f59e0b;
+            color: #f59e0b;
         }
 
         .rating-text {
@@ -371,6 +472,9 @@
         .rating-text strong {
             color: #ffffff;
         }
+
+
+        /* ── Right Login Panel ── */
         .login-panel {
             width: 50%;
             display: flex;
@@ -378,7 +482,7 @@
             align-items: center;
             justify-content: center;
             padding: 3rem;
-            background: #101418;
+            background: #020617;
             overflow-y: auto;
             position: relative;
         }
@@ -392,11 +496,11 @@
         }
 
         .login-card-container {
-            background: var(--bg-surface, #161c22);
-            border: 1px solid var(--border, #2a333d);
+            background: #090f1d;
+            border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 1.75rem;
             padding: 3rem 2.75rem 2.5rem 2.75rem;
-            box-shadow: none;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
             width: 100%;
             position: relative;
         }
@@ -412,9 +516,9 @@
             display: inline-flex;
             align-items: center;
             gap: 0.75rem;
-            background: rgba(31, 122, 85, 0.08);
-            border: 1px solid var(--border, #2a333d);
-            color: #4fb287;
+            background: rgba(16, 185, 129, 0.06);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            color: #34d399;
             padding: 0.6rem 1.4rem;
             border-radius: 999px;
             font-size: 1.4rem;
@@ -426,8 +530,8 @@
         .greeting-moon-icon {
             width: 20px;
             height: 20px;
-            color: #4fb287;
-            fill: rgba(31, 122, 85, 0.2);
+            color: #10b981;
+            fill: rgba(16, 185, 129, 0.2);
         }
 
         .login-title {
@@ -456,7 +560,7 @@
             display: block;
             font-size: 0.8rem;
             font-weight: 700;
-            color: #98a4b3;
+            color: #94a3b8;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 0.6rem;
@@ -471,8 +575,8 @@
         .input-wrapper input {
             width: 100%;
             padding: 0.95rem 2.85rem 0.95rem 2.85rem;
-            background: var(--bg-input, #12171d);
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 0.75rem;
             color: #ffffff;
             font-size: 0.95rem;
@@ -482,9 +586,9 @@
         }
 
         .input-wrapper input:focus {
-            border-color: #4fb287;
-            background: var(--bg-input, #12171d);
-            box-shadow: none;
+            border-color: #10b981;
+            background: rgba(2, 6, 23, 0.85);
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.15);
         }
 
         .input-wrapper input::placeholder {
@@ -508,7 +612,7 @@
 
         /* Highlight icon color on focus */
         .input-wrapper input:focus ~ .input-icon {
-            color: #4fb287;
+            color: #10b981;
         }
 
         .input-right-icon {
@@ -536,7 +640,7 @@
         }
 
         .checkmark-icon svg {
-            color: #4fb287;
+            color: #10b981;
         }
 
         .toggle-pw {
@@ -548,7 +652,7 @@
         }
 
         .toggle-pw:hover {
-            color: #4fb287;
+            color: #10b981;
         }
 
         /* Checkbox and recovery */
@@ -580,13 +684,13 @@
             align-items: center;
             justify-content: center;
             transition: all 0.2s ease;
-            background: var(--bg-input, #12171d);
+            background: rgba(2, 6, 23, 0.4);
         }
 
         .remember-me-checkbox input:checked + .checkbox-box {
-            background: #1f7a55;
-            border-color: #4fb287;
-            box-shadow: none;
+            background: #10b981;
+            border-color: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
         }
 
         .checkbox-box::after {
@@ -606,13 +710,13 @@
 
         .checkbox-label {
             font-size: 0.85rem;
-            color: #98a4b3;
+            color: #94a3b8;
             font-weight: 500;
         }
 
         .forgot-link {
             font-size: 0.85rem;
-            color: #4fb287;
+            color: #10b981;
             text-decoration: none;
             font-weight: 600;
             transition: opacity 0.2s;
@@ -629,7 +733,7 @@
             justify-content: space-between;
             width: 100%;
             padding: 1.05rem 1.5rem;
-            background: #1f7a55;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: #ffffff;
             border: none;
             border-radius: 0.75rem;
@@ -638,13 +742,13 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: none;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
             letter-spacing: 0.01em;
         }
 
         .submit-btn:hover {
             transform: translateY(-2px);
-            box-shadow: none;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
             opacity: 0.95;
         }
 
@@ -672,7 +776,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #4fb287;
+            color: #059669;
             padding: 5px;
             stroke-width: 3px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
@@ -694,7 +798,7 @@
         .divider .line {
             flex: 1;
             height: 1px;
-            background: #1a222a;
+            background: rgba(255, 255, 255, 0.06);
         }
 
         .divider span {
@@ -712,8 +816,8 @@
             gap: 0.75rem;
             width: 100%;
             padding: 0.95rem;
-            background: var(--bg-input);
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 0.75rem;
             color: #cbd5e1;
             font-family: 'Outfit', sans-serif;
@@ -724,10 +828,10 @@
         }
 
         .google-btn:hover {
-            background: #12171d;
-            border-color: var(--border, #2a333d);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.15);
             color: #ffffff;
-            box-shadow: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         }
 
         .google-logo {
@@ -741,19 +845,19 @@
             justify-content: center;
             gap: 0.45rem;
             font-size: 0.88rem;
-            color: #98a4b3;
+            color: #94a3b8;
             margin-top: 1.75rem;
         }
 
         .signup-green-link {
-            color: #4fb287;
+            color: #10b981;
             font-weight: 700;
             text-decoration: none;
             transition: color 0.2s;
         }
 
         .signup-green-link:hover {
-            color: #4fb287;
+            color: #34d399;
             text-decoration: underline;
         }
 
@@ -767,7 +871,7 @@
         }
 
         .admin-warning-link {
-            color: #c59342;
+            color: #f59e0b;
             text-decoration: none;
             font-weight: 600;
             display: inline-flex;
@@ -792,13 +896,13 @@
             color: #f87171;
             padding: 0.85rem 1.1rem;
             border-radius: 0.65rem;
-            border: 1px solid rgba(220, 91, 91, 0.25);
+            border: 1px solid rgba(239, 68, 68, 0.2);
             margin-bottom: 1.5rem;
             display: none;
             font-size: 0.875rem;
             align-items: center;
             gap: 0.6rem;
-            box-shadow: none;
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.05);
         }
 
         .error-message.show {
@@ -810,6 +914,9 @@
             height: 16px;
             flex-shrink: 0;
         }
+
+
+        /* ── Card Footer 3 features ── */
         .card-footer-features {
             display: flex;
             flex-direction: column;
@@ -827,7 +934,7 @@
         .feature-col .feature-icon {
             width: 22px;
             height: 22px;
-            color: #4fb287;
+            color: #10b981;
             flex-shrink: 0;
             margin-top: 1px;
         }
@@ -849,11 +956,14 @@
             color: #64748b;
             line-height: 1.4;
         }
+
+
+        /* ── Forgot Password Modal ── */
         .modal-overlay {
             position: fixed;
             inset: 0;
             background: rgba(0,0,0,0.7);
-            
+            backdrop-filter: blur(6px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -865,14 +975,14 @@
         }
 
         .modal-box {
-            background: var(--bg-surface, #161c22);
-            border: 1px solid #2a333d;
+            background: #0f172a;
+            border: 1px solid rgba(255,255,255,0.08);
             border-radius: 1.5rem;
             padding: 2.25rem;
             width: 90%;
             max-width: 400px;
             animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: none;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
         }
 
         @keyframes slideUp {
@@ -889,18 +999,18 @@
         }
 
         .modal-box p {
-            color: #98a4b3;
+            color: #94a3b8;
             font-size: 0.9rem;
             line-height: 1.5;
             margin-bottom: 1.5rem;
         }
 
         .modal-box .info-box {
-            background: rgba(31, 122, 85, 0.1);
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(16, 185, 129, 0.07);
+            border: 1px solid rgba(16, 185, 129, 0.2);
             border-radius: 0.75rem;
             padding: 1rem 1.25rem;
-            color: #6fb79a;
+            color: #6ee7b7;
             font-size: 0.88rem;
             margin-bottom: 1.5rem;
             line-height: 1.5;
@@ -923,6 +1033,8 @@
         .modal-close:hover { 
             background: rgba(255, 255, 255, 0.08); 
         }
+
+        /* ── Animations ── */
         .animate-fade-in {
             animation: fadeIn 0.6s ease-out forwards;
         }
@@ -967,6 +1079,10 @@
 
     <!-- Left Branding Panel -->
     <div class="brand-panel">
+        <!-- Background elements -->
+        <div class="brand-bg-grid"></div>
+        <div class="brand-glow orb-1"></div>
+        <div class="brand-glow orb-2"></div>
 
         <!-- Brand Header -->
         <div class="brand-logo">
@@ -989,8 +1105,8 @@
             <h2 class="brand-headline">Track Your <br><span>Academic Journey</span></h2>
             <p class="brand-subline">Calculate your GPA and CGPA accurately with the Nigerian 5-point grading system. Smart, fast, and built for Nigerian students.</p>
             
-            <!-- Stats Panel -->
-            <div class="stats-card">
+            <!-- Stats Glass Box -->
+            <div class="stats-glass-card">
                 <div class="stat-col">
                     <div class="stat-icon-wrap icon-green">
                         <i data-lucide="star"></i>
@@ -1050,6 +1166,30 @@
             </div>
         </div>
 
+        <!-- Floating Glass Cards (Floating absolute cards) -->
+        <div class="floating-glass-card card-1">
+            <div class="card-glow"></div>
+            <div class="fc-label">Current CGPA</div>
+            <div class="fc-value-row">
+                <span class="fc-val text-green">4.75</span>
+            </div>
+            <div class="fc-subline">
+                <span>First Class Honours</span>
+                <span class="medal-emoji">🏅</span>
+            </div>
+        </div>
+
+        <div class="floating-glass-card card-2">
+            <div class="card-glow"></div>
+            <div class="fc-label">This Semester GPA</div>
+            <div class="fc-value-row">
+                <span class="fc-val text-green">4.90</span>
+            </div>
+            <div class="fc-subline text-green-accent">
+                <i data-lucide="arrow-up" class="arrow-up-icon"></i>
+                <span>+0.15 from last semester</span>
+            </div>
+        </div>
     </div>
 
     <!-- Right Login Panel -->
@@ -1059,7 +1199,7 @@
             <!-- Login Card Container -->
             <div class="login-card-container">
                 <div style="display: flex; justify-content: flex-start; margin-bottom: 0.75rem;">
-                    <a href="welcome.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 600; color: #98a4b3; text-decoration: none;">
+                    <a href="welcome.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 600; color: #94a3b8; text-decoration: none;">
                         <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i> Back to Home
                     </a>
                 </div>
@@ -1211,8 +1351,8 @@
             <h3>🔑 Forgot Password?</h3>
             <p>Enter your email address and we'll send you a password reset link.</p>
             
-            <div id="forgot-error-box" style="display: none; background: rgba(220, 53, 69, 0.1); border: 1px solid rgba(220, 91, 91, 0.25); color: #f87171; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.4;"></div>
-            <div id="forgot-success-box" style="display: none; background: rgba(31, 122, 85, 0.1); border: 1px solid var(--border, #2a333d); color: #4fb287; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.4; word-break: break-all;"></div>
+            <div id="forgot-error-box" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: #f87171; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.4;"></div>
+            <div id="forgot-success-box" style="display: none; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: #34d399; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.4; word-break: break-all;"></div>
             
             <form id="forgot-form" style="margin-bottom: 1.25rem;">
                 <!-- Email field -->
@@ -1501,7 +1641,7 @@
                 if (response.ok) {
                     let msg = data.message;
                     if (data.resetUrl) {
-                        msg += `<br><br><strong>Testing Reset Link (Local/Dev):</strong><br><a href="${data.resetUrl}" style="color: #4fb287; font-weight: bold; text-decoration: underline;">Click here to Reset Password</a>`;
+                        msg += `<br><br><strong>Testing Reset Link (Local/Dev):</strong><br><a href="${data.resetUrl}" style="color: #34d399; font-weight: bold; text-decoration: underline;">Click here to Reset Password</a>`;
                     }
                     succBox.innerHTML = msg;
                     succBox.style.display = 'block';

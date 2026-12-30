@@ -400,7 +400,7 @@ export default function Dashboard() {
   const renderTabContent = () => {
     if (loading && ["dashboard", "cgpa spreadsheet", "students", "results entry", "courses", "rankings", "reports", "import/export"].includes(activeTab)) {
       return (
-        <div className="flex flex-col items-center justify-center p-20 surface rounded-xl border border-[#2a333d] my-6">
+        <div className="flex flex-col items-center justify-center p-20 glass rounded-xl border border-white/5 my-6">
           <div className="w-10 h-10 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
           <span className="mt-4 text-sm text-slate-400 font-medium animate-pulse">
             Loading live results database...
@@ -414,7 +414,7 @@ export default function Dashboard() {
         return (
           <div className="space-y-6">
             <StatCards students={students} courseColumns={courseColumns} />
-            <div className="surface rounded-xl border border-[#2a333d] p-5">
+            <div className="glass rounded-xl border border-white/5 p-5">
               <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 CGPA Excel Spreadsheet
@@ -474,11 +474,14 @@ export default function Dashboard() {
         return <SettingsTab />;
 
       default:
+        // Render a gorgeous glassmorphic "Coming Soon / Under Development" view
         return (
-          <div className="flex flex-col items-center justify-center p-16 surface rounded-2xl border border-[#2a333d] max-w-2xl mx-auto my-12 text-center relative overflow-hidden group">
+          <div className="flex flex-col items-center justify-center p-16 glass rounded-2xl border border-white/5 max-w-2xl mx-auto my-12 text-center relative overflow-hidden group">
+            {/* Ambient background glow */}
+            <div className="absolute -inset-10 bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 blur-3xl opacity-30 group-hover:opacity-50 transition-opacity duration-700 pointer-events-none" />
             
-            <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border border-[#2a333d] relative">
-              <div className="absolute inset-0 rounded-2xl bg-emerald-500/10 animate-pulse" />
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-cyan-500/20 flex items-center justify-center mb-6 border border-white/10 relative">
+              <div className="absolute inset-0 rounded-2xl bg-emerald-500/10 blur animate-pulse" />
               <span className="text-2xl">⚡</span>
             </div>
             
@@ -491,13 +494,13 @@ export default function Dashboard() {
               Real-time synchronization services are undergoing security testing.
             </p>
 
-            <div className="w-full max-w-sm bg-[#161c22] border border-[#2a333d] rounded-xl p-4 mb-6">
+            <div className="w-full max-w-sm bg-white/[0.03] border border-white/[0.05] rounded-xl p-4 mb-6">
               <div className="flex justify-between items-center text-xs text-slate-400 mb-2">
                 <span>Database Sync Tunnel</span>
                 <span className="text-emerald-400 font-semibold animate-pulse">75% Connected</span>
               </div>
               <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                <div className="h-full bg-[#1f7a55] rounded-full w-[75%]" />
+                <div className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full w-[75%]" />
               </div>
             </div>
 
@@ -512,7 +515,7 @@ export default function Dashboard() {
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#101418]">
+      <div className="min-h-screen flex items-center justify-center bg-[#0B0F19]">
         <div className="w-8 h-8 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
       </div>
     );

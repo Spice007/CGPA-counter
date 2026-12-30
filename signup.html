@@ -29,17 +29,36 @@
             font-family: 'Inter', sans-serif;
             display: flex;
             min-height: 100vh;
-            background: #101418;
+            background: #090d16;
             color: #f8fafc;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* ── Background decoration ── */
-
-
+        /* ── Animated Neon BG Orbs ── */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.12;
+            animation: drift 15s ease-in-out infinite;
+        }
+        .orb-1 { width: 600px; height: 600px; background: #10b981; top: -200px; left: -200px; animation-delay: 0s; }
+        .orb-2 { width: 500px; height: 500px; background: #6366f1; bottom: -150px; right: -150px; animation-delay: -5s; }
+        .orb-3 { width: 400px; height: 400px; background: #0ea5e9; top: 35%; left: 35%; animation-delay: -10s; }
         
-        
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -30px) scale(1.08); }
+            66% { transform: translate(-30px, 40px) scale(0.92); }
+        }
 
         /* ── Layout ── */
         .page-left {
@@ -51,7 +70,7 @@
             padding: 3.5rem 4.5rem;
             z-index: 1;
             border-right: 1px solid rgba(255, 255, 255, 0.05);
-            background: transparent;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, transparent 100%);
         }
 
         .page-right {
@@ -70,6 +89,8 @@
             max-width: 480px;
             margin: auto 0;
         }
+
+        /* ── Left Branding ── */
         .brand-logo {
             display: flex;
             align-items: center;
@@ -93,9 +114,9 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: rgba(31, 122, 85, 0.1);
-            border: 1px solid var(--border, #2a333d);
-            color: #4fb287;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            color: #34d399;
             padding: 0.45rem 0.9rem;
             border-radius: 50px;
             font-size: 0.75rem;
@@ -130,10 +151,13 @@
             margin-bottom: 1rem;
         }
         .brand-headline .grad {
-            color: #eef2f6; background: none;
+            background: linear-gradient(135deg, #10b981 0%, #6366f1 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         .brand-sub {
-            color: #98a4b3;
+            color: #94a3b8;
             font-size: 1.05rem;
             line-height: 1.6;
             max-width: 440px;
@@ -141,14 +165,14 @@
 
         /* Floating CGPA Card */
         .cgpa-card {
-            background: var(--bg-surface, #161c22);
-            border: 1px solid var(--border, #2a333d);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 1.25rem;
             padding: 1.5rem;
             width: 250px;
-            box-shadow: none;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
             position: relative;
-            
+            animation: floatCard 6s ease-in-out infinite;
         }
         @keyframes floatCard {
             0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -166,11 +190,11 @@
         .cgpa-card-value {
             font-size: 2.6rem;
             font-weight: 800;
-            color: #4fb287;
+            color: #10b981;
             line-height: 1;
             margin-bottom: 0.25rem;
             font-family: 'Outfit', sans-serif;
-            text-shadow: none;
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
         }
         .cgpa-card-status {
             font-size: 0.85rem;
@@ -193,7 +217,7 @@
             display: flex;
             align-items: center;
             gap: 1.25rem;
-            background: var(--bg-surface, #161c22);
+            background: rgba(30, 41, 59, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.04);
             border-radius: 1rem;
             padding: 1.25rem;
@@ -202,8 +226,8 @@
         }
         .feature-item:hover {
             transform: translateX(6px);
-            background: var(--bg-surface, #161c22);
-            border-color: #7f8a96;
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(16, 185, 129, 0.2);
         }
         .feature-icon {
             width: 44px;
@@ -214,9 +238,9 @@
             justify-content: center;
             flex-shrink: 0;
         }
-        .feature-icon.green { background: rgba(31, 122, 85, 0.1); color: #4fb287; }
-        .feature-icon.purple { background: rgba(127, 150, 170, 0.12); color: #7f96aa; }
-        .feature-icon.amber { background: rgba(245, 158, 11, 0.15); color: #c59342; }
+        .feature-icon.green { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .feature-icon.purple { background: rgba(99, 102, 241, 0.15); color: #6366f1; }
+        .feature-icon.amber { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
 
         .feature-content {
             flex: 1;
@@ -230,7 +254,7 @@
         }
         .feature-content p {
             font-size: 0.8rem;
-            color: #98a4b3;
+            color: #94a3b8;
             line-height: 1.4;
         }
         .feature-chevron {
@@ -240,7 +264,7 @@
             transition: all 0.3s;
         }
         .feature-item:hover .feature-chevron {
-            color: #4fb287;
+            color: #10b981;
             transform: translateX(3px);
         }
 
@@ -256,8 +280,8 @@
         .testimonial {
             position: absolute;
             width: 100%;
-            background: rgba(31, 122, 85, 0.06);
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(16, 185, 129, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.1);
             border-radius: 1.25rem;
             padding: 1.5rem;
             opacity: 0;
@@ -271,7 +295,7 @@
             pointer-events: auto;
         }
         .testimonial-quote-icon {
-            color: #4fb287;
+            color: #10b981;
             opacity: 0.3;
             margin-bottom: 0.4rem;
         }
@@ -299,13 +323,13 @@
             height: 38px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(31, 122, 85, 0.3);
+            border: 2px solid rgba(16, 185, 129, 0.3);
         }
         .testimonial-avatar-placeholder {
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: #1f7a55;
+            background: linear-gradient(135deg, #10b981, #6366f1);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -321,7 +345,7 @@
         }
         .testimonial-role {
             font-size: 0.75rem;
-            color: #98a4b3;
+            color: #94a3b8;
         }
         .testimonial-rating {
             display: flex;
@@ -336,14 +360,16 @@
         .star-filled {
             width: 12px;
             height: 12px;
-            fill: #c59342;
-            color: #c59342;
+            fill: #f59e0b;
+            color: #f59e0b;
         }
         .rating-val {
             font-size: 0.75rem;
             font-weight: 600;
             color: #cbd5e1;
         }
+
+        /* ── Right Panel Form ── */
         .form-box {
             width: 100%;
         }
@@ -371,20 +397,20 @@
             font-size: 0.85rem;
             font-weight: 700;
             border: 2px solid rgba(255, 255, 255, 0.1);
-            background: var(--bg-surface, #161c22);
+            background: #0f172a;
             color: #64748b;
             transition: all 0.3s ease;
         }
         .step.active .step-num {
-            background: #1f7a55;
-            border-color: #4fb287;
+            background: #10b981;
+            border-color: #10b981;
             color: #ffffff;
-            box-shadow: none;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
         }
         .step.done .step-num {
-            background: rgba(31, 122, 85, 0.1);
-            border-color: #4fb287;
-            color: #4fb287;
+            background: rgba(16, 185, 129, 0.15);
+            border-color: #10b981;
+            color: #10b981;
         }
         .step-label {
             font-size: 0.85rem;
@@ -393,10 +419,10 @@
             transition: color 0.3s;
         }
         .step.active .step-label {
-            color: #4fb287;
+            color: #10b981;
         }
         .step.done .step-label {
-            color: #4fb287;
+            color: #10b981;
         }
         .step-line {
             flex: 1;
@@ -406,7 +432,7 @@
             border-radius: 2px;
         }
         .step-line.done {
-            background: #1f7a55;
+            background: #10b981;
         }
 
         .form-title {
@@ -428,7 +454,7 @@
             color: #f87171;
             padding: 0.85rem 1.1rem;
             border-radius: 0.75rem;
-            border: 1px solid rgba(220, 91, 91, 0.25);
+            border: 1px solid rgba(239, 68, 68, 0.2);
             margin-bottom: 1.5rem;
             display: none;
             font-size: 0.875rem;
@@ -473,8 +499,8 @@
         .input-wrap input {
             width: 100%;
             padding: 0.9rem 1rem 0.9rem 2.8rem;
-            background: var(--bg-input, #12171d);
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(13, 20, 35, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 0.75rem;
             color: #f8fafc;
             font-size: 0.9rem;
@@ -483,9 +509,9 @@
             transition: all 0.3s ease;
         }
         .input-wrap input:focus {
-            border-color: #4fb287;
-            background: var(--bg-input, #12171d);
-            box-shadow: none;
+            border-color: #10b981;
+            background: rgba(13, 20, 35, 0.9);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
         }
         .input-wrap input::placeholder {
             color: #475569;
@@ -521,7 +547,7 @@
             transition: color 0.2s;
         }
         .pw-toggle:hover {
-            color: #4fb287;
+            color: #10b981;
         }
         .pw-toggle svg {
             width: 16px;
@@ -538,12 +564,12 @@
             flex: 1;
             height: 4px;
             border-radius: 2px;
-            background: #1a222a;
+            background: rgba(255, 255, 255, 0.06);
             transition: background 0.3s;
         }
-        .pw-bar.weak { background: #dc5b5b; }
-        .pw-bar.fair { background: #c59342; }
-        .pw-bar.good { background: #1f7a55; }
+        .pw-bar.weak { background: #ef4444; }
+        .pw-bar.fair { background: #f59e0b; }
+        .pw-bar.good { background: #10b981; }
 
         /* Terms Box */
         .terms-row {
@@ -556,7 +582,7 @@
         .terms-row input[type="checkbox"] {
             width: 17px;
             height: 17px;
-            accent-color: #4fb287;
+            accent-color: #10b981;
             margin-top: 2px;
             flex-shrink: 0;
             cursor: pointer;
@@ -568,7 +594,7 @@
             line-height: 1.55;
         }
         .terms-row label a {
-            color: #4fb287;
+            color: #10b981;
             text-decoration: none;
             font-weight: 600;
         }
@@ -584,7 +610,7 @@
             gap: 0.75rem;
             width: 100%;
             padding: 0.95rem;
-            background: #1f7a55;
+            background: #10b981;
             color: #ffffff;
             border: none;
             border-radius: 0.75rem;
@@ -595,9 +621,9 @@
             font-family: 'Inter', sans-serif;
         }
         .submit-btn:hover {
-            background: #101418;
+            background: #059669;
             transform: translateY(-2px);
-            box-shadow: none;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
         }
         .submit-btn:active {
             transform: translateY(0);
@@ -624,14 +650,14 @@
         }
 
         .btn-back {
-            background: #12171d;
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             color: #e2e8f0;
             flex: 0.35;
         }
         .btn-back:hover {
             background: rgba(255, 255, 255, 0.08);
-            border-color: var(--border, #2a333d);
+            border-color: rgba(255, 255, 255, 0.15);
             color: #ffffff;
             box-shadow: none;
         }
@@ -644,7 +670,7 @@
             margin-top: 1.5rem;
         }
         .login-link a {
-            color: #4fb287;
+            color: #10b981;
             font-weight: 700;
             text-decoration: none;
         }
@@ -668,8 +694,8 @@
             align-items: flex-start;
         }
         .highlight-icon {
-            color: #4fb287;
-            background: rgba(31, 122, 85, 0.1);
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
             width: 32px;
             height: 32px;
             border-radius: 8px;
@@ -702,6 +728,8 @@
         .fade-up {
             animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
+        /* ── Responsive Styling ── */
         @media(max-width: 1100px) {
             .brand-hero-section {
                 flex-direction: column;
@@ -740,8 +768,8 @@
             gap: 0.75rem;
             width: 100%;
             padding: 0.95rem;
-            background: var(--bg-input);
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 0.75rem;
             color: #cbd5e1;
             font-family: 'Outfit', sans-serif;
@@ -752,10 +780,10 @@
         }
 
         .google-btn:hover {
-            background: #12171d;
-            border-color: var(--border, #2a333d);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.15);
             color: #ffffff;
-            box-shadow: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         }
 
         .google-logo {
@@ -782,12 +810,19 @@
 </head>
 <body>
 
+    <!-- Animated Neon Background Orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
     <!-- LEFT SIDE: Branding and Visual Presentation -->
     <div class="page-left">
         <!-- Logo -->
         <div class="brand-logo">
             <img src="src/icons/icon.svg" alt="" class="logo-icon" width="42" height="42">
-            <span class="logo-text">Spice<span style="color:#4fb287">CGPA</span><span style="color:#4fb287">.</span></span>
+            <span class="logo-text">Spice<span style="color:#10b981">CGPA</span><span style="color:#10b981">.</span></span>
         </div>
 
         <!-- Hero Row: Badge, Title & Floating Card -->
@@ -811,7 +846,7 @@
                     </p>
                 </div>
 
-                <!-- CGPA summary card -->
+                <!-- Floating Neon CGPA Card -->
                 <div class="hero-right">
                     <div class="cgpa-card">
                         <div class="cgpa-card-title">Current CGPA</div>
@@ -821,12 +856,25 @@
                             <span>🏆</span>
                         </div>
                         
-                        <!-- Flat sparkline -->
+                        <!-- Glowing sparkline -->
                         <div style="margin-top: 1.25rem; height: 60px;">
                             <svg viewBox="0 0 200 60" width="100%" height="100%" style="overflow: visible;">
-                                <path d="M 0 50 Q 35 30, 70 42 T 130 25 T 170 38 T 200 12 L 200 60 L 0 60 Z" fill="rgba(31, 122, 85, 0.12)" />
-                                <path d="M 0 50 Q 35 30, 70 42 T 130 25 T 170 38 T 200 12" stroke="#4fb287" stroke-width="3.5" fill="none" stroke-linecap="round" />
-                                <circle cx="200" cy="12" r="4.5" fill="#1f7a55" />
+                                <defs>
+                                    <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="4" result="blur" />
+                                        <feMerge>
+                                            <feMergeNode in="blur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                    <linearGradient id="sparkline-grad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.25" />
+                                        <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M 0 50 Q 35 30, 70 42 T 130 25 T 170 38 T 200 12 L 200 60 L 0 60 Z" fill="url(#sparkline-grad)" />
+                                <path d="M 0 50 Q 35 30, 70 42 T 130 25 T 170 38 T 200 12" stroke="#10b981" stroke-width="3.5" fill="none" filter="url(#neon-glow)" stroke-linecap="round" />
+                                <circle cx="200" cy="12" r="4.5" fill="#10b981" filter="url(#neon-glow)" />
                             </svg>
                         </div>
                     </div>
@@ -959,7 +1007,7 @@
     <div class="page-right">
         <div class="form-container-wrap">
             <div style="display: flex; justify-content: flex-start; margin-bottom: 0.85rem;">
-                <a href="welcome.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600; color: #98a4b3; text-decoration: none;">
+                <a href="welcome.html" style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600; color: #94a3b8; text-decoration: none;">
                     <i data-lucide="arrow-left" style="width: 15px; height: 15px;"></i> Back to Home
                 </a>
             </div>
@@ -1004,7 +1052,7 @@
                                     <span class="input-icon"><i data-lucide="user"></i></span>
                                     <input type="text" id="fullName" placeholder="e.g. Chukwuemeka Obi" autocomplete="name">
                                 </div>
-                                <span style="font-size: 0.76rem; color: #98a4b3; display: block; margin-top: 0.35rem;"><i data-lucide="shield-check" style="width: 12px; height: 12px; display: inline; vertical-align: middle; color: #4fb287;"></i> Your official student username will be created from your first name (e.g. <code>chukwuemeka.gvu.ed</code>).</span>
+                                <span style="font-size: 0.76rem; color: #94a3b8; display: block; margin-top: 0.35rem;"><i data-lucide="shield-check" style="width: 12px; height: 12px; display: inline; vertical-align: middle; color: #10b981;"></i> Your official student username will be created from your first name (e.g. <code>chukwuemeka.gvu.ed</code>).</span>
                             </div>
                             <div class="field-group full">
                                 <label class="field-label"><i data-lucide="mail"></i> Email Address</label>

@@ -49,7 +49,7 @@ export default function HistoryPage() {
                             <SemesterCard key={index} result={result} index={index} />
                         ))
                     ) : (
-                        <div className="surface-card text-center py-20">
+                        <div className="glass-card text-center py-20">
                             <History size={48} className="text-gray-600 mx-auto mb-4" />
                             <p className="text-gray-500">No academic history found yet.</p>
                         </div>
@@ -87,14 +87,14 @@ function SemesterCard({ result, index }: { result: any, index: number }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="surface-card !p-0 overflow-hidden"
+            className="glass-card !p-0 overflow-hidden"
         >
             <div 
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="p-6 cursor-pointer transition-colors flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
+                className="p-6 cursor-pointer hover:bg-white/5 transition-colors flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
             >
                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-primary border border-[#2a333d]">
+                    <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-primary border border-white/10">
                         <Calendar size={24} />
                     </div>
                     <div>
@@ -128,7 +128,7 @@ function SemesterCard({ result, index }: { result: any, index: number }) {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        className="border-t border-[#2a333d] bg-[#101418]"
+                        className="border-t border-white/5 bg-black/20"
                     >
                         <div className="p-6">
                             {coursesLoading ? (

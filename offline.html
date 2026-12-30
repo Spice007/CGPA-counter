@@ -12,7 +12,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             min-height: 100vh;
-            background: #101418;
+            background: radial-gradient(circle at top, rgba(16, 185, 129, 0.12), transparent 55%), #090d16;
             color: #f8fafc;
             font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
             display: flex;
@@ -23,24 +23,24 @@
         .offline-card {
             width: 100%;
             max-width: 430px;
-            background: var(--bg-surface, #161c22);
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 1.5rem;
             padding: 2.25rem 2rem;
             text-align: center;
-            box-shadow: none;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
         }
         .offline-icon {
             width: 68px;
             height: 68px;
             margin: 0 auto 1.25rem;
             border-radius: 1.15rem;
-            background: rgba(31, 122, 85, 0.14);
-            border: 1px solid var(--border, #2a333d);
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #4fb287;
+            color: #34d399;
         }
         h1 {
             font-size: 1.5rem;
@@ -72,7 +72,7 @@
         }
         .btn:active { transform: scale(0.98); }
         .btn-primary {
-            background: #1f7a55;
+            background: linear-gradient(135deg, #10b981, #059669);
             color: #ffffff;
         }
         .btn-secondary {

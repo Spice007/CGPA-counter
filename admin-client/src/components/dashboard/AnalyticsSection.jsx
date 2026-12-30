@@ -14,11 +14,11 @@ const performanceData = [
 ];
 
 const passFailData = [
-  { name: 'Pass (1st Class)', value: 120, color: '#4fb287' },
-  { name: 'Pass (2nd Upper)', value: 340, color: '#7f96aa' },
-  { name: 'Pass (2nd Lower)', value: 410, color: '#9c8d72' },
-  { name: 'Pass (3rd Class)', value: 116, color: '#b8945a' },
-  { name: 'Fail', value: 262, color: '#c96a6a' },
+  { name: 'Pass (1st Class)', value: 120, color: '#10B981' },
+  { name: 'Pass (2nd Upper)', value: 340, color: '#3B82F6' },
+  { name: 'Pass (2nd Lower)', value: 410, color: '#8B5CF6' },
+  { name: 'Pass (3rd Class)', value: 116, color: '#F59E0B' },
+  { name: 'Fail', value: 262, color: '#EF4444' },
 ];
 
 export default function AnalyticsSection() {
@@ -30,14 +30,14 @@ export default function AnalyticsSection() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="lg:col-span-2 surface rounded-2xl p-6 border border-[#2a333d]"
+        className="lg:col-span-2 glass rounded-2xl p-6 border border-white/5"
       >
         <div className="flex justify-between items-center mb-6">
           <div>
             <h3 className="text-lg font-semibold text-white">Average CGPA Trend</h3>
             <p className="text-sm text-slate-400">Historical performance over 5 sessions</p>
           </div>
-          <button className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#161c22] border border-[#2a333d] hover:bg-[#1d252e] text-white transition-colors">
+          <button className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 border border-white/10 hover:bg-white/10 text-white transition-colors">
             View Full Report
           </button>
         </div>
@@ -45,7 +45,7 @@ export default function AnalyticsSection() {
         <div className="h-[300px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={performanceData} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#2a333d" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
               <XAxis 
                 dataKey="session" 
                 stroke="#64748B" 
@@ -64,18 +64,20 @@ export default function AnalyticsSection() {
               />
               <RechartsTooltip 
                 contentStyle={{ 
-                  backgroundColor: '#161c22',
+                  backgroundColor: '#131B2F', 
+                  borderColor: 'rgba(255,255,255,0.1)',
                   borderRadius: '8px',
+                  boxShadow: '0 4px 20px rgba(0,0,0,0.5)'
                 }}
                 itemStyle={{ color: '#F8FAFC' }}
               />
               <Line 
                 type="monotone" 
                 dataKey="avgGPA" 
-                stroke="#4fb287" 
+                stroke="#10B981" 
                 strokeWidth={3}
-                dot={{ fill: '#4fb287', strokeWidth: 2, r: 4, stroke: '#161c22' }}
-                activeDot={{ r: 6, strokeWidth: 0, fill: '#4fb287' }}
+                dot={{ fill: '#10B981', strokeWidth: 2, r: 4, stroke: '#131B2F' }}
+                activeDot={{ r: 6, strokeWidth: 0, fill: '#10B981', style: { filter: 'drop-shadow(0 0 8px rgba(16,185,129,0.8))' } }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -87,7 +89,7 @@ export default function AnalyticsSection() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="surface rounded-2xl p-6 border border-[#2a333d] flex flex-col"
+        className="glass rounded-2xl p-6 border border-white/5 flex flex-col"
       >
         <div className="mb-2">
           <h3 className="text-lg font-semibold text-white">Grade Distribution</h3>
@@ -108,12 +110,13 @@ export default function AnalyticsSection() {
                 stroke="none"
               >
                 {passFailData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.color} />
+                  <Cell key={`cell-${index}`} fill={entry.color} style={{ filter: `drop-shadow(0 0 4px ${entry.color}80)` }} />
                 ))}
               </Pie>
               <RechartsTooltip 
                 contentStyle={{ 
-                  backgroundColor: '#161c22',
+                  backgroundColor: '#131B2F', 
+                  borderColor: 'rgba(255,255,255,0.1)',
                   borderRadius: '8px'
                 }}
                 itemStyle={{ color: '#F8FAFC' }}
@@ -131,7 +134,7 @@ export default function AnalyticsSection() {
           {passFailData.map((item, idx) => (
             <div key={idx} className="flex items-center justify-between text-sm">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
+                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color, boxShadow: `0 0 8px ${item.color}80` }} />
                 <span className="text-slate-300">{item.name}</span>
               </div>
               <span className="font-semibold text-white">{item.value}</span>

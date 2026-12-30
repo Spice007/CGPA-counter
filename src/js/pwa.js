@@ -66,9 +66,9 @@
                 gap: 0.45rem;
                 padding: 0.58rem 0.95rem;
                 border-radius: 0.75rem;
-                border: 1px solid var(--border, #2a333d);
-                background: rgba(31, 122, 85, 0.12);
-                color: #4fb287;
+                border: 1px solid rgba(16, 185, 129, 0.35);
+                background: rgba(16, 185, 129, 0.12);
+                color: #34d399;
                 font-family: 'Inter', sans-serif;
                 font-size: 0.85rem;
                 font-weight: 600;
@@ -77,23 +77,23 @@
                 text-decoration: none;
             }
             .spice-pwa-btn-pill:hover {
-                background: rgba(31, 122, 85, 0.18);
-                border-color: #7f8a96;
-                transform: none;
-                box-shadow: none;
+                background: rgba(16, 185, 129, 0.2);
+                border-color: rgba(16, 185, 129, 0.6);
+                transform: translateY(-1px);
+                box-shadow: 0 6px 18px rgba(16, 185, 129, 0.2);
             }
             [data-theme="light"] .spice-pwa-btn-pill {
-                color: #4fb287;
-                background: rgba(31, 122, 85, 0.1);
-                border-color: #7f8a96;
+                color: #059669;
+                background: rgba(16, 185, 129, 0.1);
+                border-color: rgba(16, 185, 129, 0.35);
             }
             .spice-pwa-auth-download {
                 width: 100%;
                 margin-top: 1rem;
                 padding: 0.82rem 1rem;
                 border-radius: 0.85rem;
-                border: 1px solid var(--border, #2a333d);
-                background: var(--bg-card, #161c22);
+                border: 1px solid rgba(16, 185, 129, 0.28);
+                background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.08));
                 color: #e2e8f0;
                 display: flex;
                 align-items: center;
@@ -104,9 +104,9 @@
                 transition: all 0.2s ease;
             }
             .spice-pwa-auth-download:hover {
-                border-color: #7f8a96;
-                background: var(--bg-card-hover, #1a222a);
-                transform: none;
+                border-color: rgba(16, 185, 129, 0.55);
+                background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.12));
+                transform: translateY(-1px);
             }
             .spice-pwa-auth-download-left {
                 display: flex;
@@ -118,8 +118,8 @@
                 width: 34px;
                 height: 34px;
                 border-radius: 0.6rem;
-                background: rgba(31, 122, 85, 0.16);
-                color: #4fb287;
+                background: rgba(16, 185, 129, 0.18);
+                color: #34d399;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -139,9 +139,9 @@
             .spice-pwa-auth-download-cta {
                 font-size: 0.76rem;
                 font-weight: 700;
-                color: #4fb287;
-                background: rgba(31, 122, 85, 0.12);
-                border: 1px solid rgba(31, 122, 85, 0.3);
+                color: #10b981;
+                background: rgba(16, 185, 129, 0.14);
+                border: 1px solid rgba(16, 185, 129, 0.3);
                 padding: 0.35rem 0.7rem;
                 border-radius: 999px;
                 white-space: nowrap;
@@ -155,12 +155,13 @@
                 z-index: 950;
                 max-width: 380px;
                 width: calc(100vw - 32px);
-                background: var(--bg-surface, #161c22);
-                
-                border: 1px solid var(--border, #2a333d);
+                background: rgba(11, 18, 34, 0.94);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border: 1px solid rgba(16, 185, 129, 0.35);
                 border-radius: 1rem;
                 padding: 0.9rem 1rem;
-                box-shadow: none;
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
                 display: none;
                 align-items: center;
                 gap: 0.85rem;
@@ -170,9 +171,9 @@
                 display: flex;
             }
             [data-theme="light"] .spice-pwa-banner {
-                background: var(--bg-surface, #ffffff);
-                box-shadow: none;
-                border-color: #7f8a96;
+                background: rgba(255, 255, 255, 0.96);
+                box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+                border-color: rgba(16, 185, 129, 0.4);
             }
             @media (max-width: 767px) {
                 .spice-pwa-banner {
@@ -193,7 +194,7 @@
                 border-radius: 0.75rem;
                 flex-shrink: 0;
                 object-fit: cover;
-                border: 1px solid var(--border, #2a333d);
+                border: 1px solid rgba(255, 255, 255, 0.1);
             }
             .spice-pwa-banner-text {
                 flex: 1;
@@ -220,7 +221,7 @@
                 flex-shrink: 0;
             }
             .spice-pwa-banner-install {
-                background: #1f7a55;
+                background: linear-gradient(135deg, #10b981, #059669);
                 color: #ffffff;
                 border: none;
                 border-radius: 0.65rem;
@@ -230,7 +231,7 @@
                 cursor: pointer;
                 white-space: nowrap;
             }
-            .spice-pwa-banner-install:hover { background: #186047; }
+            .spice-pwa-banner-install:hover { filter: brightness(1.06); }
             .spice-pwa-banner-close {
                 background: transparent;
                 border: none;
@@ -255,8 +256,9 @@
                 position: fixed;
                 inset: 0;
                 z-index: 1200;
-                background: rgba(16, 20, 24, 0.92);
-                
+                background: rgba(2, 6, 23, 0.75);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
                 display: none;
                 align-items: center;
                 justify-content: center;
@@ -268,12 +270,12 @@
             .spice-pwa-modal {
                 width: 100%;
                 max-width: 460px;
-                background: var(--bg-surface, #161c22);
-                border: 1px solid var(--border, #2a333d);
+                background: #0f172a;
+                border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 1.35rem;
                 padding: 1.5rem;
                 color: #f8fafc;
-                box-shadow: none;
+                box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
                 font-family: 'Inter', sans-serif;
             }
             [data-theme="light"] .spice-pwa-modal {
@@ -334,13 +336,13 @@
                 font-weight: 600;
                 padding: 0.28rem 0.6rem;
                 border-radius: 999px;
-                background: rgba(31, 122, 85, 0.12);
-                border: 1px solid var(--border, #2a333d);
-                color: #4fb287;
+                background: rgba(16, 185, 129, 0.12);
+                border: 1px solid rgba(16, 185, 129, 0.28);
+                color: #34d399;
             }
             .spice-pwa-steps {
-                background: var(--bg-input, #12171d);
-                border: 1px solid var(--border, #2a333d);
+                background: rgba(2, 6, 23, 0.45);
+                border: 1px solid rgba(255, 255, 255, 0.08);
                 border-radius: 0.95rem;
                 padding: 1rem 1.1rem;
                 margin-bottom: 1.15rem;
@@ -353,9 +355,9 @@
                 font-size: 0.88rem;
                 font-weight: 700;
                 margin: 0 0 0.65rem;
-                color: #4fb287;
+                color: #34d399;
             }
-            [data-theme="light"] .spice-pwa-steps h4 { color: #4fb287; }
+            [data-theme="light"] .spice-pwa-steps h4 { color: #059669; }
             .spice-pwa-steps ol {
                 margin: 0;
                 padding-left: 1.2rem;
@@ -377,7 +379,7 @@
                 padding: 0.78rem 1rem;
                 border-radius: 0.75rem;
                 border: none;
-                background: #1f7a55;
+                background: linear-gradient(135deg, #10b981, #059669);
                 color: #ffffff;
                 font-weight: 700;
                 font-size: 0.88rem;
